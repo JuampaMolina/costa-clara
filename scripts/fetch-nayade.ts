@@ -14,20 +14,30 @@
  * Aviso: el visor no publica términos de reutilización. El JSON generado es para uso
  * informativo interno; no redistribuir sin autorización del Ministerio de Sanidad.
  *
- * Uso: npx tsx scripts/fetch-nayade.ts  (o `npm run data:nayade`)
+ * Uso: npx tsx scripts/fetch-nayade.ts [--resume]  (o `npm run data:nayade [-- --resume]`)
+ *
+ *   --resume  reutiliza las zonas ya descargadas en `data/generated/nayade-cache/`.
+ *             Útil cuando el visor devuelve 500 de forma intermitente.
+ *
+ * El script reintenta los 5xx con backoff exponencial, limita la concurrencia y tolera
+ * que falle una de las dos pestañas de una zona (la marca como parcial).
  */
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 // ---------- Configuración ----------
 
 const ROOT = resolve(import.meta.dirname, '..');
 const OUT_FILE = resolve(ROOT, 'data/generated/nayade-baleares.json');
+const CACHE_DIR = resolve(ROOT, 'data/generated/nayade-cache');
 
 const BASE = 'https://nayadeciudadano.sanidad.gob.es/Splayas/ciudadano';
 const CCAA = { id: '4', name: 'Islas Baleares' };
-const CONCURRENCY = 4;
+const CONCURRENCY = 2;
+const REQUEST_INTERVAL_MS = 150;
+const MAX_ATTEMPTS = 6;
+const BACKOFF_MS = [1_000, 2_000, 4_000, 8_000, 15_000];
 const USER_AGENT = 'costa-clara/0.1 (+https://github.com/JuampaMolina/costa-clara)';
 
 const SOURCE = {
@@ -89,17 +99,62 @@ function sleep(ms: number): Promise<void> {
   return new Promise((done) => setTimeout(done, ms));
 }
 
+let sessionCookie: string | null = null;
+let sessionPromise: Promise<void> | null = null;
+let nextRequestAt = 0;
+
+async function throttle(): Promise<void> {
+  const now = Date.now();
+  const wait = Math.max(0, nextRequestAt - now);
+  nextRequestAt = Math.max(now, nextRequestAt) + REQUEST_INTERVAL_MS;
+  if (wait > 0) await sleep(wait);
+}
+
+/** Intenta abrir sesión (el visor la pide a veces); si falla, se sigue sin cookie. */
+async function ensureSession(): Promise<void> {
+  if (sessionCookie) return;
+
+  if (!sessionPromise) {
+    sessionPromise = (async () => {
+      try {
+        await throttle();
+        const response = await fetch(`${BASE}/indexCiudadanoAction.do`, {
+          headers: { 'User-Agent': USER_AGENT },
+        });
+        const setCookie = response.headers.get('set-cookie') ?? '';
+        const match = /JSESSIONID=[^;]+/.exec(setCookie);
+        if (match) sessionCookie = match[0];
+      } catch {
+        // La sesión es opcional: si el visor está caído, el POST lo reportará.
+      }
+    })().finally(() => {
+      sessionPromise = null;
+    });
+  }
+
+  await sessionPromise;
+}
+
+function retryDelay(attempt: number): number {
+  const base = BACKOFF_MS[Math.min(attempt - 1, BACKOFF_MS.length - 1)]!;
+  return base + Math.round(Math.random() * 500);
+}
+
 async function postForm(action: string, fields: Record<string, string>): Promise<string> {
   const body = new URLSearchParams(fields).toString();
   let lastError: unknown;
 
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     try {
+      await ensureSession();
+      await throttle();
+
       const response = await fetch(`${BASE}/${action}.do`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/x-www-form-urlencoded',
           'User-Agent': USER_AGENT,
+          ...(sessionCookie ? { Cookie: sessionCookie } : {}),
         },
         body,
       });
@@ -112,6 +167,7 @@ async function postForm(action: string, fields: Record<string, string>): Promise
       const html = decoder.decode(await response.arrayBuffer());
 
       if (/Cannot find bean PageBean/i.test(html)) {
+        sessionCookie = null; // fuerza reabrir sesión en el siguiente intento
         throw new Error(`Sesión no inicializada en ${action}`);
       }
       if (/Error en la aplicaci[oó]n/i.test(html) && /JspException/i.test(html)) {
@@ -120,8 +176,8 @@ async function postForm(action: string, fields: Record<string, string>): Promise
       return html;
     } catch (error) {
       lastError = error;
-      if (attempt === 3) break;
-      await sleep(400 * attempt);
+      if (attempt === MAX_ATTEMPTS) break;
+      await sleep(retryDelay(attempt));
     }
   }
 
@@ -445,12 +501,33 @@ function newestSample(samples: readonly NayadeSample[]): NayadeSample | null {
   return newest;
 }
 
-async function fetchZone(link: ZoneLink): Promise<NayadeZone> {
+function reasonOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+async function fetchZone(link: ZoneLink): Promise<{ zone: NayadeZone; complete: boolean }> {
   const baseFields = { codZona: link.id, actionProcedencia: 'ciudadanoListaZonaAction' };
-  const [locationHtml, samplingHtml] = await Promise.all([
+  const [locationResult, samplingResult] = await Promise.allSettled([
     postForm('ciudadanoVerZonaAction', { ...baseFields, pestanya: '1' }),
     postForm('ciudadanoVerZonaAction', { ...baseFields, pestanya: '3' }),
   ]);
+
+  if (locationResult.status === 'rejected' && samplingResult.status === 'rejected') {
+    throw new Error(
+      `zona ${link.id} (${link.name}): ${reasonOf(locationResult.reason)}; ${reasonOf(samplingResult.reason)}`,
+    );
+  }
+
+  const complete = locationResult.status === 'fulfilled' && samplingResult.status === 'fulfilled';
+  if (!complete) {
+    const failed = locationResult.status === 'rejected' ? locationResult : samplingResult;
+    console.warn(
+      `⚠ zona ${link.id} ${link.name}: datos parciales (${reasonOf((failed as PromiseRejectedResult).reason)})`,
+    );
+  }
+
+  const locationHtml = locationResult.status === 'fulfilled' ? locationResult.value : '';
+  const samplingHtml = samplingResult.status === 'fulfilled' ? samplingResult.value : '';
 
   const location = stripScripts(locationHtml);
   const sampling = stripScripts(samplingHtml);
@@ -490,55 +567,109 @@ async function fetchZone(link: ZoneLink): Promise<NayadeZone> {
   const municipality = fieldValue(location, 'Municipio');
 
   return {
-    id: link.id,
-    name: fieldValue(location, 'Zona Agua Baño') || link.name,
-    municipality,
-    province: fieldValue(location, 'Provincia'),
-    island: islandOf(
-      `${islandName} ${municipality}`,
-      zonePosition?.lon ?? null,
-      zonePosition?.lat ?? null,
-    ),
-    locality: fieldValue(location, 'Localidad'),
-    type: fieldValue(location, 'Tipo ZB'),
-    sea: fieldValue(location, 'Mar / Oceano'),
-    season: fieldValue(location, 'Temporada'),
-    utm: zoneUtm,
-    lon: zonePosition ? Number(zonePosition.lon.toFixed(5)) : null,
-    lat: zonePosition ? Number(zonePosition.lat.toFixed(5)) : null,
-    samplingPoints: points,
-    latestSample: latest,
-    openIncident: points.some((point) =>
-      point.incidents.some((incident) => incident.closed === null),
-    ),
+    zone: {
+      id: link.id,
+      name: fieldValue(location, 'Zona Agua Baño') || link.name,
+      municipality,
+      province: fieldValue(location, 'Provincia'),
+      island: islandOf(
+        `${islandName} ${municipality}`,
+        zonePosition?.lon ?? null,
+        zonePosition?.lat ?? null,
+      ),
+      locality: fieldValue(location, 'Localidad'),
+      type: fieldValue(location, 'Tipo ZB'),
+      sea: fieldValue(location, 'Mar / Oceano'),
+      season: fieldValue(location, 'Temporada'),
+      utm: zoneUtm,
+      lon: zonePosition ? Number(zonePosition.lon.toFixed(5)) : null,
+      lat: zonePosition ? Number(zonePosition.lat.toFixed(5)) : null,
+      samplingPoints: points,
+      latestSample: latest,
+      openIncident: points.some((point) =>
+        point.incidents.some((incident) => incident.closed === null),
+      ),
+    },
+    complete,
   };
+}
+
+// ---------- Caché ----------
+
+function cacheFile(id: string): string {
+  return resolve(CACHE_DIR, `${id}.json`);
+}
+
+function readCache(id: string): NayadeZone | null {
+  try {
+    const file = cacheFile(id);
+    if (!existsSync(file)) return null;
+    return JSON.parse(readFileSync(file, 'utf8')) as NayadeZone;
+  } catch {
+    return null;
+  }
+}
+
+function writeCache(zone: NayadeZone): void {
+  try {
+    writeFileSync(cacheFile(zone.id), `${JSON.stringify(zone)}\n`, 'utf8');
+  } catch {
+    // La caché es best-effort: si falla, la ejecución sigue.
+  }
 }
 
 // ---------- Main ----------
 
 async function main(): Promise<void> {
+  const resume = process.argv.includes('--resume');
+
   console.log(`NÁYADE · ${CCAA.name}: descargando listado de zonas...`);
-  const listHtml = await postForm('ciudadanoListaZonaAction', {
-    codCCAA: CCAA.id,
-    codProvincia: '',
-    codMunicipio: '',
-    codZona: '',
-    denZona: '',
-    provinciaMapa: '',
-    actionProcedencia: '',
-  });
+  let listHtml: string;
+  try {
+    listHtml = await postForm('ciudadanoListaZonaAction', {
+      codCCAA: CCAA.id,
+      codProvincia: '',
+      codMunicipio: '',
+      codZona: '',
+      denZona: '',
+      provinciaMapa: '',
+      actionProcedencia: '',
+    });
+  } catch (error) {
+    throw new Error(
+      `NÁYADE no responde (${reasonOf(error)}). El visor está caído o limitando peticiones; reintenta más tarde.`,
+      { cause: error },
+    );
+  }
 
   const links = parseZoneLinks(listHtml);
   if (links.length === 0) throw new Error('El listado de zonas llegó vacío');
   console.log(`  ${links.length} zonas encontradas. Descargando fichas...`);
 
+  mkdirSync(CACHE_DIR, { recursive: true });
+
   let done = 0;
-  const zones = await mapLimit(links, CONCURRENCY, async (link) => {
-    const zone = await fetchZone(link);
+  let warnings = 0;
+  let fromCache = 0;
+  const tick = (): void => {
     done++;
-    if (done % 20 === 0 || done === links.length) {
-      console.log(`  ${done}/${links.length} zonas`);
+    if (done % 20 === 0 || done === links.length) console.log(`  ${done}/${links.length} zonas`);
+  };
+
+  const zones = await mapLimit(links, CONCURRENCY, async (link) => {
+    if (resume) {
+      const cached = readCache(link.id);
+      if (cached) {
+        fromCache++;
+        tick();
+        return cached;
+      }
     }
+
+    const { zone, complete } = await fetchZone(link);
+    if (complete) writeCache(zone);
+    else warnings++;
+    tick();
     return zone;
   });
 
@@ -557,6 +688,8 @@ async function main(): Promise<void> {
       latestSampleDate: latest?.date ?? null,
       openIncidents: zones.filter((zone) => zone.openIncident).length,
       byIsland,
+      warnings,
+      fromCache,
       note: 'Coordenadas convertidas de UTM a WGS84. No redistribuir sin autorización del Ministerio de Sanidad.',
     },
     zones,
@@ -570,6 +703,10 @@ async function main(): Promise<void> {
   console.log(`  Por isla: ${JSON.stringify(byIsland)}`);
   console.log(`  Última muestra: ${latest?.date ?? 'sin datos'}`);
   console.log(`  Incidentes abiertos: ${payload.meta.openIncidents}`);
+  if (fromCache > 0) console.log(`  Reanudadas desde caché: ${fromCache}`);
+  if (warnings > 0) console.warn(`  ⚠ Zonas con datos parciales: ${warnings}`);
+
+  if (warnings > 0) process.exitCode = 1;
 }
 
 void main().catch((error: unknown) => {

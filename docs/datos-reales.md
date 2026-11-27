@@ -232,6 +232,11 @@ recorrió sin login ni cookies con [scripts/fetch-nayade.ts](../scripts/fetch-na
 | Estados de muestra | 6.942 apta · 47 aviso («recomendación de no baño») · 16 no apta |
 | Incidentes | **59** en 39 zonas (ninguno abierto en la descarga) |
 
+El visor devuelve 500 de forma intermitente. El script reintenta los 5xx con backoff exponencial
+(1 → 15 s), limita la concurrencia a 2 peticiones y, con `--resume`, reutiliza las zonas ya
+descargadas en `data/generated/nayade-cache/`. Una zona con una pestaña caída se guarda como parcial
+y hace que el proceso termine con código 1.
+
 Qué expone cada zona: municipio, isla, tipo (marítima/continental), temporada, mar, coordenadas UTM
 (convertidas a WGS84), puntos de muestreo y, por muestra, fecha + E. coli + enterococos + unidad +
 observación. Cada punto incluye su tabla de incidentes (apertura, cierre, observaciones).
