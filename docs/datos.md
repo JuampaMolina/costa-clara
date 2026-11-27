@@ -15,7 +15,7 @@
 | EEA Bathing Water Directive | CC BY 4.0 | ✅ | Clasificación anual de calidad por zona |
 | Censo Aguas de Baño (MITECO) | Atribución MITECO / CC BY 4.0 | ✅ | Zonas de baño (identificación/geometría) |
 | GOIB / IDEIB | CC BY (GOIB); por capa (IDEIB) | ✅ | Cartografía, características físicas de playas |
-| NÁYADE (Sanidad) | Sin términos abiertos | ❌ (solo visor) | Verificación manual |
+| NÁYADE (Sanidad) | Sin términos abiertos | ⚠️ Solo verificación / autorización | Muestreos semanales: 160 zonas y 7.005 muestras descargables con `npm run data:nayade` (no commitear) |
 | Bandera Azul (ADEAC) | Todos los derechos reservados | ❌ sin permiso escrito | No publicar el listado |
 
 ## Candidatas
@@ -35,7 +35,7 @@
   flujo OSM→`ServiceId` sin forzar `dataStatus: real`; su calidad es `sin-datos`.
 - El importador exige `source_name`, `source_url`, `source_license` y `updated_at`; sin esos campos no genera datos.
 - **Calidad:** prioridad **EEA (CC BY 4.0)** — clasificación anual por zona; NÁYADE es la fuente primaria
-  española pero **no es abierta** (verificación manual); el Censo MITECO da geometría/identificación.
+  española pero **no es abierta** (scrapeable para verificación, sin licencia de reutilización; ver [docs/datos-reales.md](datos-reales.md) §6); el Censo MITECO da geometría/identificación.
 - **Playas y servicios:** **OSM (ODbL)** — 614 playas muestreadas en Baleares (456 con nombre).
 - **Bandera azul (ADEAC):** **no reutilizable sin permiso escrito** (aviso legal §4); no publicar el listado.
 - **Cartografía/municipios:** GOIB/IDEIB (CC BY / por capa) + Nominatim para municipio/isla.

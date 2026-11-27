@@ -14,7 +14,7 @@
 | Fuente | URL | Licencia | Formato | Cobertura Baleares | ¿Calidad a nivel de muestra? | Esfuerzo | Riesgos |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | **EEA WISE Bathing Water** — *Bathing Water Directive · Status of bathing water* | https://www.eea.europa.eu/data-and-maps/data/bathing-water-directive-status-of-bathing-water-5 (datahub `c3858959-90da-4c1b-b9ca-492db0e514df`, DOI `10.2909/30e5d599-…`) | **CC BY 4.0** (política EEA + metadatos) | CSV / GeoPackage / WFS (SDI) | Sí: ~22 000 zonas UE, incluye las de Baleares (reportadas por España) | **Clasificación anual** (excelente/buena/suficiente/insuficiente) por zona; el histórico de analíticas por muestra está en *Monitoring and Classification* | Bajo (descarga + filtro por ES-IB) | El endpoint SDI (`sdi.eea.europa.eu`) no responde desde este sandbox; hay que confirmar la descarga desde CI/local |
-| **NÁYADE** (Ministerio de Sanidad) | https://nayadeciudadano.sanidad.gob.es/ | **Sin términos de reutilización publicados** (solo acceso ciudadano/profesional) | Visor web (sin API/descarga abierta) | Sí (todas las zonas censadas) | Sí, pero **no descargable**: el visor no expone CSV/JSON | Alto (habría que pedir acceso profesional) | No es fuente abierta; usarla requiere autorización |
+| **NÁYADE** (Ministerio de Sanidad) | https://nayadeciudadano.sanidad.gob.es/ | **Sin términos de reutilización publicados** (solo acceso ciudadano/profesional) | Visor HTML renderizado en servidor (sin API/JSON) | Sí: **160 zonas** en Baleares (temporada 2026) | **Sí, al detalle**: E. coli, enterococos, aptitud e incidentes por muestra | Bajo/medio: scrapeable con formularios Struts (PoC `scripts/fetch-nayade.ts`) | **No es fuente abierta**: no redistribuir sin autorización; usar solo verificación o pedir permiso |
 | **Censo de Zonas de Aguas de Baño** (MITECO) | https://www.miteco.gob.es/es/cartografia-y-sig/ide/descargas/agua/censo-aguas-bano.html | **Atribución MITECO** («© Ministerio para la Transición Ecológica…»); en datos.gob.es consta **CC BY 4.0** | Shapefile / GML / KMZ / GeoPackage (2020–2025) | Sí, nacional (cobertura de **puntos**) | No: identifica la zona de baño, **no** trae la serie de analíticas | Bajo (descarga zip) | La descarga directa devuelve una página de portal (requiere navegador/formulario) |
 | **Bandera Azul** (ADEAC) | https://www.banderaazul.org/ (PDF anual *Relación de Playas Galardonadas*) | **Todos los derechos reservados** — aviso legal §4 prohíbe «distribución, modificación, cesión o comunicación pública» | PDF | Sí | n/a | Alto (requiere **permiso escrito** de ADEAC) | **Bloqueado sin autorización**: no redistribuir el listado |
 | **Playas y servicios** (OpenStreetMap) | Overpass API https://overpass-api.de/api/interpreter | **ODbL 1.0** (atribución + compartir derivados) | JSON (Overpass) | Sí: **614 playas** muestreadas (ver §2) | n/a (geometría/servicios) | Bajo | Servicios de aseos/duchas/restauración son features `amenity` separadas (join espacial) |
@@ -22,7 +22,7 @@
 
 ### Conclusión de la matriz
 
-- **Calidad del agua**: la fuente reutilizable es **EEA (CC BY 4.0)** — clasificación anual por zona. NÁYADE es la fuente primaria española pero **no es abierta**; el Censo MITECO da la geometría/identificación pero no la calidad.
+- **Calidad del agua**: la fuente reutilizable es **EEA (CC BY 4.0)** — clasificación anual por zona. NÁYADE es la fuente primaria española y **sí es scrapeable** (160 zonas y 7.005 muestras en el PoC), pero **no es abierta**: sirve para verificación o para pedir autorización, no para redistribuir. El Censo MITECO da la geometría/identificación pero no la calidad.
 - **Bandera azul**: **no reutilizable sin permiso** de ADEAC. Alternativa: omitirla o pedir autorización explícita.
 - **Playas y servicios**: **OSM (ODbL)** cubre geometría, nombres y parte de los servicios; es la base más completa y abierta.
 
@@ -212,3 +212,54 @@ La regeneración se hace en CI (GitHub Actions) y se publica con `wrangler pages
   y la licencia sí están confirmadas.
 - El **municipio/isla** de las playas OSM no es un atributo directo: se deriva de las coordenadas
   (PoC) o de Nominatim/reverse-geocode (pipeline completo).
+- **NÁYADE no tiene API ni términos de reutilización**: el scraper depende del HTML del visor, que
+  puede cambiar sin aviso; y los datos no se pueden redistribuir sin autorización.
+
+---
+
+## 6. Prueba real de NÁYADE (27 nov 2026)
+
+El visor ciudadano no tiene API, pero es HTML renderizado en servidor con formularios Struts. Se
+recorrió sin login ni cookies con [scripts/fetch-nayade.ts](../scripts/fetch-nayade.ts)
+(`npm run data:nayade`):
+
+| Métrica | Resultado |
+| --- | --- |
+| Zonas de baño (temporada 2026) | **160** (Mallorca 87 · Menorca 29 · Ibiza 38 · Formentera 6) |
+| Muestras descargadas (2023–2026) | **7.005** |
+| Última muestra | **2026-09-28** |
+| Puntos de muestreo | hasta **6** por zona (19 zonas multipunto) |
+| Estados de muestra | 6.942 apta · 47 aviso («recomendación de no baño») · 16 no apta |
+| Incidentes | **59** en 39 zonas (ninguno abierto en la descarga) |
+
+Qué expone cada zona: municipio, isla, tipo (marítima/continental), temporada, mar, coordenadas UTM
+(convertidas a WGS84), puntos de muestreo y, por muestra, fecha + E. coli + enterococos + unidad +
+observación. Cada punto incluye su tabla de incidentes (apertura, cierre, observaciones).
+
+Salida: `data/generated/nayade-baleares.json` (~1,9 MB). **Está ignorado por git**
+(`data/generated/*`): son datos oficiales sin licencia de reutilización y no deben publicarse. El
+script se commitea solo como herramienta de verificación.
+
+### Encaje con las 456 playas OSM
+
+Join por distancia al punto de muestreo más cercano:
+
+| Distancia | Playas OSM cubiertas |
+| --- | --- |
+| ≤ 100 m | 108 |
+| ≤ 250 m | 159 |
+| ≤ 500 m | 205 |
+| ≤ 1 km | 264 |
+
+Las zonas oficiales son más gruesas que las calas de OSM (una zona cubre varias playas), así que un
+join por proximidad + nombre asignaría calidad reciente a ~200–260 playas; el resto quedaría «sin
+datos oficiales».
+
+### Conclusión
+
+- **Técnicamente**: NÁYADE es la mejor fuente para *frescura* (muestreos semanales en temporada) y
+  aporta datos que la EEA no da a nivel de muestra.
+- **Legalmente**: no hay licencia de reutilización publicada. Antes de publicarlo en la app hay que
+  pedir autorización al Ministerio de Sanidad o limitarlo a verificación interna.
+- **Recomendación**: mantener EEA (CC BY 4.0) como fuente publicable y NÁYADE como contraste; si
+  Sanidad autoriza, el pipeline ya está listo (`npm run data:nayade`).
