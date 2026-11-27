@@ -20,6 +20,7 @@
     "data:sample": "tsx scripts/sample-osm.ts",
     "data:osm": "tsx scripts/build-osm-dataset.ts",
     "data:nayade": "tsx scripts/fetch-nayade.ts",
+    "data:join": "tsx scripts/build-water-quality.ts",
     "data:example": "tsx scripts/import-data.ts --input data/raw/example --output data/generated/example.ts",
     "sitemap:generate": "tsx scripts/generate-sitemap.ts",
     "deploy": "npm run build && wrangler pages deploy dist/costa-clara/browser --project-name costa-clara --branch main",

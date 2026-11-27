@@ -263,3 +263,39 @@ datos oficiales».
   pedir autorización al Ministerio de Sanidad o limitarlo a verificación interna.
 - **Recomendación**: mantener EEA (CC BY 4.0) como fuente publicable y NÁYADE como contraste; si
   Sanidad autoriza, el pipeline ya está listo (`npm run data:nayade`).
+
+---
+
+## 7. Join OSM ↔ NÁYADE (456 playas)
+
+`npm run data:join` cruza las **456 playas OSM** con las **160 zonas / 191 puntos** de NÁYADE y
+genera `data/generated/water-quality.json`. Se conservan **todas** las playas: las que no tienen
+zona oficial quedan con `sampling: null`.
+
+Reglas del emparejamiento:
+
+1. Se busca el **punto de muestreo más cercano** (no el centroide de la zona).
+2. Se acepta a **≤ 500 m**.
+3. Entre **500 m y 1 km** solo se acepta si el nombre de la zona comparte un token significativo con
+   el de la playa (`Muro`, `Palma`, `Trenc`…), para no asignar la calidad de una cala a otra.
+4. Si el punto elegido tiene varias analíticas, se toma la más reciente y se guardan las **6 últimas**.
+
+Resultado de la ejecución (27 nov 2026):
+
+| Métrica | Valor |
+| --- | --- |
+| Playas conservadas | **456** |
+| Con muestreo oficial | **223** (217 por distancia · 6 por nombre) |
+| Sin datos oficiales | **233** |
+| Cobertura a ≤ 500 m | 217 |
+| Cobertura a ≤ 1 km | 275 |
+| Playas con algún aviso en las 6 últimas muestras | 8 |
+
+Ejemplos: `Platja de Muro` → zona *PLAYA DE MURO* a 408 m; `Platja d'es Trenc` → *PLAYA ES TRENC*
+a 758 m (match por nombre); `Platja d'en Bossa` → *PLAYA D'EN BOSSA* a 621 m con un aviso el
+2026-09-01.
+
+El JSON de salida **está ignorado por git** (`data/generated/*`) porque contiene datos de NÁYADE sin
+licencia de reutilización. La lógica del join vive en
+[src/app/core/utils/water-sampling.ts](../src/app/core/utils/water-sampling.ts), con tests, para
+conectarla a la UI cuando se decida la vía legal.
