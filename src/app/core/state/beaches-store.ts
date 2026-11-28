@@ -16,6 +16,7 @@ export class BeachesStore {
 
   readonly dataset = signal<DatasetId>('seed');
   readonly state = signal<DatasetState>('ready');
+  readonly generatedAt = signal<string | null>(null);
 
   private readonly osmBeaches = signal<Beach[] | null>(null);
 
@@ -24,6 +25,14 @@ export class BeachesStore {
   );
 
   readonly isOsmLoaded = computed(() => this.osmBeaches() !== null);
+
+  /** Un muestreo de más de 30 días puede estar desactualizado. */
+  readonly isStale = computed(() => {
+    const value = this.generatedAt();
+    if (!value) return false;
+    const generated = new Date(value).getTime();
+    return Number.isFinite(generated) && Date.now() - generated > 30 * 24 * 60 * 60 * 1000;
+  });
 
   setDataset(next: DatasetId): void {
     if (next === this.dataset()) return;
@@ -55,6 +64,7 @@ export class BeachesStore {
       .subscribe({
         next: (response) => {
           this.osmBeaches.set(response.beaches);
+          this.generatedAt.set(response.meta.generatedAt);
           this.state.set('ready');
         },
         error: () => {

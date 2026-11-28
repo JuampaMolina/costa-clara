@@ -945,3 +945,17 @@ test('sirve la API v1 con contrato y 456 playas OSM (CC-79)', async ({ request }
   expect(payload.beaches).toHaveLength(456);
   expect(payload.meta.sources[0].license).toContain('ODbL');
 });
+
+test('avisa si el muestreo OSM est� desactualizado (CC-73)', async ({ page }) => {
+  await page.route('**/api/v1/datasets/osm.json', async (route) => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    payload.meta.generatedAt = '2020-01-01';
+    await route.fulfill({ response, json: payload });
+  });
+
+  await page.goto('/osm');
+
+  await expect(page.getByTestId('dataset-stale')).toContainText('2020');
+  await expect(page.getByTestId('result-count')).toHaveText('456 playas');
+});

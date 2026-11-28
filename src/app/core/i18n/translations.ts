@@ -54,6 +54,11 @@ const ENTRIES = {
     'Comprova la connexió i torna-ho a provar. La resta de l’app segueix disponible.',
   ],
   'dataset.retry': ['Reintentar', 'Retry', 'Torna-ho a provar'],
+  'dataset.stale': [
+    'Muestreo del {date}: puede estar desactualizado.',
+    'Sample from {date}: it may be out of date.',
+    'Mostreig del {date}: pot estar desactualitzat.',
+  ],
 
   'seo.homeTitle': [
     'Costa Clara · Playas de Baleares',

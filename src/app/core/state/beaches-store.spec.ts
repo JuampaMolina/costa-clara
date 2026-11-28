@@ -85,6 +85,17 @@ describe('BeachesStore', () => {
     expect(store.activeBeaches()).toHaveLength(1);
   });
 
+  it('marks an old sample as stale', () => {
+    store.setDataset('osm');
+    http.expectOne('/api/v1/datasets/osm.json').flush({
+      ...osmPayload,
+      meta: { ...osmPayload.meta, generatedAt: '2020-01-01' },
+    });
+
+    expect(store.generatedAt()).toBe('2020-01-01');
+    expect(store.isStale()).toBe(true);
+  });
+
   it('keeps the loaded OSM data when switching back and forth', () => {
     store.setDataset('osm');
     http.expectOne('/api/v1/datasets/osm.json').flush(osmPayload);

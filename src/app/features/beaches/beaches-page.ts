@@ -97,6 +97,8 @@ export class BeachesPage {
 
   readonly dataset = this.store.dataset;
   readonly datasetState = this.store.state;
+  readonly datasetGeneratedAt = this.store.generatedAt;
+  readonly isDatasetStale = this.store.isStale;
   readonly activeBeaches = this.store.activeBeaches;
   readonly availableServices = computed(() => getAvailableServices(this.activeBeaches()));
   readonly availableAccessibility = computed(() =>
