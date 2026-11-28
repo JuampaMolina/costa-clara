@@ -148,13 +148,15 @@ BACKLOG.md                     # histórico + bloque v0.3
 1. **v0.3 / P0:** CC-64 (calidad EEA) y CC-65 (activar datos reales), **bloqueados
    por red**: `sdi.eea.europa.eu` no responde. El plan y el comando de descarga
    están en [docs/eea.md](./docs/eea.md). CC-61/63/79/80 ya están hechos.
-2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen) y CC-67 (servicios OSM,
-   bloqueado por Overpass). CC-60/68/69/70/71/72/73/74/82 ya están hechos.
-3. **v0.3 / P2:** i18n del dataset, fotos, CrUX y favoritos/comparador entre
+2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen). CC-60/68/69/70/71/
+   72/73/74/82 ya están hechos.
+3. **Bloqueos externos:** CC-67 (Overpass inaccesible), CC-76 (faltan fotos con
+   licencia) y CC-77 (CrUX/Lighthouse no medibles aquí). No inventar datos.
+4. **v0.3 / P2:** i18n del dataset, fotos, CrUX y favoritos/comparador entre
    datasets.
-4. **Backend runtime:** solo si aparece una necesidad medida; la API v1 es
+5. **Backend runtime:** solo si aparece una necesidad medida; la API v1 es
    estática y no hay que añadir Worker/D1 por ahora.
-5. **Mantenimiento:** CrUX/Lighthouse, dependencias y revisión de datos.
+6. **Mantenimiento:** CrUX/Lighthouse, dependencias y revisión de datos.
 
 El bloque v0.1–v0.2 (36 tickets) está cerrado; el v0.3 está abierto.
 
