@@ -148,8 +148,8 @@ BACKLOG.md                     # histórico + bloque v0.3
 1. **v0.3 / P0:** CC-63 (decisión NÁYADE), CC-64 (calidad EEA) y CC-65 (activar
    datos reales). CC-61 (OSM), CC-79 (API v1) y CC-80 (cliente/lazy) ya están
    hechos.
-2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen), CC-70 (medir 456 y
-   decidir virtualización) y CC-74 (docs). CC-68/69/71/72/73/82 ya están hechos.
+2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen) y CC-70 (medir 456 y
+   decidir virtualización). CC-60/68/69/71/72/73/74/82 ya están hechos.
 3. **v0.3 / P2:** i18n del dataset, fotos, CrUX y favoritos/comparador entre
    datasets.
 4. **Backend runtime:** solo si aparece una necesidad medida; la API v1 es

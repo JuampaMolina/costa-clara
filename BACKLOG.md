@@ -106,7 +106,7 @@ API estática `v1` + frontend delgado ([ADR 0005](./docs/adr/0005-api-datos-esta
 | **CC-63** ✅ | Decisión legal NÁYADE y rebase/cierre de `feat/nayade-quality` | P0 | S | Quill + Atlas | 0,10 $ | — |
 | **CC-64** | Importar calidad EEA (CC BY 4.0) y unirla a las playas | P0 | L | Ledger + Quill | 0,60 $ | CC-61 |
 | **CC-65** | Activar dataset real (`dataStatus: real`), atribución y sitemap | P0 | M | Ledger + Forge + Quill | 0,30 $ | CC-64 |
-| **CC-60** | Integrar `TEAM.md` y `team/` en `main` y mantener el contrato | P1 | S | Atlas + Quill | 0,05 $ | — |
+| **CC-60** ✅ | Integrar `TEAM.md` y `team/` en `main` y mantener el contrato | P1 | S | Atlas + Quill | 0,05 $ | — |
 | **CC-67** | Join espacial de servicios OSM (`toilets`, `shower`, `parking`, bares) | P1 | M | Ledger | 0,35 $ | CC-61 |
 | **CC-68** ✅ | Actualización programada OSM/EEA con PR y detección de formato | P1 | M | Ledger + Probe | 0,30 $ | CC-64, CC-79 |
 | **CC-69** ✅ | Modo OSM: ruta, URL, canonical y `noindex` | P1 | S | Forge + Probe | 0,15 $ | CC-80 |
@@ -114,7 +114,7 @@ API estática `v1` + frontend delgado ([ADR 0005](./docs/adr/0005-api-datos-esta
 | **CC-71** ✅ | CI de datos: `data:health`, `data:check` y tests de scripts | P1 | S | Probe | 0,10 $ | CC-61, CC-79 |
 | **CC-72** ✅ | Accesibilidad y e2e del modo OSM (axe, teclado, 456) | P1 | S | Probe + Iris | 0,15 $ + 0,10 € | CC-69 |
 | **CC-73** ✅ | PWA/offline con datasets versionados y aviso de datos obsoletos | P1 | M | Forge + Probe | 0,20 $ | CC-80 |
-| **CC-74** | README, HANDOFF, caso de estudio y ADRs al día | P1 | S | Quill | 0,10 $ | CC-65 |
+| **CC-74** ✅ | README, HANDOFF, caso de estudio y ADRs al día | P1 | S | Quill | 0,10 $ | CC-65 |
 | **CC-81** | Refactor del frontend: store y URL puros ✅; componentes pendientes | P1 | M | Lumen + Forge | 0,35 $ | CC-80 |
 | **CC-82** ✅ | Contratos de API y CI de datos (tests + drift) | P1 | S | Vega + Probe | 0,15 $ | CC-79 |
 | **CC-75** | i18n del contenido del dataset (ES/EN/CA) | P2 | M | Forge + Quill | 0,35 $ | CC-65 |
@@ -164,6 +164,10 @@ sigue “hasta que salga”.
   las 456 playas; falta medir y decidir si hace falta virtualizar.
 - ✅ **CC-73 · PWA y datos obsoletos.** La API ya se cachea 1 h; el store guarda
   `generatedAt` y avisa si el muestreo tiene más de 30 días. e2e cubre el aviso.
+- ✅ **CC-60 · Equipo en `main`.** `TEAM.md` + `team/` versionados; rama
+  `docs/equipo-agentes` prescindible.
+- ✅ **CC-74 · Documentación.** README, HANDOFF, caso de estudio, `docs/api.md` y
+  ADRs 0005/0006/0007 reflejan API, modos de dataset y calidad EEA/NÁYADE.
 - **Evidencia:** bundle inicial **560,60 → ~415 kB** (~104,2 kB transferidos);
   123 unitarios y 74 e2e (73 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79. No se
