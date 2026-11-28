@@ -703,7 +703,7 @@
         />
       } @placeholder {
         <div
-          class="grid h-full min-h-[26rem] w-full place-items-center bg-sky-100"
+          class="grid h-full min-h-[62dvh] lg:min-h-[26rem] w-full place-items-center bg-sky-100"
           role="status"
           aria-live="polite"
         >
@@ -711,14 +711,16 @@
         </div>
       } @loading (after 100ms; minimum 150ms) {
         <div
-          class="grid h-full min-h-[26rem] w-full place-items-center bg-sky-100"
+          class="grid h-full min-h-[62dvh] lg:min-h-[26rem] w-full place-items-center bg-sky-100"
           role="status"
           aria-live="polite"
         >
           <p class="text-sm font-medium text-slate-600">{{ i18n.t('map.loading') }}</p>
         </div>
       } @error {
-        <div class="grid h-full min-h-[26rem] w-full place-items-center bg-sky-100 p-6 text-center">
+        <div
+          class="grid h-full min-h-[62dvh] lg:min-h-[26rem] w-full place-items-center bg-sky-100 p-6 text-center"
+        >
           <div>
             <p class="text-sm font-semibold text-slate-900">{{ i18n.t('map.loadErrorTitle') }}</p>
             <p class="mt-1 text-xs text-slate-600">{{ i18n.t('detail.loadErrorBody') }}</p>

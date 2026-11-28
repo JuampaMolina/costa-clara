@@ -49,6 +49,30 @@ EN/CA (8.85/9.44 kB) se cargan aparte y no cuentan en el inicial.
 > 560.60 kB es del 28 nov 2026 con el OSM embebido; 401.88 kB tras sacarlo a la
 > API; 401.88 kB tras sacar también el seed y lazy-load de EN/CA.
 
+## Validación local con Lighthouse (2026-11-28)
+
+Build de producción servido estático en local, Lighthouse 13.6, emulación móvil:
+
+| Categoría | Puntuación |
+| --- | ---: |
+| Performance | **96** |
+| Accessibility | **100** |
+| Best practices | **100** |
+| SEO | **100** |
+
+| Métrica | Valor |
+| --- | ---: |
+| FCP | 1,4 s |
+| LCP | 1,4 s |
+| TBT | 90 ms |
+| CLS | 0,105 |
+| Speed Index | 1,4 s |
+
+El CLS viene del reflujo de la cabecera/lista al pasar del estado de carga al
+dataset; no rompe el objetivo (>90), pero queda como margen de mejora. El
+`scrollbar-gutter: stable` y el placeholder del mapa con la misma altura reducen
+el riesgo de saltos en escritorio.
+
 ## Validación en producción (2026-11-26)
 
 Medido con **Lighthouse 13.6** contra `https://costa-clara-k23.pages.dev` (móvil, headless, Chromium de Playwright), con el build final (i18n + mapa diferido):
