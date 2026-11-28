@@ -959,3 +959,17 @@ test('avisa si el muestreo OSM est� desactualizado (CC-73)', async ({ page }) 
   await expect(page.getByTestId('dataset-stale')).toContainText('2020');
   await expect(page.getByTestId('result-count')).toHaveText('456 playas');
 });
+
+test('mantiene el DOM bajo con 456 filas OSM (CC-70)', async ({ page }) => {
+  await page.goto('/osm');
+  await expect(page.getByTestId('result-count')).toHaveText('456 playas');
+
+  const stats = await page.evaluate(() => ({
+    nodes: document.querySelectorAll('*').length,
+    rows: document.querySelectorAll('[data-testid^="beach-row-"]').length,
+  }));
+
+  expect(stats.rows).toBe(456);
+  // 456 filas ≈ 7.000 nodos; 7.500 deja margen sin virtualizar el DOM.
+  expect(stats.nodes).toBeLessThan(7500);
+});
