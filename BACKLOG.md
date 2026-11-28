@@ -75,7 +75,7 @@ nada más”.
 | CC-13 Actualización | Workflow CSV sin fetch; no cubre OSM/EEA | CC-68 |
 | CC-15 Procedencia | El modo OSM etiqueta `blueFlag: false` aunque sea desconocido | CC-61 |
 | CC-34/CC-50 A11y | Probado con 19 playas, no con 456 | CC-72 |
-| CC-03/CC-51 Tests | 118 unitarios y 70 e2e; los scripts de datos aún no tienen tests | CC-71, CC-82 |
+| CC-03/CC-51 Tests | 118 unitarios y 72 e2e; los scripts de datos aún no tienen tests | CC-71, CC-82 |
 
 ### Evidencia que justifica el bloque
 
@@ -87,7 +87,7 @@ nada más”.
   v1 queda en **~414 kB** (~103,9 kB transferidos) + 329,98 kB de mapa diferido.
 - **NÁYADE**: 160 zonas, 7.005 muestras y 223/456 playas emparejadas; sin licencia
   de reutilización publicada.
-- **Tests**: 118 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+- **Tests**: 118 unitarios y 72 e2e (71 pasan; 1 skip de 4K en móvil).
 
 ---
 
@@ -108,11 +108,11 @@ API estática `v1` + frontend delgado ([ADR 0005](./docs/adr/0005-api-datos-esta
 | **CC-65** | Activar dataset real (`dataStatus: real`), atribución y sitemap | P0 | M | Ledger + Forge + Quill | 0,30 $ | CC-64 |
 | **CC-60** | Integrar `TEAM.md` y `team/` en `main` y mantener el contrato | P1 | S | Atlas + Quill | 0,05 $ | — |
 | **CC-67** | Join espacial de servicios OSM (`toilets`, `shower`, `parking`, bares) | P1 | M | Ledger | 0,35 $ | CC-61 |
-| **CC-68** | Actualización programada OSM/EEA con PR y detección de formato | P1 | M | Ledger + Probe | 0,30 $ | CC-64, CC-79 |
+| **CC-68** ✅ | Actualización programada OSM/EEA con PR y detección de formato | P1 | M | Ledger + Probe | 0,30 $ | CC-64, CC-79 |
 | **CC-69** ✅ | Modo OSM: ruta, URL, canonical y `noindex` | P1 | S | Forge + Probe | 0,15 $ | CC-80 |
-| **CC-70** | Rendimiento y UX con 456 playas (lista, filtros, mapa) | P1 | M | Forge + Probe | 0,30 $ | CC-80 |
+| **CC-70** | Rendimiento y UX con 456 playas (content-visibility ✅, medición/virtualización pendiente) | P1 | M | Forge + Probe | 0,30 $ | CC-80 |
 | **CC-71** ✅ | CI de datos: `data:health`, `data:check` y tests de scripts | P1 | S | Probe | 0,10 $ | CC-61, CC-79 |
-| **CC-72** | Accesibilidad y e2e del modo OSM (axe, teclado, 456) | P1 | S | Probe + Iris | 0,15 $ + 0,10 € | CC-69 |
+| **CC-72** ✅ | Accesibilidad y e2e del modo OSM (axe, teclado, 456) | P1 | S | Probe + Iris | 0,15 $ + 0,10 € | CC-69 |
 | **CC-73** | PWA/offline con datasets versionados y aviso de datos obsoletos | P1 | M | Forge + Probe | 0,20 $ | CC-80 |
 | **CC-74** | README, HANDOFF, caso de estudio y ADRs al día | P1 | S | Quill | 0,10 $ | CC-65 |
 | **CC-81** | Refactor del frontend: store y componentes delgados (store ✅, componentes pendientes) | P1 | M | Lumen + Forge | 0,35 $ | CC-80 |
@@ -152,8 +152,15 @@ sigue “hasta que salga”.
   herramienta de verificación (160 zonas, 7.005 muestras, 223/456 playas). EEA
   es la única fuente publicable; NÁYADE no entra en `/api/v1/**` ni en la UI sin
   permiso escrito. Decisión en [ADR 0006](./docs/adr/0006-calidad-eea-nayade.md).
+- ✅ **CC-68 · Actualización programada.** `update-data.yml` valida salud y
+  determinismo antes de importar, regenera la API y abre PR con
+  `beaches.generated.ts` + `public/api/v1`.
+- ✅ **CC-72 · A11y del modo OSM.** axe cubre `/osm` con 456 playas; teclado y
+  live regions siguen en los e2e existentes.
+- **CC-70 (fase 1):** `content-visibility` en las filas reduce layout/paint de
+  las 456 playas; falta medir y decidir si hace falta virtualizar.
 - **Evidencia:** bundle inicial **560,60 → ~414 kB** (~103,9 kB transferidos);
-  118 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+  118 unitarios y 72 e2e (71 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79. No se
   mantienen como tickets duplicados.
 
@@ -180,7 +187,7 @@ sigue “hasta que salga”.
   al activar `?dataset=osm` o `/osm`.
 - **Archivos:** `scripts/build-api.ts`, `public/api/v1/**`, `public/_headers`,
   `ngsw-config.json`, `src/app/core/api/beaches-api.ts`, `beaches-page.ts/html`.
-- **Evidencia:** inicial 560,60 → **~414 kB**; 118 unitarios y 70 e2e (69 pasan);
+- **Evidencia:** inicial 560,60 → **~414 kB**; 118 unitarios y 72 e2e (71 pasan);
   carga/error/reintento cubiertos.
 - **Pendiente:** refactor profundo de componentes (CC-81) y CI de contrato
   (CC-82).

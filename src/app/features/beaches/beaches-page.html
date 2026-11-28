@@ -474,7 +474,7 @@
             <div
               [attr.id]="'beach-item-' + beach.id"
               [attr.data-testid]="'beach-row-' + beach.id"
-              [class]="beachItemClass(selectedId() === beach.id)"
+              [class]="'beach-row ' + beachItemClass(selectedId() === beach.id)"
             >
               <button
                 type="button"

@@ -2,7 +2,7 @@ name: Actualizar datos
 
 on:
   schedule:
-    - cron: "0 6 1 * *"
+    - cron: '0 6 1 * *'
   workflow_dispatch:
 
 permissions:
@@ -26,6 +26,12 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
+      - name: Salud de datos
+        run: npm run data:health
+
+      - name: Datos deterministas
+        run: npm run data:check
+
       - name: Comprobar fuente
         id: check
         run: |
@@ -44,19 +50,27 @@ jobs:
         if: steps.check.outputs.present == 'true'
         run: npm run data:import
 
+      - name: Regenerar API y validar
+        if: steps.check.outputs.present == 'true'
+        run: |
+          npm run data:api
+          npm run data:health
+
       - name: Abrir PR si cambian los datos
         if: steps.check.outputs.present == 'true'
         uses: peter-evans/create-pull-request@v8
         with:
-          commit-message: "data: actualización ${{ steps.date.outputs.date }}"
-          branch: "data/update-${{ steps.date.outputs.date }}"
+          commit-message: 'data: actualización ${{ steps.date.outputs.date }}'
+          branch: 'data/update-${{ steps.date.outputs.date }}'
           base: main
-          title: "Datos: actualización ${{ steps.date.outputs.date }}"
+          title: 'Datos: actualización ${{ steps.date.outputs.date }}'
           body: |
             Actualización programada de los datos de playas, generada por
             `npm run data:import` desde `data/raw/`.
 
             - Revisa el diff de `src/app/core/data/beaches.generated.ts` antes de fusionar.
             - Checklist de revisión: [docs/actualizacion-datos.md](docs/actualizacion-datos.md).
-          add-paths: src/app/core/data/beaches.generated.ts
+          add-paths: |
+            src/app/core/data/beaches.generated.ts
+            public/api/v1
           delete-branch: true

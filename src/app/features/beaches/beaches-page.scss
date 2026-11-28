@@ -1,3 +1,12 @@
 :host {
   display: block;
 }
+
+/*
+ * El modo OSM puede pintar 456 filas. `content-visibility` evita calcular
+ * layout/paint de las que están fuera del viewport sin virtualizar el DOM.
+ */
+.beach-row {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 64px;
+}

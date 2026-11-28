@@ -96,7 +96,7 @@ el front consume `/api/v1/**` y no importa datasets.
 | Prioridad | Tickets | Foco | Agentes |
 |---|---|---|---|
 | **P0** | ✅ CC-61, ✅ CC-63, CC-64, CC-65, ✅ CC-79, ✅ CC-80 | OSM, API, cliente y decisión NÁYADE hechos; faltan EEA y activar datos reales | Vega, Lumen, Ledger, Quill, Probe |
-| **P1** | CC-60, CC-67, CC-68, CC-70, CC-72-CC-74, CC-81 | Servicios OSM, actualización, rendimiento, a11y, PWA, refactor y docs (CC-69/71/82 ✅) | Todos |
+| **P1** | CC-60, CC-67, CC-70, CC-73, CC-74, CC-81 | Servicios OSM, rendimiento, PWA, refactor y docs (CC-68/69/71/72/82 ✅) | Todos |
 | **P2** | CC-75, CC-76, CC-77, CC-78 | i18n del dataset, fotos, CrUX y favoritos/comparador entre datasets | Forge, Iris, Probe |
 
 Coste estimado del bloque: **~4,9 $ de Go + ~0,4 € de Google**. Cabe en el

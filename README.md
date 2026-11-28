@@ -93,7 +93,7 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
   Dataset saneado: sin municipios placeholder, `blueFlag`/`lastSample`
   desconocidos y descripciones en español o vacías.
 - Layout ultrawide/4K y selector de escala de interfaz (Auto/100–150 %).
-- Tests: 118 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+- Tests: 118 unitarios y 72 e2e (71 pasan; 1 skip de 4K en móvil).
 - Importador CSV con validación, fixture y fallback al dataset demo.
 - CI con tests, build y e2e; deploy automático en Cloudflare Pages.
 - Dataset semilla de 19 playas reales (calidad y servicios de ejemplo).

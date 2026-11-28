@@ -62,7 +62,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - Importador CSV con validación (`npm run data:import`), fixture de ejemplo y fallback al seed.
 - Leyenda, diseño responsive y estado vacío.
 - Página 404 propia y título/descripción/Open Graph dinámicos al abrir una playa; imagen OG 1200×630.
-- Tests: 118 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
+- Tests: 118 unitarios y 72 e2e (71 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
 - i18n ES/EN/CA con selector, `?lang=` y persistencia.
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).
 - PWA con banner offline y aviso de actualización; mar con viento real; sitemap regenerable.
@@ -148,9 +148,9 @@ BACKLOG.md                     # histórico + bloque v0.3
 1. **v0.3 / P0:** CC-63 (decisión NÁYADE), CC-64 (calidad EEA) y CC-65 (activar
    datos reales). CC-61 (OSM), CC-79 (API v1) y CC-80 (cliente/lazy) ya están
    hechos.
-2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen), CC-70 (456 playas),
-   CC-72 (a11y), CC-71/CC-82 (CI y contratos) y CC-73 (PWA versionada). CC-69
-   (SEO de `/osm`) ya está hecho.
+2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen), CC-70 (medir 456 y
+   decidir virtualización), CC-73 (PWA versionada) y CC-74 (docs). CC-68/69/71/
+   72/82 ya están hechos.
 3. **v0.3 / P2:** i18n del dataset, fotos, CrUX y favoritos/comparador entre
    datasets.
 4. **Backend runtime:** solo si aparece una necesidad medida; la API v1 es

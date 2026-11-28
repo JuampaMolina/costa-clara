@@ -23,6 +23,12 @@ const scenarios = [
     ready: (page: import('@playwright/test').Page) =>
       expect(page.getByRole('dialog', { name: 'Comparativa de playas' })).toBeVisible(),
   },
+  {
+    name: 'muestreo OSM',
+    path: '/osm',
+    ready: (page: import('@playwright/test').Page) =>
+      expect(page.getByTestId('result-count')).toHaveText('456 playas'),
+  },
 ];
 
 for (const scenario of scenarios) {
