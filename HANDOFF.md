@@ -1,12 +1,12 @@
 ﻿# Costa Clara — Handoff para el siguiente agente
 
-> Lee esto antes de tocar código. La app está desplegada, con CI/CD y e2e. El siguiente bloque es la **v0.3**: sanear el dataset OSM, decidir la vía legal de NÁYADE e importar la calidad EEA. La API v1 y la carga diferida ya están hechas. El plan está en [BACKLOG.md](./BACKLOG.md#v03--datos-reales-dataset-osm-y-pulido), el contrato en [docs/api.md](./docs/api.md) y el equipo en [TEAM.md](./TEAM.md).
+> Lee esto antes de tocar código. La app está desplegada, con CI/CD, e2e y Lighthouse. El bloque **v0.3** está casi cerrado: API v1, seed/OSM por HTTP, i18n lazy, OSM saneado y decisión NÁYADE hechos. Lo que queda son la calidad EEA (bloqueada por red) y fotos/CrUX. El plan está en [BACKLOG.md](./BACKLOG.md#v03--datos-reales-dataset-osm-y-pulido), el contrato en [docs/api.md](./docs/api.md) y el equipo en [TEAM.md](./TEAM.md).
 
 ## Qué es
 
 Observatorio de playas y calidad del agua de Baleares: mapa interactivo, filtros, ficha de playa y estado compartible por URL.
 
-- **Estado:** v0.3 en curso · seed de 19 playas + muestreo OSM de 456 servido por API v1 · desplegada.
+- **Estado:** v0.3 en curso · seed de 19 playas + muestreo OSM de 456 por API v1 · Lighthouse 96/100/100/100 · desplegada.
 - **Demo:** <https://costa-clara-k23.pages.dev>
 - **Repo:** <https://github.com/JuampaMolina/costa-clara>
 - **Local:** `C:\Users\Juampa\.t3\projects\costa-clara`
@@ -43,6 +43,8 @@ npm run data:api       # genera la API estática en public/api/v1
 npm run data:health    # valida integridad de los datasets
 npm run data:check     # regenera y falla si hay drift
 npm run data:example   # prueba el importador con el fixture
+npm run lighthouse     # Lighthouse CI (3 pasadas, umbral 90)
+npm run serve:dist     # sirve el build en :4300
 npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 ```
 
@@ -67,7 +69,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
   lazy. Descripciones del seed traducidas (OSM cae a español).
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).
 - PWA con banner offline y aviso de actualización; mar con viento real; sitemap regenerable.
-- CI (`.github/workflows/ci.yml`) con tests, build, e2e y Lighthouse (≥90); deploy automático en `main` (`.github/workflows/deploy.yml`).
+- CI (`.github/workflows/ci.yml`) con tests, build, e2e y Lighthouse (≥90); deploy automático en `main` (`.github/workflows/deploy.yml`). Lighthouse usa 3 pasadas y mediana; el informe queda como artefacto.
 
 ## Bugs y deuda conocidos
 
@@ -75,12 +77,13 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
   `Baleares`, `blueFlag`/`lastSample` en `null`, descripciones en español o vacías
   e ids únicos. Quedan 424 playas sin servicios (CC-67), 456 sin calidad (CC-64) y
   23 nombres repetidos en coordenadas distintas (legítimos, ids únicos).
-- **Frontend aún acoplado (parcial):** el dataset vive en `BeachesStore` y el OSM
-  se carga bajo demanda, pero `beaches-page.ts` sigue concentrando filtros, URL y
-  presentación. Ticket CC-81 (Lumen).
+- **Frontend:** CC-81 hecho en lo estructural (`BeachesStore`,
+  `BeachesSelectionStore`, `beaches-url.ts`); `beaches-page.ts` sigue siendo el
+  componente grande de filtros/presentación, pero ya no importa datasets ni
+  construye URLs a mano.
 - **SEO del modo OSM:** resuelto en CC-69: `/osm` es canónica, `/real` redirige,
-  `noindex, follow` y `buildBeachUrl` distingue dataset. Queda CC-71/CC-82 para
-  CI de datos.
+  `noindex, follow` y `buildBeachUrl` distingue dataset. CC-71/CC-82 (CI de datos)
+  también están hechos.
 - **NÁYADE:** scraper y join ya están en `main` como verificación interna (223/456
   playas), pero NÁYADE no tiene licencia de reutilización. No publicar sin permiso
   escrito; decisión en [ADR 0006](./docs/adr/0006-calidad-eea-nayade.md).
@@ -153,8 +156,8 @@ BACKLOG.md                     # histórico + bloque v0.3
    datos/selección/URL) ya está hecho.
 3. **Bloqueos externos:** CC-67 (Overpass), CC-76 (faltan fotos con licencia) y
    CC-77 (CrUX/Lighthouse no medibles aquí). No inventar datos.
-4. **v0.3 / P2:** i18n del dataset, fotos, CrUX y favoritos/comparador entre
-   datasets.
+4. **v0.3 / P2:** fotos con licencia y CrUX. i18n del seed y favoritas entre
+   datasets ya están hechos.
 5. **Backend runtime:** solo si aparece una necesidad medida; la API v1 es
    estática y no hay que añadir Worker/D1 por ahora.
 6. **Mantenimiento:** CrUX/Lighthouse, dependencias y revisión de datos.
