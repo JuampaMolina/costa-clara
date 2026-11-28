@@ -1,6 +1,6 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { DatasetId } from '../data/beaches';
+import { DatasetId } from '../data/datasets';
 import { TranslationService } from '../i18n/translation.service';
 import { Beach } from '../models/beach';
 

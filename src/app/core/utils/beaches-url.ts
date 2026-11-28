@@ -1,4 +1,4 @@
-import { DatasetId } from '../data/beaches';
+import { DatasetId } from '../data/datasets';
 import { DEFAULT_LANG, Lang } from '../i18n/translations';
 import { IslandId, ServiceId, WaterQuality } from '../models/beach';
 import { AccessibilityFilter, BeachSort, compareIdsToParam, servicesToParam } from './beach-filter';

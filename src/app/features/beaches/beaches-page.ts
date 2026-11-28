@@ -10,7 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DATA_STATUS, DatasetId } from '../../core/data/beaches';
+import { DatasetId } from '../../core/data/datasets';
 import { TranslationService } from '../../core/i18n/translation.service';
 import { Lang, SUPPORTED_LANGS } from '../../core/i18n/translations';
 import {
@@ -80,7 +80,7 @@ export class BeachesPage {
   private readonly selection = inject(BeachesSelectionStore);
   private readonly destroyRef = inject(DestroyRef);
 
-  readonly dataStatus = DATA_STATUS;
+  readonly dataStatus = this.store.status;
   readonly langs = SUPPORTED_LANGS;
   readonly maxCompareBeaches = MAX_COMPARE_BEACHES;
 

@@ -66,7 +66,7 @@ nada más”.
 
 | Ticket                   | Estado real                                                           | Acción       |
 | ------------------------ | --------------------------------------------------------------------- | ------------ |
-| CC-41 Rendimiento        | El OSM subió el inicial a 560,60 kB; la API v1 lo dejó en **~424 kB** | CC-80 ✅     |
+| CC-41 Rendimiento        | El OSM subió el inicial a 560,60 kB; la API v1 lo dejó en **~402 kB** | CC-80 ✅     |
 | CC-42 Fotos / OG         | Solo hay OG genérica; no hay fotos de playas                          | CC-76        |
 | CC-52 i18n               | UI + seed traducidos; OSM cae a español                               | CC-75 ✅     |
 | CC-53 SEO                | `/osm` ya tiene `noindex`, canonical propio y `/real` redirige        | CC-69 ✅     |
@@ -84,7 +84,7 @@ nada más”.
   vacías y 0 con términos ingleses; 23 nombres repetidos en coordenadas distintas
   y 456 ids únicos.
 - **Bundle**: el OSM embebido subió el inicial a 560,60 kB; tras sacarlo a la API
-  v1 queda en **~424 kB** (~106,5 kB transferidos) + 329,98 kB de mapa diferido.
+  v1 queda en **~402 kB** (~100,7 kB transferidos) + 329,98 kB de mapa diferido.
 - **NÁYADE**: 160 zonas, 7.005 muestras y 223/456 playas emparejadas; sin licencia
   de reutilización publicada.
 - **Tests**: 131 unitarios y 80 e2e (79 pasan; 1 skip de 4K en móvil).
@@ -137,6 +137,9 @@ sigue “hasta que salga”.
   runtime, cachea en memoria y permite reintentar. El dataset OSM ya no se
   importa en `beaches.ts`; se pide al activar `?dataset=osm` o `/osm`. La lista
   muestra carga, error y reintento.
+- ✅ **Bundle: seed por API + i18n lazy.** El front pide también
+  `/api/v1/datasets/seed.json` y carga EN/CA con `import()`; inicial
+  **423,75 → 401,88 kB** (106,51 → 100,67 kB transferidos).
 - ✅ **CC-61 · Dataset OSM saneado.** `buildOsmDataset` vive en
   `core/utils/osm-dataset.ts` con tests; 0 municipios `Baleares`, 0 descripciones
   en inglés, `blueFlag`/`lastSample` en `null`, ids únicos y servicios mapeados.
@@ -183,7 +186,7 @@ sigue “hasta que salga”.
   responde. `npm run data:eea:fetch` deja el fichero en `data/raw/eea/`
   (ignorado) cuando el host sea accesible. Plan y criterios en
   [docs/eea.md](./docs/eea.md). No se inventa la calidad.
-- **Evidencia:** bundle inicial **560,60 → ~424 kB** (~106,5 kB transferidos);
+- **Evidencia:** bundle inicial **560,60 → ~402 kB** (~100,7 kB transferidos);
   131 unitarios y 80 e2e (79 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79. No se
   mantienen como tickets duplicados.
@@ -223,7 +226,7 @@ y NÁYADE queda fuera de la API.
   al activar `?dataset=osm` o `/osm`.
 - **Archivos:** `scripts/build-api.ts`, `public/api/v1/**`, `public/_headers`,
   `ngsw-config.json`, `src/app/core/api/beaches-api.ts`, `beaches-page.ts/html`.
-- **Evidencia:** inicial 560,60 → **~424 kB**; 131 unitarios y 80 e2e (79 pasan);
+- **Evidencia:** inicial 560,60 → **~402 kB**; 131 unitarios y 80 e2e (79 pasan);
   carga/error/reintento cubiertos.
 - **Pendiente:** refactor profundo de componentes (CC-81) y CI de contrato
   (CC-82).

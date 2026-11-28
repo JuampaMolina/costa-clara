@@ -63,8 +63,8 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - Leyenda, diseño responsive y estado vacío.
 - Página 404 propia y título/descripción/Open Graph dinámicos al abrir una playa; imagen OG 1200×630.
 - Tests: 131 unitarios y 80 e2e (79 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
-- i18n ES/EN/CA con selector, `?lang=` y persistencia; descripciones del seed
-  traducidas (OSM cae a español).
+- i18n ES/EN/CA con selector, `?lang=` y persistencia; ES en el inicial y EN/CA
+  lazy. Descripciones del seed traducidas (OSM cae a español).
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).
 - PWA con banner offline y aviso de actualización; mar con viento real; sitemap regenerable.
 - CI (`.github/workflows/ci.yml`) y deploy automático en `main` (`.github/workflows/deploy.yml`).
@@ -105,7 +105,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 src/app/
   core/
     api/beaches-api.ts         # cliente HTTP, validación y caché
-    data/beaches.ts            # selector del dataset curado (sin OSM)
+    data/beaches.ts            # build-time: alimenta API/sitemap; el front no lo importa
     data/beaches.generated.ts  # salida del importador (null = demo)
     data/beaches-osm.generated.ts # fuente del generador de API, no del front
     data/beaches.seed.ts       # dataset de demostración
@@ -169,7 +169,7 @@ El bloque v0.1–v0.2 (36 tickets) está cerrado; el v0.3 está abierto.
 - **API-first, sin backend runtime.** Los datos se sirven en `/api/v1/**`; el front no importa datasets. Si se añade Worker/D1/Supabase, documenta variables de entorno, secretos y ADR.
 - **No cambiar el stack** (Angular/OpenLayers/Tailwind) ni migrar a otro framework.
 - **Tailwind 4** se configura con `.postcssrc.json` y `@import "tailwindcss"` en `src/styles.css`. No hace falta `tailwind.config.js`.
-- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Ahora mismo **~424 kB inicial** (~106,5 kB transferidos) + 329,98 kB de mapa diferido; el OSM ya no está en el bundle.
+- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Ahora mismo **~402 kB inicial** (~100,7 kB transferidos) + 329,98 kB de mapa diferido; el OSM ya no está en el bundle.
 - **No tocar el CV** de `C:\Users\Juampa\.t3\projects\cv`; es otro repo.
 
 ## Criterio de “terminado”

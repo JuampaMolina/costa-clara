@@ -160,10 +160,10 @@ describe('SeoService', () => {
     expect(doc.getElementById(BEACH_JSONLD_ID)).toBeNull();
   });
 
-  it('traduce el título y las descripciones según el idioma activo', () => {
+  it('traduce el título y las descripciones según el idioma activo', async () => {
     const i18n = TestBed.inject(TranslationService);
 
-    i18n.setLang('en');
+    await i18n.setLang('en');
     service.update(null);
     expect(title.getTitle()).toBe('Costa Clara · Balearic Beaches');
     expect(meta.getTag('name="description"')?.content).toContain('Interactive map');
@@ -172,7 +172,7 @@ describe('SeoService', () => {
     expect(title.getTitle()).toBe('Es Trenc · Costa Clara');
     expect(meta.getTag('name="description"')?.content).toContain('excellent water quality');
 
-    i18n.setLang('ca');
+    await i18n.setLang('ca');
     service.update(null);
     expect(title.getTitle()).toBe('Costa Clara · Platges de les Balears');
     expect(meta.getTag('name="description"')?.content).toContain('Mapa interactiu');

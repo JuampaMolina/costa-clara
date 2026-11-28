@@ -43,7 +43,7 @@
           >
             {{ i18n.t('header.osmSampleBadge') }}
           </span>
-        } @else if (dataStatus === 'demo') {
+        } @else if (dataStatus() === 'demo') {
           <span
             class="hidden rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-[0.6875rem] font-medium text-amber-700 sm:inline"
           >
@@ -584,13 +584,13 @@
               </div>
             </div>
           } @empty {
-            @if (dataset() === 'osm' && datasetState() === 'loading') {
+            @if (datasetState() === 'loading') {
               <div class="px-4 py-10 text-center" data-testid="dataset-loading" role="status">
                 <p class="text-sm font-semibold text-slate-700">
                   {{ i18n.t('dataset.loading') }}
                 </p>
               </div>
-            } @else if (dataset() === 'osm' && datasetState() === 'error') {
+            } @else if (datasetState() === 'error') {
               <div class="px-4 py-10 text-center" data-testid="dataset-error" role="alert">
                 <p class="text-sm font-semibold text-slate-700">
                   {{ i18n.t('dataset.errorTitle') }}

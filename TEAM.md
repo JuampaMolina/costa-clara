@@ -157,8 +157,8 @@ Los prompts completos están en [`team/`](team/):
 - **No cambiar el stack** (Angular/OpenLayers/Tailwind) ni migrar de framework.
 - **Tailwind 4** se configura con `.postcssrc.json` y `@import "tailwindcss"` en
   `src/styles.css`; no hay `tailwind.config.js`.
-- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Hoy **~424 kB
-  inicial** (~106,5 kB transferidos) + 330 kB de mapa diferido; el dataset OSM ya
+- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Hoy **~402 kB
+  inicial** (~100,7 kB transferidos) + 330 kB de mapa diferido; el dataset OSM ya
   no está en el bundle.
 - **No tocar el CV** de `C:\Users\Juampa\.t3\projects\cv`.
 - **Criterio de terminado:** `npm run build`, `npm test -- --watch=false` y

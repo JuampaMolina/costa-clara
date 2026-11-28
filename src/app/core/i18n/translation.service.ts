@@ -3,10 +3,10 @@ import { Accessibility, Beach, IslandId, WaterQuality } from '../models/beach';
 import { QualityTrend } from '../utils/beach-history';
 import {
   DEFAULT_LANG,
+  ES_TRANSLATIONS,
   LANG_LOCALES,
   Lang,
   SUPPORTED_LANGS,
-  TRANSLATIONS,
   TranslationKey,
 } from './translations';
 
@@ -34,34 +34,46 @@ export function interpolate(template: string, params?: TranslationParams): strin
 export class TranslationService {
   private readonly document = inject(DOCUMENT);
   private readonly _lang = signal<Lang>(this.resolveInitialLang());
+  private readonly dictionaries = signal<Partial<Record<Lang, Record<TranslationKey, string>>>>({
+    es: ES_TRANSLATIONS,
+  });
+  private readonly readyPromise: Promise<void>;
 
   readonly lang = this._lang.asReadonly();
   readonly locale = computed(() => LANG_LOCALES[this._lang()]);
 
   constructor() {
     this.syncDocumentLang(this._lang());
+    this.readyPromise = this.ensureDictionary(this._lang());
+  }
+
+  /** Espera a que el diccionario del idioma activo esté cargado. */
+  whenReady(): Promise<void> {
+    return this.readyPromise;
   }
 
   t(key: TranslationKey, params?: TranslationParams): string {
-    const active = TRANSLATIONS[this._lang()];
-    const template = active?.[key] || TRANSLATIONS[DEFAULT_LANG][key] || key;
+    const active = this.dictionaries()[this._lang()] ?? ES_TRANSLATIONS;
+    const template = active[key] || ES_TRANSLATIONS[key] || key;
     return interpolate(template, params);
   }
 
-  setLang(lang: Lang): void {
+  async setLang(lang: Lang): Promise<void> {
     const next = parseLang(lang) ?? DEFAULT_LANG;
     this._lang.set(next);
     this.syncDocumentLang(next);
     this.writeStorage(next);
+    await this.ensureDictionary(next);
   }
 
   /** Sincroniza el idioma desde la URL sin sobrescribir la preferencia guardada. */
-  syncFromUrl(raw: string | null | undefined): void {
+  async syncFromUrl(raw: string | null | undefined): Promise<void> {
     const fromUrl = parseLang(raw);
     if (!fromUrl || fromUrl === this._lang()) return;
 
     this._lang.set(fromUrl);
     this.syncDocumentLang(fromUrl);
+    await this.ensureDictionary(fromUrl);
   }
 
   langLabel(lang: Lang): string {
@@ -125,6 +137,20 @@ export class TranslationService {
   private syncDocumentLang(lang: Lang): void {
     if (this.document.documentElement) {
       this.document.documentElement.lang = lang;
+    }
+  }
+
+  private async ensureDictionary(lang: Lang): Promise<void> {
+    if (lang === 'es' || this.dictionaries()[lang]) return;
+
+    try {
+      const dictionary =
+        lang === 'en'
+          ? (await import('./translations.en')).EN_TRANSLATIONS
+          : (await import('./translations.ca')).CA_TRANSLATIONS;
+      this.dictionaries.update((current) => ({ ...current, [lang]: dictionary }));
+    } catch {
+      // Si falla la carga, se mantiene ES como fallback.
     }
   }
 

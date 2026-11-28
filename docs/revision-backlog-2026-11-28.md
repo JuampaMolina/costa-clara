@@ -41,13 +41,13 @@ OSM antes de activar `dataStatus: real` y sacar el dataset OSM del bundle inicia
 | Métrica                       |                                  Valor |
 | ----------------------------- | -------------------------------------: |
 | Bundle inicial (OSM embebido) | **560,60 kB** (108,64 kB transferidos) |
-| Bundle inicial (API v1)       |   **~424 kB** (~106,5 kB transferidos) |
+| Bundle inicial (API v1)       |   **~402 kB** (~100,7 kB transferidos) |
 | Mapa diferido                 |                              329,98 kB |
-| Tests unitarios               | 131 |
+| Tests unitarios               |                                    131 |
 | Tests e2e                     |            80 (79 pasan; 1 skip de 4K) |
 
 El salto de ~381 kB a 560,60 kB era el dataset OSM importado de forma estática en
-`core/data/beaches.ts`; al sacarlo a `/api/v1/**` baja a ~424 kB.
+`core/data/beaches.ts`; al sacarlo a `/api/v1/**` baja a ~402 kB.
 
 ### Dataset OSM (456 playas)
 
@@ -204,8 +204,9 @@ front** y servirlo por una API estática versionada:
 - **CC-80 · Cliente y carga diferida:** `BeachesApi` valida el contrato, cachea y
   permite reintentar; `beaches.ts` ya no importa el dataset OSM. La lista muestra
   carga/error/reintento.
-- **Resultado:** bundle inicial **560,60 → ~424 kB** (~106,5 kB transferidos),
-  131 unitarios y 80 e2e (79 pasan; 1 skip de 4K en móvil).
+- **Resultado:** bundle inicial **560,60 → 401,88 kB** (100,67 kB transferidos),
+  131 unitarios y 80 e2e (79 pasan; 1 skip de 4K en móvil). El seed se pide por
+  API y EN/CA se cargan bajo demanda.
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79.
 - **Equipo:** se añaden **Vega** (API y datos) y **Lumen** (refactor frontend),
   con prompts en [`team/`](../team/).

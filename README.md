@@ -86,10 +86,11 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
 - Reportar datos incorrectos y SEO técnico (sitemap, JSON-LD, canonical).
 - PWA instalable con offline, banner sin conexión y aviso de nueva versión.
 - Mar con oleaje, periodo, temperatura y viento reales; sitemap regenerable.
-- i18n ES/EN/CA con selector, `?lang=` y persistencia; descripciones del seed
-  traducidas (OSM cae a español).
+- i18n ES/EN/CA con selector, `?lang=` y persistencia; ES en el inicial y EN/CA
+  lazy. Descripciones del seed traducidas (OSM cae a español).
 - API estática v1 (`/api/v1/**`) con 19 + 456 playas, validación de contrato,
-  caché CDN/PWA y cliente `BeachesApi` con carga, error y reintento.
+  caché CDN/PWA y cliente `BeachesApi` con carga, error y reintento. El front no
+  importa datasets: pide seed y OSM por HTTP; EN/CA se cargan bajo demanda.
 - Muestreo OSM de 456 playas con nombre y modo de prueba `?dataset=osm` / `/osm`
   (`/real` redirige a `/osm`; calidad `sin-datos`, noindex) cargado bajo demanda.
   Dataset saneado: sin municipios placeholder, `blueFlag`/`lastSample`

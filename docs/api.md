@@ -103,7 +103,8 @@ payload sin romper `v1` (cambio aditivo).
 ## Cliente en el front
 
 - [`BeachesApi`](../src/app/core/api/beaches-api.ts) es el **único** punto que
-  hace HTTP para datos.
+  hace HTTP para datos. El seed y el OSM se piden a
+  `/api/v1/datasets/{seed,osm}.json`; el front no importa ningún dataset.
 - Valida el contrato en runtime (`parseDatasetResponse`): versión, `count`,
   forma de cada playa.
 - Cachea en memoria por dataset y comparte la petición (`shareReplay`).

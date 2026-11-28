@@ -13,7 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslationService } from '../../core/i18n/translation.service';
-import { DatasetId } from '../../core/data/beaches';
+import { DatasetId } from '../../core/data/datasets';
 import { TranslationKey } from '../../core/i18n/translations';
 import { Beach, QUALITY_COLORS } from '../../core/models/beach';
 import { AnalyticsService } from '../../core/services/analytics';

@@ -14,8 +14,10 @@ front y back sin romper el producto.
 - **Standalone components** y **signals** (`signal`, `computed`, `effect`).
 - **OnPush** en todos los componentes.
 - **Control flow nuevo** (`@if`, `@for`, `@defer`).
-- **Lazy chunks:** mapa (330 kB), ficha (22 kB) y comparador (19 kB) se cargan
-  aparte del inicial; el dataset OSM se pide por HTTP solo al activar `/osm`.
+- **Lazy chunks:** mapa (330 kB), ficha (22 kB), comparador (19 kB) y
+  diccionarios EN/CA (~9 kB cada uno) se cargan aparte del inicial.
+- **Seed y OSM por API:** el front no importa ningún dataset; pide
+  `/api/v1/datasets/{seed,osm}.json` y cachea la respuesta.
 - **Producción optimizada:** minificación, hashing, service worker PWA y
   budgets en `angular.json`.
 - **Runtime validation** del contrato de API y cliente HTTP único.
@@ -24,10 +26,6 @@ front y back sin romper el producto.
 
 - **Route-level lazy loading** para la página principal. No ayuda: es la ruta
   inicial; sí podría aplicarse a `NotFound` (peso mínimo).
-- **i18n lazy:** los diccionarios ES/EN/CA van en el inicial. Cargar EN/CA bajo
-  demanda ahorraría ~17 kB de entrada.
-- **Seed vía API:** `beaches.seed.ts` sigue en el bundle. Moverlo a
-  `/api/v1/datasets/seed.json` dejaría el front sin datos estáticos.
 - **`NgOptimizedImage`:** no hay fotos todavía; aplica a CC-76.
 - **SSR/hydration:** no se usa. Útil si el SEO de fichas crece, pero añade
   servidor y complejidad.
@@ -38,12 +36,14 @@ front y back sin romper el producto.
 
 | Parte             |           Raw |      Transfer |
 | ----------------- | ------------: | ------------: |
-| `main`            |     381,62 kB |      99,14 kB |
+| `main`            |     359,82 kB |      93,34 kB |
 | `styles`          |      42,06 kB |       7,32 kB |
-| **Inicial**       | **423,75 kB** | **106,51 kB** |
+| **Inicial**       | **401,88 kB** | **100,67 kB** |
 | Mapa (lazy)       |     329,98 kB |      83,92 kB |
 | Ficha (lazy)      |      22,33 kB |       6,32 kB |
 | Comparador (lazy) |      18,97 kB |       4,66 kB |
+| `translations-en` |       8,85 kB |       2,52 kB |
+| `translations-ca` |       9,44 kB |       2,94 kB |
 
 El raw no es lo que descarga el usuario. El objetivo razonable no es “bajar de
 400 kB raw”, sino **mantener el transfer por debajo de ~110 kB** y no meter
@@ -167,13 +167,14 @@ No microservicios. Una API, un contrato, un deploy.
 ## 6. Orden de migración
 
 1. **Extraer contratos** a `libs/contracts` (o `packages/contracts`) y hacer que
-   `BeachesApi` valide con ellos.
-2. **Sacar el seed del bundle**: `beaches.seed.ts` → `seed.json` de la API.
-3. **Lazy i18n**: ES fijo, EN/CA por `import()`.
+   `BeachesApi` valide con ellos. Pendiente.
+2. ✅ **Seed vía API**: `beaches.seed.ts` ya no se importa en el front; se pide a
+   `/api/v1/datasets/seed.json`.
+3. ✅ **Lazy i18n**: ES queda en el inicial; EN/CA se cargan por `import()`.
 4. **Separar el pipeline** (`scripts/` + `public/api`) en `apps/api-data` o repo
    aparte; publicar la API como artefacto.
 5. **Nx** solo si se añade `apps/api` runtime; si no, npm workspaces basta.
-6. **Bajar budgets** a ~500 kB raw / ~110 kB transfer.
+6. **Bajar budgets** a ~450 kB raw / ~105 kB transfer.
 
 ## 7. Regla de oro
 

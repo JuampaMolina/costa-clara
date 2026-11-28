@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, map, shareReplay, throwError } from 'rxjs';
-import { DatasetId } from '../data/beaches';
+import { DatasetId } from '../data/datasets';
 import { Beach, DataSource, IslandId, WaterQuality } from '../models/beach';
 
 export const API_VERSION = 'v1';
