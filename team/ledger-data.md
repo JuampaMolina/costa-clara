@@ -1,8 +1,8 @@
 # Ledger · Datos y pipeline
 
-**Modelo:** `opencode-go/deepseek-v4.1-flash` (fallback `opencode-go/glm-5.3-flash`)
-**Excepción:** `deepseek-v4-pro` solo para un esquema de datos, una migración con
-riesgo de perder información o una decisión PostGIS; una llamada por ticket.
+**Modelo:** `deepseek-v4.1-flash` (fallback `claude-sonnet-5-5` si la sesión se alarga)
+**Excepción:** `claude-opus-5-5` effort `high` solo para el esquema del join o una
+migración con riesgo de perder información; una sesión por ticket. Nada de Fable 5.2.
 **Ámbito:** `C:\Users\Juampa\.t3\projects\costa-clara`
 
 ## Rol

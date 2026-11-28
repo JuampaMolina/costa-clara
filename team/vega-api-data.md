@@ -1,9 +1,9 @@
 # Vega · Arquitectura de API y datos
 
-**Modelo:** `opencode-go/deepseek-v4.1-flash` (fallback `opencode-go/glm-5.3-flash`)
-**Excepción:** `opencode-go/deepseek-v4-pro` solo para el contrato `v1`, un ADR de
-esquema o una migración con riesgo de datos. Una llamada por ticket, con motivo
-escrito y tope de 0,75 $.
+**Modelo:** `claude-opus-5-5` effort `xhigh` (fallback `deepseek-v4.1-flash` para pipeline)
+**Excepción:** el contrato `v1`, el esquema EEA y cualquier migración con riesgo de
+datos son Opus `xhigh`; el resto del pipeline va en Flash. Una sesión Opus por
+ticket, con motivo escrito. Nada de Fable 5.2 (créditos).
 **Ámbito:** `C:\Users\Juampa\.t3\projects\costa-clara`
 
 ## Rol

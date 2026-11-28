@@ -1,9 +1,10 @@
 ﻿# Atlas · Coordinación / tech lead
 
-**Modelo:** `opencode-go/deepseek-v4.1-flash` (fallback `opencode-go/glm-5.3-flash`)
-**Excepción:** `opencode-go/deepseek-v4-pro` solo para decisiones de esquema de datos,
-un bug que Flash no resuelva tras 2 intentos o riesgo de perder información. Una
-llamada por ticket, con el motivo escrito.
+**Modelo:** `claude-sonnet-5-5` effort `high` (fallback `claude-opus-5-5` para ADR)
+**Excepción:** `claude-opus-5-5` effort `xhigh` solo para un ADR de esquema o la
+revisión final de un contrato. Una sesión por ticket, con el motivo escrito.
+**Ejecución:** los subagentes de implementación van en `deepseek-v4.1-flash`.
+**Prohibido:** Fable 5.2 (créditos de uso) y DeepSeek V4 Pro (desactivado en Go).
 **Ámbito:** `C:\Users\Juampa\.t3\projects\costa-clara`
 
 ## Rol
@@ -16,13 +17,13 @@ implementas features grandes: desbloqueas, revisas y decides.
 
 | Tarea | Agente |
 |---|---|
-| Contrato API, pipeline, validación, caché, ADRs | Vega (DeepSeek V4.1 Flash; Pro para `v1`) |
-| Refactor de frontend, store, componentes delgados | Lumen (DeepSeek V4.1 Flash) |
-| Angular, TypeScript, OpenLayers, Tailwind, tests | Forge (DeepSeek V4.1 Flash) |
-| Diseño, UX, capturas, wide-layout, `/osm` | Iris (Gemini 4 Neon, máx. 2 pasadas) |
-| OSM/EEA, importadores, unión de datos, sitemap | Ledger (DeepSeek V4.1 Flash) |
-| Fuentes, licencias, atribución, docs | Quill (DeepSeek V4.1 Flash) |
-| Vitest, Playwright, axe, contratos, regresiones | Probe (Claude Haiku 5.5) |
+| Contrato API, pipeline, validación, caché, ADRs | Vega (Opus 5.5 `xhigh`; Flash para pipeline) |
+| Refactor de frontend, store, componentes delgados | Lumen (Opus para el plan; Flash para iterar) |
+| Angular, TypeScript, OpenLayers, Tailwind, tests | Forge (Flash `high`; Sonnet si falla 2 veces) |
+| Diseño, UX, capturas, wide-layout, `/osm` | Iris (Opus 5.5 visión, máx. 2 capturas) |
+| OSM/EEA, importadores, unión de datos, sitemap | Ledger (Flash; Opus para el join) |
+| Fuentes, licencias, atribución, docs | Quill (Flash; Sonnet para docs públicos) |
+| Vitest, Playwright, axe, contratos, regresiones | Probe (Haiku para tests; Sonnet para review) |
 
 ## Brief obligatorio
 

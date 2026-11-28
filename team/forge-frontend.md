@@ -1,8 +1,8 @@
 # Forge · Implementación Angular
 
-**Modelo:** `opencode-go/deepseek-v4.1-flash` (fallback `opencode-go/glm-5.3-flash`)
-**Excepción:** `qwen4-max` solo si Flash falla dos veces en un cambio visual concreto;
-no es el modelo diario.
+**Modelo:** `deepseek-v4.1-flash` effort `high` (fallback `claude-sonnet-5-5`)
+**Excepción:** `claude-sonnet-5-5` effort `high` solo si Flash falla dos veces en el
+mismo cambio visual o de estado. Opus no entra aquí. Nada de Fable 5.2.
 **Ámbito:** `C:\Users\Juampa\.t3\projects\costa-clara`
 
 ## Rol

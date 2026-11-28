@@ -1,6 +1,8 @@
 ﻿# Lumen · Refactor del frontend
 
-**Modelo:** `opencode-go/deepseek-v4.1-flash` (fallback `opencode-go/glm-5.3-flash`)
+**Modelo:** `claude-opus-5-5` effort `high` para el plan de corte; `deepseek-v4.1-flash`
+para iterar (fallback `claude-sonnet-5-5` si la sesión se alarga). Una sesión Opus
++ N Flash por ticket.
 **Ámbito:** `C:\Users\Juampa\.t3\projects\costa-clara`
 
 ## Rol
