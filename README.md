@@ -38,6 +38,8 @@ npm test         # tests unitarios
 npm run test:e2e # tests e2e con Playwright (desktop + móvil)
 npm run data:import  # importa data/raw y regenera el dataset
 npm run data:api     # genera la API estática en public/api/v1
+npm run data:health  # valida integridad de los datasets
+npm run data:check   # regenera y falla si hay drift
 npm run data:example # prueba el importador con el fixture
 npm run deploy   # build + deploy manual a Cloudflare Pages
 ```
@@ -91,7 +93,7 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
   Dataset saneado: sin municipios placeholder, `blueFlag`/`lastSample`
   desconocidos y descripciones en español o vacías.
 - Layout ultrawide/4K y selector de escala de interfaz (Auto/100–150 %).
-- Tests: 103 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+- Tests: 107 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
 - Importador CSV con validación, fixture y fallback al dataset demo.
 - CI con tests, build y e2e; deploy automático en Cloudflare Pages.
 - Dataset semilla de 19 playas reales (calidad y servicios de ejemplo).

@@ -50,7 +50,7 @@ peticiones y se agotó el crédito; aquí Neon solo hace auditorías puntuales.
   fichero.
 - **Briefs de ≤ 2k tokens** con archivos y criterios de aceptación. Prohibido
   “lee todo el repo”.
-- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (103 unitarios
+- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (107 unitarios
   + e2e) solo al cerrar el ticket. No reejecutar Lighthouse ni Playwright completos
   en cada iteración.
 - **Contexto caro, contexto útil.** No leer `node_modules/`, `dist/`,
@@ -96,7 +96,7 @@ el front consume `/api/v1/**` y no importa datasets.
 | Prioridad | Tickets | Foco | Agentes |
 |---|---|---|---|
 | **P0** | ✅ CC-61, CC-63, CC-64, CC-65, ✅ CC-79, ✅ CC-80 | OSM saneado, API v1 y cliente hechos; faltan NÁYADE, EEA y activar datos reales | Vega, Lumen, Ledger, Quill, Probe |
-| **P1** | CC-60, CC-67, CC-68, CC-70-CC-74, CC-81, CC-82 | Servicios OSM, actualización, rendimiento, CI de datos, a11y, PWA, refactor y contratos (CC-69 ✅) | Todos |
+| **P1** | CC-60, CC-67, CC-68, CC-70, CC-72-CC-74, CC-81 | Servicios OSM, actualización, rendimiento, a11y, PWA, refactor y docs (CC-69/71/82 ✅) | Todos |
 | **P2** | CC-75, CC-76, CC-77, CC-78 | i18n del dataset, fotos, CrUX y favoritos/comparador entre datasets | Forge, Iris, Probe |
 
 Coste estimado del bloque: **~4,9 $ de Go + ~0,4 € de Google**. Cabe en el

@@ -97,7 +97,7 @@ git, que es lo correcto.
 | CC-13 Actualización | Workflow CSV sin fetch; no cubre OSM/EEA | CC-68 |
 | CC-15 Procedencia | El modo OSM muestra fuente/licencia, pero `blueFlag: false` induce a error | CC-61 |
 | CC-34/CC-50 A11y | Probado con 19 playas, no con 456 | CC-72 |
-| CC-03/CC-51 Tests | 103 unitarios y 70 e2e; los scripts de datos no tienen tests | CC-71, CC-82 |
+| CC-03/CC-51 Tests | 107 unitarios y 70 e2e; los scripts de datos no tienen tests | CC-71, CC-82 |
 
 ## 5. Bloque v0.3
 
@@ -204,7 +204,7 @@ front** y servirlo por una API estática versionada:
   permite reintentar; `beaches.ts` ya no importa el dataset OSM. La lista muestra
   carga/error/reintento.
 - **Resultado:** bundle inicial **560,60 → ~414 kB** (~103,9 kB transferidos),
-  103 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+  107 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79.
 - **Equipo:** se añaden **Vega** (API y datos) y **Lumen** (refactor frontend),
   con prompts en [`team/`](../team/).

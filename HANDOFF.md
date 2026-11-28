@@ -40,6 +40,8 @@ npm test -- --watch=false
 npm run test:e2e       # Playwright, desktop + móvil
 npm run data:import    # importa data/raw y regenera el dataset
 npm run data:api       # genera la API estática en public/api/v1
+npm run data:health    # valida integridad de los datasets
+npm run data:check     # regenera y falla si hay drift
 npm run data:example   # prueba el importador con el fixture
 npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 ```
@@ -60,7 +62,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - Importador CSV con validación (`npm run data:import`), fixture de ejemplo y fallback al seed.
 - Leyenda, diseño responsive y estado vacío.
 - Página 404 propia y título/descripción/Open Graph dinámicos al abrir una playa; imagen OG 1200×630.
-- Tests: 103 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
+- Tests: 107 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
 - i18n ES/EN/CA con selector, `?lang=` y persistencia.
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).
 - PWA con banner offline y aviso de actualización; mar con viento real; sitemap regenerable.

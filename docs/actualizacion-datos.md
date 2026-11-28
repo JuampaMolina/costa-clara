@@ -22,10 +22,12 @@ Si la fuente cambia de formato, `npm run data:import` falla y no se abre PR: el 
 
 El pipeline nuevo no usa el CSV mensual: OSM se muestrea con Overpass
 (`data/raw/overpass/`) y EEA se importará con licencia CC BY 4.0 (CC-64). La API
-v1 se regenera con `npm run data:api` (también en `prebuild`). El workflow debe
-ejecutar `data:osm` + `data:api` + `data:check` y, si EEA cambia de formato,
-fallar en rojo sin publicar datos vacíos (CC-68). Hasta entonces, el workflow
-mensual sigue siendo el del CSV y no toca el modo OSM.
+v1 se regenera con `npm run data:api` (también en `prebuild`). `data:health`
+valida integridad y `data:check` regenera y falla si hay drift; ambos corren en
+CI. El workflow debe ejecutar `data:osm` + `data:api` + `data:health` +
+`data:check` y, si EEA cambia de formato, fallar en rojo sin publicar datos vacíos
+(CC-68). Hasta entonces, el workflow mensual sigue siendo el del CSV y no toca el
+modo OSM.
 
 ## Por qué no hay fetch automático todavía
 
