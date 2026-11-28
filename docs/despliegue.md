@@ -1,4 +1,4 @@
-# Despliegue en Cloudflare Pages
+﻿# Despliegue en Cloudflare Pages
 
 **Estado:** desplegado y automatizado.
 
@@ -76,7 +76,7 @@ Incluye la home y una URL `/?playa=id` por cada playa activa, con `lastmod` al d
 - `/?isla=menorca&calidad=excelente` mantiene los filtros al recargar.
 - Una ruta inexistente devuelve la app (la página 404 propia es el ticket CC-06).
 - En **Workers & Pages → costa-clara → Deployments** aparece un deployment `production` por cada push.
-- El build tarda ~3 s y el bundle inicial ronda los 381 kB + 330 kB del mapa diferido (límite de warning: 700 kB).
+- El build tarda ~4 s y el bundle inicial ronda los ~413 kB (~103,6 kB transferidos) + 330 kB del mapa diferido (límite de warning: 700 kB). La API estática vive en `public/api/v1/**` y `public/_headers` le da caché CDN; el OSM ya no está en el bundle.
 
 ## Alternativa: integración Git del dashboard
 

@@ -53,7 +53,7 @@ export function buildBeachJsonLd(beach: Beach): BeachJsonLd {
     },
     address: {
       '@type': 'PostalAddress',
-      addressLocality: beach.municipality,
+      addressLocality: beach.municipality || 'Illes Balears',
       addressRegion: 'Illes Balears',
       addressCountry: 'ES',
     },
@@ -97,7 +97,7 @@ export class SeoService {
     const description = this.i18n.t('seo.beachDescription', {
       name: beach.name,
       island: islandLabel,
-      municipality: beach.municipality,
+      municipality: beach.municipality || 'Illes Balears',
       quality,
     });
     const beachTitle = this.i18n.t('seo.beachTitle', { name: beach.name });

@@ -20,6 +20,16 @@
   ],
   "dataGroups": [
     {
+      "name": "dataset-api",
+      "urls": ["/api/v1/**"],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "maxSize": 20,
+        "maxAge": "1h",
+        "timeout": "5s"
+      }
+    },
+    {
       "name": "open-meteo-marine",
       "urls": ["https://marine-api.open-meteo.com/**"],
       "cacheConfig": {

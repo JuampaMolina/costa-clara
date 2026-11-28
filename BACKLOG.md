@@ -1,10 +1,16 @@
-# Backlog de Costa Clara
+﻿# Backlog de Costa Clara
 
-Listado de tickets para evolucionar la app desde la v0.1 actual hasta una v1.0 publicable y presentable en portfolio.
+Listado de tickets para evolucionar la app desde la v0.3 actual hasta una v1.0 publicable y presentable en portfolio.
 
-> **Contexto:** v0.1 con 19 playas de demostración, mapa OpenLayers con clustering, filtros sincronizados con la URL y ficha lateral. Sin backend, sin deploy y sin e2e todavía.
+> **Contexto:** 19 playas curadas de demostración + muestreo OSM de 456 playas, mapa OpenLayers con clustering, filtros sincronizados con la URL, ficha lateral, CI/CD y e2e. Sin backend; la calidad real (EEA) aún no está integrada.
 
-**Estado:** 36/36 cerrados · actualizado 2026-11-26.
+**Estado:** bloque v0.1–v0.2 cerrado (36/36) · bloque **v0.3** abierto (21 tickets; CC-79/CC-80 hechos) · actualizado 2026-11-28.
+
+> **Revisión 28 nov 2026:** el producto avanzó por encima del backlog. `main` ya
+> tiene el muestreo OSM de 456 playas, la ruta `/real`, el layout ultrawide/4K y el
+> selector de escala. La revisión completa, con evidencias y propuestas, está en
+> [docs/revision-backlog-2026-11-28.md](./docs/revision-backlog-2026-11-28.md).
+> El bloque v0.3 empieza en [§ v0.3](#v03--datos-reales-dataset-osm-y-pulido).
 
 ## Hecho
 
@@ -44,6 +50,227 @@ Listado de tickets para evolucionar la app desde la v0.1 actual hasta una v1.0 p
 - ✅ **CC-52** i18n ES/EN/CA con selector, `?lang=` y persistencia.
 - ✅ **CC-53** robots, sitemap, JSON-LD, canonical y og:url.
 - ✅ **CC-54** Caso de estudio y 4 ADRs.
+- ✅ **Post-backlog (sin ticket)** Muestreo OSM de 456 playas, modo `?dataset=osm` y ruta `/real` (calidad `sin-datos`).
+- ✅ **Post-backlog (sin ticket)** Layout ultrawide/4K y selector de escala de interfaz (Auto/100–150 %).
+
+## Revisión 2026-11-28
+
+El bloque anterior está cerrado, pero desde entonces entraron en `main` cambios
+que no tienen ticket: muestreo OSM (456 playas), modo `?dataset=osm`, ruta `/real`,
+layout ultrawide/4K y selector de escala. También hay dos ramas pendientes:
+`feat/nayade-quality` (scraper y join de NÁYADE) y `docs/equipo-agentes` (equipo
+de subagentes). El estado real del producto es **v0.3 en curso**, no “36/36 y
+nada más”.
+
+### Qué está realmente cerrado, parcial o desactualizado
+
+| Ticket | Estado real | Acción |
+| --- | --- | --- |
+| CC-41 Rendimiento | El OSM subió el inicial a 560,60 kB; la API v1 lo dejó en **~413 kB** | CC-80 ✅ |
+| CC-42 Fotos / OG | Solo hay OG genérica; no hay fotos de playas | CC-76 |
+| CC-52 i18n | UI traducida; el contenido del dataset no | CC-75 |
+| CC-53 SEO | `/real` no tiene `noindex` y su canonical apunta a `/` | CC-69, CC-71 |
+| CC-54 Caso de estudio | No menciona OSM, `/real`, NÁYADE ni ultrawide | CC-74 |
+| CC-04 Documentación viva | README/HANDOFF no reflejan 456 playas ni ramas pendientes | CC-74 |
+| CC-13 Actualización | Workflow CSV sin fetch; no cubre OSM/EEA | CC-68 |
+| CC-15 Procedencia | El modo OSM etiqueta `blueFlag: false` aunque sea desconocido | CC-61 |
+| CC-34/CC-50 A11y | Probado con 19 playas, no con 456 | CC-72 |
+| CC-03/CC-51 Tests | 98 unitarios y 70 e2e; los scripts de datos aún no tienen tests | CC-71, CC-82 |
+
+### Evidencia que justifica el bloque
+
+- **OSM**: 456 playas; tras CC-61, 440 sin municipio (16 con municipio real y 0
+  con `Baleares`), 456 con `blueFlag: null` y `lastSample: null`, 246 descripciones
+  vacías y 0 con términos ingleses; 23 nombres repetidos en coordenadas distintas
+  y 456 ids únicos.
+- **Bundle**: el OSM embebido subió el inicial a 560,60 kB; tras sacarlo a la API
+  v1 queda en **~413 kB** (~103,6 kB transferidos) + 329,98 kB de mapa diferido.
+- **NÁYADE**: 160 zonas, 7.005 muestras y 223/456 playas emparejadas; sin licencia
+  de reutilización publicada.
+- **Tests**: 98 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+
+---
+
+## v0.3 · Datos reales, dataset OSM y pulido
+
+**Objetivo:** convertir el muestreo OSM en un dataset publicable y con calidad
+oficial (EEA), sin romper el bundle, el SEO ni la accesibilidad. **Regla:** no se
+publica NÁYADE sin permiso escrito; no se mezcla demo con oficial. **Arquitectura:**
+API estática `v1` + frontend delgado ([ADR 0005](./docs/adr/0005-api-datos-estatica.md)).
+
+| ID | Ticket | P | T | Agentes | Tope | Depende |
+| --- | --- | --- | --- | --- | ---: | --- |
+| **CC-61** ✅ | Sanear el dataset OSM (isla, municipio, `blueFlag`, descripciones, duplicados) | P0 | M | Ledger + Probe | 0,40 $ | — |
+| **CC-79** ✅ | API de datos v1: contrato, generador, caché y ADR | P0 | S | Vega + Ledger + Quill | 0,25 $ | — |
+| **CC-80** ✅ | Cliente API y carga diferida del dataset OSM | P0 | M | Lumen + Forge + Probe | 0,25 $ | CC-79 |
+| **CC-63** | Decisión legal NÁYADE y rebase/cierre de `feat/nayade-quality` | P0 | S | Quill + Atlas | 0,10 $ | — |
+| **CC-64** | Importar calidad EEA (CC BY 4.0) y unirla a las playas | P0 | L | Ledger + Quill | 0,60 $ | CC-61 |
+| **CC-65** | Activar dataset real (`dataStatus: real`), atribución y sitemap | P0 | M | Ledger + Forge + Quill | 0,30 $ | CC-64 |
+| **CC-60** | Integrar `TEAM.md` y `team/` en `main` y mantener el contrato | P1 | S | Atlas + Quill | 0,05 $ | — |
+| **CC-67** | Join espacial de servicios OSM (`toilets`, `shower`, `parking`, bares) | P1 | M | Ledger | 0,35 $ | CC-61 |
+| **CC-68** | Actualización programada OSM/EEA con PR y detección de formato | P1 | M | Ledger + Probe | 0,30 $ | CC-64, CC-79 |
+| **CC-69** | Modo OSM: ruta, URL, canonical y `noindex` | P1 | S | Forge + Probe | 0,15 $ | CC-80 |
+| **CC-70** | Rendimiento y UX con 456 playas (lista, filtros, mapa) | P1 | M | Forge + Probe | 0,30 $ | CC-80 |
+| **CC-71** | CI de datos: `data:health`, `data:check` y tests de scripts | P1 | S | Probe | 0,10 $ | CC-61, CC-79 |
+| **CC-72** | Accesibilidad y e2e del modo OSM (axe, teclado, 456) | P1 | S | Probe + Iris | 0,15 $ + 0,10 € | CC-69 |
+| **CC-73** | PWA/offline con datasets versionados y aviso de datos obsoletos | P1 | M | Forge + Probe | 0,20 $ | CC-80 |
+| **CC-74** | README, HANDOFF, caso de estudio y ADRs al día | P1 | S | Quill | 0,10 $ | CC-65 |
+| **CC-81** | Refactor del frontend: store y componentes delgados | P1 | M | Lumen + Forge | 0,35 $ | CC-80 |
+| **CC-82** | Contratos de API y CI de datos (tests + drift) | P1 | S | Vega + Probe | 0,15 $ | CC-79 |
+| **CC-75** | i18n del contenido del dataset (ES/EN/CA) | P2 | M | Forge + Quill | 0,35 $ | CC-65 |
+| **CC-76** | Fotos con licencia en AVIF/WebP y OG por playa | P2 | M | Iris + Forge + Quill | 0,20 $ + 0,30 € | CC-65 |
+| **CC-77** | CrUX/Lighthouse y mantenimiento de dependencias | P2 | S | Probe | 0,10 $ | CC-80 |
+| **CC-78** | Favoritos y comparador entre datasets con ids estables | P2 | S | Forge | 0,15 $ | CC-80 |
+
+**Total estimado:** ~4,9 $ de Go + ~0,4 € de Google. Los tickets L se parten si el
+brief supera 2k tokens. Si un ticket llega a su tope, el agente para y reporta; no
+sigue “hasta que salga”.
+
+### Hecho el 28 nov 2026 (API-first)
+
+- ✅ **CC-79 · API v1 estática.** `scripts/build-api.ts` genera
+  `public/api/v1/index.json`, `datasets/seed.json` y `datasets/osm.json` con
+  `meta` (versión, dataset, `count`, `status`, `sources`, conteos), caché
+  (`public/_headers`) y PWA (`ngsw-config.json`). Contrato en
+  [docs/api.md](./docs/api.md) y [ADR 0005](./docs/adr/0005-api-datos-estatica.md).
+- ✅ **CC-80 · Cliente y carga diferida.** `BeachesApi` valida el contrato en
+  runtime, cachea en memoria y permite reintentar. El dataset OSM ya no se
+  importa en `beaches.ts`; se pide al activar `?dataset=osm` o `/real`. La lista
+  muestra carga, error y reintento.
+- ✅ **CC-61 · Dataset OSM saneado.** `buildOsmDataset` vive en
+  `core/utils/osm-dataset.ts` con tests; 0 municipios `Baleares`, 0 descripciones
+  en inglés, `blueFlag`/`lastSample` en `null`, ids únicos y servicios mapeados.
+  La UI oculta municipio vacío y muestra «Sin datos» para bandera desconocida.
+- **Evidencia:** bundle inicial **560,60 → ~413 kB** (~103,6 kB transferidos);
+  98 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+- **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79. No se
+  mantienen como tickets duplicados.
+
+### Detalle de los P0
+
+**CC-61 · Sanear el dataset OSM** · P0 · M · Ledger + Probe · ≤ 0,40 $
+
+- **Qué:** corregir la generación de `beaches-osm.generated.ts`: isla por polígono
+  o municipio (no solo centroide), municipio real o vacío (nunca `Baleares`),
+  `blueFlag` desconocido (`null`, no `false`), `lastSample` nulo, descripciones en
+  español o vacías, nombres duplicados y slugs estables.
+- **Archivos:** `scripts/build-osm-dataset.ts`, `src/app/core/data/beaches-osm.generated.ts`,
+  `src/app/core/models/beach.ts`, `src/app/core/api/beaches-api.ts` (validator),
+  tests de normalización.
+- **Hecho cuando:** 0 municipios placeholder; `blueFlag` distingue
+  `true`/`false`/desconocido; 0 descripciones con términos OSM en inglés; 0 ids
+  duplicados; build y tests pasan; el dataset es determinista.
+- **No tocar:** UI, rutas, seed, NÁYADE.
+
+**CC-79 / CC-80 · API v1 y cliente delgado** · ✅ Hecho 2026-11-28
+
+- **Qué:** `scripts/build-api.ts` genera `public/api/v1/**`; `BeachesApi` valida,
+  cachea y permite reintentar; `beaches.ts` ya no importa OSM y la página lo pide
+  al activar `?dataset=osm` o `/real`.
+- **Archivos:** `scripts/build-api.ts`, `public/api/v1/**`, `public/_headers`,
+  `ngsw-config.json`, `src/app/core/api/beaches-api.ts`, `beaches-page.ts/html`.
+- **Evidencia:** inicial 560,60 → **~413 kB**; 98 unitarios y 67 e2e pasan;
+  carga/error/reintento cubiertos.
+- **Pendiente:** refactor profundo de componentes (CC-81) y CI de contrato
+  (CC-82).
+
+**CC-63 · Decisión legal NÁYADE** · P0 · S · Quill + Atlas · ≤ 0,10 $
+
+- **Qué:** decidir si se pide autorización escrita al Ministerio de Sanidad o si
+  NÁYADE queda como verificación interna. Rebasear `feat/nayade-quality`, resolver
+  conflictos en `docs/datos.md`/`docs/datos-reales.md` y dejar la rama mergeable o
+  archivada.
+- **Hecho cuando:** hay una decisión escrita en `docs/datos.md`; el scraper y el
+  join tienen tests; `data/generated/*` sigue ignorado; nada de NÁYADE se publica.
+- **No tocar:** EEA, UI, dataset OSM.
+
+**CC-64 · Importar calidad EEA** · P0 · L · Ledger + Quill · ≤ 0,60 $
+
+- **Qué:** descargar la clasificación EEA (CC BY 4.0), filtrar ES-IB, unir por zona
+  o coordenadas y generar muestras con fecha, calidad, fuente y licencia.
+- **Archivos:** `scripts/fetch-eea.ts`, `scripts/build-water-quality.ts`,
+  `data/raw/eea/`, `data/generated/`, tests de unión.
+- **Hecho cuando:** cada muestra tiene fuente y licencia; el criterio de unión está
+  documentado; no se inventan muestras; el dataset sigue siendo determinista.
+- **Riesgo:** la descarga EEA no se pudo validar desde el sandbox; probarla desde
+  CI/local y dejar el workflow en rojo si el endpoint cambia.
+- **No tocar:** NÁYADE, seed, UI.
+
+**CC-65 · Activar datos reales** · P0 · M · Ledger + Forge + Quill · ≤ 0,30 $
+
+- **Qué:** pasar el dataset publicado a `dataStatus: real`, mostrar fuente,
+  licencia y fecha en ficha y footer, regenerar sitemap y actualizar el badge.
+- **Hecho cuando:** es imposible confundir demo con oficial; el sitemap solo
+  incluye playas publicadas; `npm run build`, unitarios y e2e pasan; README y
+  HANDOFF lo reflejan.
+- **No tocar:** NÁYADE sin permiso.
+
+### Detalle de los P1/P2 (resumen)
+
+- **CC-60:** mergear `docs/equipo-agentes`; `TEAM.md` deja de vivir en una rama.
+- **CC-81:** refactor con Lumen: store de datos, componentes que solo pintan, sin
+  imports de datasets ni `fetch` en componentes; tests de carga/error.
+- **CC-82:** contratos de API y CI: validar `meta`/`count`, `data:check` y tests
+  de los scripts; un contrato roto debe fallar en CI.
+- **CC-67:** join espacial ≤150 m para aseos, duchas, aparcamiento y chiringuito;
+  mapear a `ServiceId` y añadir tests.
+- **CC-68:** extender `update-data.yml` a OSM/EEA; si la fuente cambia de formato,
+  el workflow falla en rojo y no publica datos vacíos.
+- **CC-69:** renombrar `/real` a `/osm` o `/muestra` con redirect; canonical propio,
+  `noindex` y `buildBeachUrl` consciente del dataset.
+- **CC-70:** medir filtros, lista y clustering con 456; virtualizar la lista si
+  hace falta; e2e de búsqueda/filtro/selección.
+- **CC-71:** `data:health` (contadores y umbrales) y `data:check` (drift) en CI;
+  tests de los scripts de datos.
+- **CC-72:** axe, teclado, live regions y consola limpia en `/real`, 456 playas,
+  390/1440/2560.
+- **CC-73:** cache versionada por dataset y aviso de datos obsoletos; no servir OSM
+  viejo como actual.
+- **CC-74:** README, HANDOFF, caso de estudio y ADR 0006 (seed vs OSM); el 0005
+  (API estática) ya está escrito.
+- **CC-75:** traducir nombres/descripciones del dataset con fallback; no traducir
+  topónimos oficiales a ciegas.
+- **CC-76:** fotos con autoría/licencia, AVIF/WebP, `srcset` y OG por playa.
+- **CC-77:** medir LCP/TBT/CrUX tras CC-80 y actualizar dependencias.
+- **CC-78:** favoritos/comparador con ids estables y migración al cambiar dataset.
+
+### Roadmap v0.3
+
+| Sprint | Objetivo | Tickets |
+| --- | --- | --- |
+| **S5 · Sanear OSM** | Dataset publicable y API estable | CC-61, CC-69, CC-71, CC-82 |
+| **S6 · Calidad real** | EEA + activación + atribución | CC-63, CC-64, CC-65, CC-68 |
+| **S7 · Producto 456** | Refactor, rendimiento, a11y y PWA | CC-67, CC-70, CC-72, CC-73, CC-81 |
+| **S8 · Portfolio v1.0** | i18n, fotos, docs y medición | CC-60, CC-74, CC-75, CC-76, CC-77, CC-78 |
+
+## Propuestas de mejora
+
+Además de los tickets, se propone:
+
+1. **Un solo contrato de datos:** `blueFlag: boolean | null`, `lastSample:
+   string | null`, municipio real o vacío. “No consta” no es “no tiene”.
+2. **Scripts de datos con tests y CI:** `data:health` y `data:check`; sin ellos, el
+   dataset se degrada sin que nadie lo vea.
+3. **NÁYADE solo como verificación** hasta permiso escrito; EEA como fuente
+   publicable. Documentarlo en un ADR.
+4. **Ruta `/real` honesta:** es un muestreo OSM, no una fuente oficial. Renombrar,
+   `noindex` y canonical propio.
+5. **Selector de dataset fuera del header principal** o marcado como experimental;
+   el usuario normal no debe comparar 19 playas curadas con 456 sin calidad.
+6. **API-first y contrato versionado:** los datos se sirven en `/api/v1/**` y el
+   front no importa datasets. Presupuesto más estricto (~500 kB warning) tras
+   CC-80.
+7. **Frontend delgado (Lumen):** componentes que solo pintan; store/servicio para
+   datos, carga y error; ningún `fetch` en componentes.
+8. **Issues, labels y milestone v0.3**; plantilla de PR con checklist de fuente,
+   licencia, muestra verificada y atribución.
+9. **Coste por ticket**: anotar el coste real al cerrar y parar al superar el tope.
+10. **Capturas 390/1440/2560 en CI** para que Iris/Probe revisen sin reejecutar todo.
+11. **Actualizar README/HANDOFF al cerrar cada bloque**; hoy el “36/36” oculta el
+    trabajo real.
+12. **Normalizar finales de línea:** `npm run format:check` marca 23 archivos
+    preexistentes por CRLF en Windows. Añadir `.gitattributes` (`* text=auto
+    eol=lf`) y formatear una vez en un PR aparte; no mezclarlo con features.
 
 ## Cómo leer esto
 
@@ -57,7 +284,7 @@ Reglas del proyecto que aplican a todos los tickets: UI en español, no inventar
 
 ---
 
-## Resumen por épica
+## Resumen por épica (bloque v0.1–v0.2, histórico)
 
 | Épica | Tickets | P0 | P1 | P2 |
 | --- | --- | --- | --- | --- |
@@ -69,7 +296,7 @@ Reglas del proyecto que aplican a todos los tickets: UI en español, no inventar
 | E5 · Calidad y portfolio | 5 | 0 | 3 | 2 |
 | **Total** | **36** | **7** | **19** | **10** |
 
-## Roadmap sugerido
+## Roadmap del bloque anterior (histórico)
 
 | Sprint | Objetivo | Tickets |
 | --- | --- | --- |

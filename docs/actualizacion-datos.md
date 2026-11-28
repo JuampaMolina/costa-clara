@@ -1,6 +1,6 @@
 # Actualización programada de datos
 
-**Estado:** workflow listo; sin fetch automático hasta validar la fuente (CC-10).
+**Estado:** workflow CSV listo; sin fetch automático de OSM/EEA hasta CC-64/CC-68.
 
 ## Flujo
 
@@ -17,6 +17,15 @@ Pasos:
 4. Abre un PR en la rama `data/update-AAAA-MM` **solo si** `beaches.generated.ts` cambió. El PR lo crea [peter-evans/create-pull-request@v8](https://github.com/peter-evans/create-pull-request).
 
 Si la fuente cambia de formato, `npm run data:import` falla y no se abre PR: el workflow queda en rojo en vez de publicar datos vacíos (ver [data/README.md](../data/README.md)).
+
+## OSM y EEA (v0.3)
+
+El pipeline nuevo no usa el CSV mensual: OSM se muestrea con Overpass
+(`data/raw/overpass/`) y EEA se importará con licencia CC BY 4.0 (CC-64). La API
+v1 se regenera con `npm run data:api` (también en `prebuild`). El workflow debe
+ejecutar `data:osm` + `data:api` + `data:check` y, si EEA cambia de formato,
+fallar en rojo sin publicar datos vacíos (CC-68). Hasta entonces, el workflow
+mensual sigue siendo el del CSV y no toca el modo OSM.
 
 ## Por qué no hay fetch automático todavía
 

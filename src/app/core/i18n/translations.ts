@@ -38,6 +38,23 @@ const ENTRIES = {
     'Mostreig OSM · qualitat pendent',
   ],
 
+  'dataset.loading': [
+    'Cargando 456 playas de OpenStreetMap…',
+    'Loading 456 OpenStreetMap beaches…',
+    'Carregant 456 platges d’OpenStreetMap…',
+  ],
+  'dataset.errorTitle': [
+    'No se pudieron cargar los datos',
+    'Could not load the data',
+    'No s’han pogut carregar les dades',
+  ],
+  'dataset.errorBody': [
+    'Comprueba la conexión y reintenta. El resto de la app sigue disponible.',
+    'Check your connection and retry. The rest of the app is still available.',
+    'Comprova la connexió i torna-ho a provar. La resta de l’app segueix disponible.',
+  ],
+  'dataset.retry': ['Reintentar', 'Retry', 'Torna-ho a provar'],
+
   'seo.homeTitle': [
     'Costa Clara · Playas de Baleares',
     'Costa Clara · Balearic Beaches',
@@ -416,6 +433,7 @@ const ENTRIES = {
   'compare.actions': ['Acciones', 'Actions', 'Accions'],
   'compare.yes': ['Sí', 'Yes', 'Sí'],
   'compare.no': ['No', 'No', 'No'],
+  'compare.noData': ['Sin datos', 'No data', 'Sense dades'],
   'compare.noneHaveServices': [
     'Ninguna tiene servicios registrados',
     'None have listed amenities',

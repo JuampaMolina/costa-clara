@@ -1,6 +1,6 @@
-# Rendimiento y presupuesto de bundle (CC-41)
+﻿# Rendimiento y presupuesto de bundle (CC-41)
 
-**Última medición:** 2026-11-26 · `npm run build` (Angular 22.3, `@angular/build:application`, producción).
+**Última medición:** 2026-11-28 (API v1) · `npm run build` (Angular 22.3, `@angular/build:application`, producción).
 
 ## Medición antes / después
 
@@ -12,8 +12,10 @@
 | **Después** (`@defer` + PWA SW)     | 647.30 kB / 165.44 kB                        | 39.77 kB / 7.02 kB        | **687.08 kB / 172.46 kB**          | `beach-detail` (19.01 kB / 5.98 kB), `beach-compare` (17.28 kB / 4.70 kB), común (482 B) | **−12.92 kB**     |
 | **Después + mapa diferido** (CC-52) | 337.43 kB / 88.06 kB                         | 40.45 kB / 7.08 kB        | **377.88 kB / 95.14 kB**           | `beach-map` 329.54 kB, `beach-detail` 19.41 kB, `beach-compare` 18.65 kB, común 482 B    | **−322.12 kB**    |
 | **Después + polish** (CC-40/27/53/54) | —                                          | —                         | **381.00 kB / —**                  | mismos chunks + banner PWA/viento/sitemap                                                 | **−319.00 kB**    |
+| **v0.3 + OSM** (28 nov 2026)        | 518.73 kB / 101.35 kB                        | 41.87 kB / 7.29 kB        | **560.60 kB / 108.64 kB**          | `beach-map` 329.98 kB, `beach-detail` 21.47 kB, `beach-compare` 18.66 kB, común 499 B    | **−139.40 kB**    |
+| **v0.3 + API v1** (28 nov 2026)     | 370.98 kB / 96.36 kB                         | 41.87 kB / 7.29 kB        | **412.85 kB / 103.65 kB**          | `beach-map` 329.98 kB, `beach-detail` 21.47 kB, `beach-compare` 18.66 kB, común 500 B    | **−287.15 kB**    |
 
-### Desglose de chunks finales
+### Desglose de chunks finales (bloque v0.1–v0.2)
 
 - **Iniciales:**
   - `main-*.js`: 647.30 kB raw (165.44 kB estimado transferido)
@@ -36,7 +38,15 @@ En [`angular.json`](../angular.json) el presupuesto de producción exige:
 - **Bundle inicial (`initial`):** aviso a partir de **700 kB** (`maximumWarning: "700kB"`) y error a partir de **1.2 MB** (`maximumError: "1.2MB"`).
 - **Estilos de componente (`anyComponentStyle`):** aviso a partir de **4 kB** y error a partir de **8 kB**.
 
-Con **381.00 kB raw iniciales** tras el polish (avisos PWA, viento y sitemap), el build de producción termina sin avisos de presupuesto y conserva 319.00 kB de margen antes del umbral de warning. El chunk del mapa (329.54 kB) se carga aparte y no cuenta en el inicial.
+Con **~413 kB raw iniciales** en v0.3 + API v1 (~103.6 kB transferidos), el
+build sigue sin avisos y conserva **286.97 kB** de margen antes del umbral de
+warning. El dataset OSM ya no está en el bundle: se sirve por
+`/api/v1/datasets/osm.json` y se carga al activar el modo OSM (CC-79/CC-80). El
+chunk del mapa (329.98 kB) se carga aparte y no cuenta en el inicial.
+
+> La fila de 381.00 kB corresponde al bloque v0.1–v0.2 (2026-11-26). La medición de
+> 560.60 kB es del 28 nov 2026 con el OSM embebido; la de ~413 kB es del mismo
+> día tras sacarlo a la API.
 
 ## Validación en producción (2026-11-26)
 

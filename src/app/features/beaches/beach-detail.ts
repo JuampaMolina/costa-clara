@@ -165,7 +165,12 @@ type MarineState =
       >
         {{ beach().name }}
       </h2>
-      <p class="mt-0.5 text-sm text-slate-500">{{ islandLabel() }} · {{ beach().municipality }}</p>
+      <p class="mt-0.5 text-sm text-slate-500">
+        {{ islandLabel() }}
+        @if (beach().municipality) {
+          · {{ beach().municipality }}
+        }
+      </p>
 
       <p class="mt-3 text-sm leading-6 text-slate-600">{{ beach().description }}</p>
 

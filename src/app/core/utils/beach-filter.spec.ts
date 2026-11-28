@@ -310,6 +310,10 @@ describe('parseCompareIds (CC-21)', () => {
     expect(parseCompareIds(null, validIds)).toEqual([]);
   });
 
+  it('can parse ids before the async dataset has loaded', () => {
+    expect(parseCompareIds('osm-id-1,osm-id-2')).toEqual(['osm-id-1', 'osm-id-2']);
+  });
+
   it('serializes compare ids to URL param', () => {
     expect(compareIdsToParam([])).toBeNull();
     expect(compareIdsToParam(['es-trenc', 'cala-macarella'])).toBe('es-trenc,cala-macarella');

@@ -162,7 +162,7 @@ const FOCUSABLE_SELECTOR =
                             {{ beach.name }}
                           </button>
                           <p class="mt-0.5 text-xs font-normal text-slate-500">
-                            {{ beach.municipality }} · {{ islandLabel(beach.island) }}
+                            {{ locationLabel(beach) }}
                           </p>
                         </div>
                         <button
@@ -216,15 +216,17 @@ const FOCUSABLE_SELECTOR =
                   </th>
                   @for (beach of beaches(); track beach.id) {
                     <td class="py-3 pl-3">
-                      @if (beach.blueFlag) {
+                      @if (beach.blueFlag === true) {
                         <span
                           class="inline-flex items-center rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-700"
                         >
                           {{ i18n.t('compare.yes')
                           }}{{ beach.blueFlagYear ? ' (' + beach.blueFlagYear + ')' : '' }}
                         </span>
-                      } @else {
+                      } @else if (beach.blueFlag === false) {
                         <span class="text-slate-500">{{ i18n.t('compare.no') }}</span>
+                      } @else {
+                        <span class="text-slate-500">{{ i18n.t('compare.noData') }}</span>
                       }
                     </td>
                   }
@@ -236,7 +238,7 @@ const FOCUSABLE_SELECTOR =
                   </th>
                   @for (beach of beaches(); track beach.id) {
                     <td class="py-3 pl-3 text-slate-700">
-                      {{ islandLabel(beach.island) }} · {{ beach.municipality }}
+                      {{ locationLabel(beach) }}
                     </td>
                   }
                 </tr>
@@ -360,7 +362,7 @@ const FOCUSABLE_SELECTOR =
                       {{ beach.name }}
                     </h3>
                     <p class="text-xs text-slate-600">
-                      {{ beach.municipality }} · {{ islandLabel(beach.island) }}
+                      {{ locationLabel(beach) }}
                     </p>
                   </div>
                   <button
@@ -399,11 +401,13 @@ const FOCUSABLE_SELECTOR =
                   <div>
                     <dt class="font-semibold text-slate-600">{{ i18n.t('compare.blueFlag') }}</dt>
                     <dd class="mt-0.5 font-medium text-slate-800">
-                      @if (beach.blueFlag) {
+                      @if (beach.blueFlag === true) {
                         {{ i18n.t('compare.yes')
                         }}{{ beach.blueFlagYear ? ' (' + beach.blueFlagYear + ')' : '' }}
-                      } @else {
+                      } @else if (beach.blueFlag === false) {
                         {{ i18n.t('compare.no') }}
+                      } @else {
+                        {{ i18n.t('compare.noData') }}
                       }
                     </dd>
                   </div>
@@ -621,6 +625,11 @@ export class BeachCompare implements OnInit {
 
   islandLabel(islandId: Beach['island']): string {
     return this.i18n.islandLabel(islandId);
+  }
+
+  locationLabel(beach: Beach): string {
+    const island = this.islandLabel(beach.island);
+    return beach.municipality ? `${island} · ${beach.municipality}` : island;
   }
 
   accessibilityLabel(beach: Beach): string {

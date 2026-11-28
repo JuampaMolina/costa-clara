@@ -1,4 +1,4 @@
-# Costa Clara — Caso de estudio
+﻿# Costa Clara — Caso de estudio
 
 Observatorio de playas y calidad del agua de Baleares: un mapa estático para consultar ubicación, servicios y estado del agua, y para compartir esa vista con un enlace.
 
@@ -67,6 +67,24 @@ Medidas el 2026-11-26 con `npm run build` (Angular 22), el mismo código de apli
 | Transfer estimado | 163.09 kB | 157.17 kB + 5.92 kB |
 
 Desglose unitario: `app` 2, `favorites` 4, `beach-history` 4, `beach-filter` 6, `data-import` 7, `geo` 3.
+
+### Actualización 28 nov 2026 (v0.3)
+
+La tabla anterior es la foto del bloque v0.1–v0.2. El estado actual añade el
+muestreo OSM y la ruta `/real`:
+
+| Métrica | Valor actual |
+| --- | --- |
+| Playas | 19 curadas + **456 OSM** con nombre (calidad `sin-datos`) |
+| API | `/api/v1/**` estática, versionada y cacheada |
+| Tests unitarios | **91** |
+| Tests e2e | **70** (69 pasan; 1 skip de 4K en móvil) |
+| Bundle inicial | **~413 kB** raw / ~103.6 kB transferidos |
+| Mapa diferido | 329.98 kB |
+| Tickets | 36/36 del bloque anterior + **v0.3 abierto** (21; CC-79/80 hechos) |
+
+El bundle bajó de 560.60 kB al sacar el OSM del front y servirlo por API. NÁYADE
+tiene datos de calidad útiles, pero **no es publicable** sin permiso escrito.
 
 Dos frases del cuerpo de [BACKLOG.md](../BACKLOG.md) no coinciden con el código y no se usan en esta tabla. CC-03 dice «6 flujos × desktop/móvil»; la lista Hecho del mismo fichero ya cuenta 30 e2e, y `e2e/beaches.spec.ts` tiene 15 tests que Playwright lanza en los proyectos `desktop` y `mobile` (dispositivo Pixel 7). CC-16 dice «8 casos»; `data-import.spec.ts` tiene 7.
 

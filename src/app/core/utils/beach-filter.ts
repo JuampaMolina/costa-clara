@@ -183,17 +183,18 @@ export function parseSortParam(raw: string | null | undefined): BeachSort {
 
 export function parseCompareIds(
   raw: string | null | undefined,
-  validIds: ReadonlySet<string> | readonly string[],
+  validIds?: ReadonlySet<string> | readonly string[],
 ): string[] {
   if (!raw) return [];
 
-  const allowed = validIds instanceof Set ? validIds : new Set(validIds);
+  const allowed =
+    validIds === undefined ? null : validIds instanceof Set ? validIds : new Set(validIds);
   const result: string[] = [];
   const seen = new Set<string>();
 
   for (const part of raw.split(',')) {
     const id = part.trim();
-    if (!id || seen.has(id) || !allowed.has(id)) continue;
+    if (!id || seen.has(id) || (allowed !== null && !allowed.has(id))) continue;
 
     seen.add(id);
     result.push(id);
@@ -252,7 +253,7 @@ export function filterBeaches(beaches: readonly Beach[], filters: BeachFilters):
     .filter((beach) => {
       if (filters.island !== 'todas' && beach.island !== filters.island) return false;
       if (filters.quality !== 'todas' && beach.quality !== filters.quality) return false;
-      if (filters.blueFlag && !beach.blueFlag) return false;
+      if (filters.blueFlag && beach.blueFlag !== true) return false;
       if (
         requiredServices.length > 0 &&
         !requiredServices.every((service) => beach.services.includes(service))

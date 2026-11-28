@@ -9,8 +9,10 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { DATA_STATUS, DatasetId, beachesFor } from '../../core/data/beaches';
+import { BeachesApi } from '../../core/api/beaches-api';
+import { BEACHES, DATA_STATUS, DatasetId } from '../../core/data/beaches';
 import { TranslationService } from '../../core/i18n/translation.service';
 import { DEFAULT_LANG, Lang, SUPPORTED_LANGS } from '../../core/i18n/translations';
 import {
@@ -76,6 +78,7 @@ export class BeachesPage {
   readonly favorites = inject(FavoritesStore);
   readonly uiScale = inject(UiScaleService);
   private readonly analytics = inject(AnalyticsService);
+  private readonly api = inject(BeachesApi);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly dataStatus = DATA_STATUS;
@@ -99,7 +102,12 @@ export class BeachesPage {
       ? 'osm'
       : 'seed',
   );
-  readonly activeBeaches = computed(() => beachesFor(this.dataset()));
+  readonly datasetState = signal<'ready' | 'loading' | 'error'>('ready');
+
+  private readonly osmBeaches = signal<Beach[] | null>(null);
+  readonly activeBeaches = computed(() =>
+    this.dataset() === 'osm' ? (this.osmBeaches() ?? []) : BEACHES,
+  );
   readonly availableServices = computed(() => getAvailableServices(this.activeBeaches()));
   readonly availableAccessibility = computed(() =>
     getAvailableAccessibilityLevels(this.activeBeaches()),
@@ -107,17 +115,18 @@ export class BeachesPage {
   readonly validBeachIds = computed(() => new Set(this.activeBeaches().map((beach) => beach.id)));
 
   private readonly initialQuery = this.route.snapshot.queryParamMap.get('q') ?? '';
+  // El dataset OSM puede llegar después; se parsea con todos los valores
+  // conocidos y se reconcilia cuando el dataset está listo.
   private readonly initialServices = parseServicesParam(
     this.route.snapshot.queryParamMap.get('servicios'),
-    this.availableServices(),
+    Object.keys(SERVICE_SLUGS) as ServiceId[],
   );
   private readonly initialAccessibility = parseAccessibilityParam(
     this.route.snapshot.queryParamMap.get('accesibilidad'),
-    this.availableAccessibility(),
+    ['todas', 'adaptada', 'parcial'],
   );
   private readonly initialCompareIds = parseCompareIds(
     this.route.snapshot.queryParamMap.get('comparar'),
-    this.validBeachIds(),
   );
 
   readonly queryInput = signal(this.initialQuery);
@@ -287,6 +296,10 @@ export class BeachesPage {
   constructor() {
     this.i18n.syncFromUrl(this.route.snapshot.queryParamMap.get('lang'));
 
+    if (this.dataset() === 'osm') {
+      this.loadDataset('osm');
+    }
+
     const onFullscreenChange = (): void => {
       this.isFullscreen.set(typeof document !== 'undefined' && document.fullscreenElement !== null);
     };
@@ -338,6 +351,28 @@ export class BeachesPage {
     effect(() => {
       this.seo.update(this.selectedBeach());
     });
+
+    // Reconcilia filtros y comparador con el dataset real cuando termina la
+    // carga asíncrona (por ejemplo, un enlace `/real?servicios=…&comparar=…`).
+    effect(() => {
+      if (this.datasetState() !== 'ready') return;
+
+      const services = this.availableServices();
+      this.selectedServices.update((current) =>
+        current.filter((service) => services.includes(service)),
+      );
+
+      const levels = this.availableAccessibility();
+      this.accessibility.update((current) =>
+        current === 'todas' || levels.includes(current) ? current : 'todas',
+      );
+
+      const validIds = this.validBeachIds();
+      this.compareIds.update((ids) => ids.filter((id) => validIds.has(id)));
+      if (this.compareIds().length < 2) {
+        this.compareOpen.set(false);
+      }
+    });
   }
 
   setLang(lang: Lang): void {
@@ -352,6 +387,40 @@ export class BeachesPage {
     this.selectedId.set(null);
     this.compareIds.set([]);
     this.compareOpen.set(false);
+
+    if (next === 'osm') {
+      this.loadDataset('osm');
+    } else {
+      this.datasetState.set('ready');
+    }
+  }
+
+  retryDataset(): void {
+    this.loadDataset(this.dataset());
+  }
+
+  private loadDataset(dataset: DatasetId): void {
+    if (dataset !== 'osm' || this.osmBeaches()) {
+      this.datasetState.set('ready');
+      return;
+    }
+
+    if (this.datasetState() === 'loading') return;
+
+    this.datasetState.set('loading');
+
+    this.api
+      .getDataset('osm')
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (response) => {
+          this.osmBeaches.set(response.beaches);
+          this.datasetState.set('ready');
+        },
+        error: () => {
+          this.datasetState.set('error');
+        },
+      });
   }
 
   langButtonClass(active: boolean): string {

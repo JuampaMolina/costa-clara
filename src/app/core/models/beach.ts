@@ -27,12 +27,14 @@ export interface Beach {
   lon: number;
   lat: number;
   quality: WaterQuality;
-  blueFlag: boolean;
+  /** `null` = no consta; no es lo mismo que "no tiene bandera azul". */
+  blueFlag: boolean | null;
   blueFlagYear?: number;
   services: ServiceId[];
   accessibility?: Accessibility;
   description: string;
-  lastSample: string;
+  /** `null` = no hay muestra; no usar cadena vacía. */
+  lastSample: string | null;
   samples?: BeachSample[];
   source?: DataSource;
   updatedAt?: string;

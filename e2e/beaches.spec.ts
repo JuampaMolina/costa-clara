@@ -917,3 +917,25 @@ test('cambia idioma ES/EN/CA, sincroniza ?lang= y persiste tras recarga (CC-52)'
   await expect(page.getByTestId('result-count')).toHaveText('19 playas');
   await expect(page).toHaveTitle('Costa Clara · Playas de Baleares');
 });
+
+test('sirve la API v1 con contrato y 456 playas OSM (CC-79)', async ({ request }) => {
+  const index = await request.get('/api/v1/index.json');
+  expect(index.ok()).toBe(true);
+  const catalog = await index.json();
+  expect(catalog.apiVersion).toBe('v1');
+  expect(catalog.datasets).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ id: 'seed', count: 19, status: 'demo' }),
+      expect.objectContaining({ id: 'osm', count: 456, status: 'sampled' }),
+    ]),
+  );
+
+  const response = await request.get('/api/v1/datasets/osm.json');
+  expect(response.ok()).toBe(true);
+  const payload = await response.json();
+  expect(payload.meta.apiVersion).toBe('v1');
+  expect(payload.meta.dataset).toBe('osm');
+  expect(payload.meta.count).toBe(456);
+  expect(payload.beaches).toHaveLength(456);
+  expect(payload.meta.sources[0].license).toContain('ODbL');
+});

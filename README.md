@@ -1,4 +1,4 @@
-# Costa Clara
+﻿# Costa Clara
 
 [![CI](https://github.com/JuampaMolina/costa-clara/actions/workflows/ci.yml/badge.svg)](https://github.com/JuampaMolina/costa-clara/actions/workflows/ci.yml)
 [![Deploy](https://github.com/JuampaMolina/costa-clara/actions/workflows/deploy.yml/badge.svg)](https://github.com/JuampaMolina/costa-clara/actions/workflows/deploy.yml)
@@ -9,7 +9,7 @@ Observatorio de playas y calidad del agua de Baleares. Un mapa interactivo para 
 
 > **Si eres el agente que continúa el proyecto, lee [HANDOFF.md](./HANDOFF.md) antes de tocar código.**
 
-> **Estado:** v0.1 · datos de demostración. La calidad del agua, los servicios y las fechas son datos de ejemplo hasta conectar el importador de datos abiertos.
+> **Estado:** v0.3 en curso · dataset curado de 19 playas + muestreo OSM de 456 playas servido por API v1. La calidad del agua sigue siendo de demostración; el modo OSM no tiene calidad oficial (`sin-datos`). Ver [BACKLOG.md](./BACKLOG.md#v03--datos-reales-dataset-osm-y-pulido).
 
 ## Stack
 
@@ -37,6 +37,7 @@ npm run build    # build de producción
 npm test         # tests unitarios
 npm run test:e2e # tests e2e con Playwright (desktop + móvil)
 npm run data:import  # importa data/raw y regenera el dataset
+npm run data:api     # genera la API estática en public/api/v1
 npm run data:example # prueba el importador con el fixture
 npm run deploy   # build + deploy manual a Cloudflare Pages
 ```
@@ -53,6 +54,9 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
 
 ## Documentación
 
+- [Equipo de subagentes](./TEAM.md)
+- [API de datos v1](./docs/api.md)
+- [Revisión del backlog (28 nov 2026)](./docs/revision-backlog-2026-11-28.md)
 - [Caso de estudio](./docs/caso-de-estudio.md)
 - [ADRs](./docs/adr/)
 - [Fuentes de datos](./docs/datos.md)
@@ -69,7 +73,7 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
 - Comparador de 0–3 playas con modal accesible y URL compartible.
 - Estado de filtros y playa seleccionada en la URL (compartible).
 - Ficha de playa con calidad, servicios, última muestra, histórico con gráfica, coordenadas y enlace a cómo llegar.
-- Procedencia visible: datos demo u oficiales, fuente y licencia.
+- Procedencia visible: datos demo, muestreo OSM u oficiales, con fuente y licencia.
 - Favoritos guardados en `localStorage` y enlace para compartir la ficha.
 - Leyenda de calidad y diseño responsive.
 - Página 404 propia, título y metadatos dinámicos por playa.
@@ -80,20 +84,33 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
 - PWA instalable con offline, banner sin conexión y aviso de nueva versión.
 - Mar con oleaje, periodo, temperatura y viento reales; sitemap regenerable.
 - i18n ES/EN/CA con selector, `?lang=` y persistencia.
-- Tests: 80 unitarios y 62 e2e (desktop y móvil).
+- API estática v1 (`/api/v1/**`) con 19 + 456 playas, validación de contrato,
+  caché CDN/PWA y cliente `BeachesApi` con carga, error y reintento.
+- Muestreo OSM de 456 playas con nombre y modo de prueba `?dataset=osm` / `/real`
+  (calidad `sin-datos`; no sustituye al seed) cargado bajo demanda. Dataset
+  saneado: sin municipios placeholder, `blueFlag`/`lastSample` desconocidos y
+  descripciones en español o vacías.
+- Layout ultrawide/4K y selector de escala de interfaz (Auto/100–150 %).
+- Tests: 98 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
 - Importador CSV con validación, fixture y fallback al dataset demo.
 - CI con tests, build y e2e; deploy automático en Cloudflare Pages.
 - Dataset semilla de 19 playas reales (calidad y servicios de ejemplo).
 
 ## Próximos pasos
 
-1. Conectar la fuente oficial real y regenerar el sitemap con el nuevo dataset.
-2. Backend/PostGIS si el dataset crece (hoy es estático).
-3. Fotos de playas con licencia y AVIF/WebP.
-4. i18n del contenido del dataset (hoy solo se traduce la UI).
+1. **v0.3 / P0:** decidir la vía legal de NÁYADE, importar la calidad EEA
+   (CC BY 4.0) y activar `dataStatus: real`. La API v1, la carga diferida y el
+   saneamiento OSM ya están hechos (CC-79/CC-80/CC-61).
+2. **P1:** SEO del modo OSM (`noindex`/canonical), rendimiento con 456 playas,
+   accesibilidad, PWA versionada y API estática si el ADR lo aprueba.
+3. **P2:** i18n del contenido del dataset, fotos con licencia, CrUX y
+   favoritos/comparador entre datasets.
+4. Backend/PostGIS solo si el dataset crece; hoy el JSON estático es suficiente.
 5. Medición de campo (CrUX) y mantenimiento de dependencias.
 
-El backlog de 36 tickets está cerrado; el detalle queda en [BACKLOG.md](./BACKLOG.md).
+El bloque v0.1–v0.2 (36 tickets) está cerrado; el v0.3 está abierto en
+[BACKLOG.md](./BACKLOG.md#v03--datos-reales-dataset-osm-y-pulido). La revisión que
+lo justifica está en [docs/revision-backlog-2026-11-28.md](./docs/revision-backlog-2026-11-28.md).
 
 ## Datos
 

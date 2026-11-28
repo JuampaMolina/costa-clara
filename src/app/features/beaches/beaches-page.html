@@ -571,66 +571,90 @@
               </div>
             </div>
           } @empty {
-            <div class="px-4 py-10 text-center">
-              @if (showFavoritesOnly() && favorites.count() === 0) {
+            @if (dataset() === 'osm' && datasetState() === 'loading') {
+              <div class="px-4 py-10 text-center" data-testid="dataset-loading" role="status">
                 <p class="text-sm font-semibold text-slate-700">
-                  {{ i18n.t('empty.noFavoritesTitle') }}
+                  {{ i18n.t('dataset.loading') }}
+                </p>
+              </div>
+            } @else if (dataset() === 'osm' && datasetState() === 'error') {
+              <div class="px-4 py-10 text-center" data-testid="dataset-error" role="alert">
+                <p class="text-sm font-semibold text-slate-700">
+                  {{ i18n.t('dataset.errorTitle') }}
                 </p>
                 <p class="mt-1 text-xs text-slate-500">
-                  {{ i18n.t('empty.noFavoritesBody') }}
+                  {{ i18n.t('dataset.errorBody') }}
                 </p>
                 <button
                   type="button"
                   class="mt-4 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-700"
-                  (click)="showAllBeaches()"
+                  (click)="retryDataset()"
                 >
-                  {{ i18n.t('empty.showAllBeaches') }}
+                  {{ i18n.t('dataset.retry') }}
                 </button>
-              } @else if (query().trim().length > 0) {
-                <p class="text-sm font-semibold text-slate-700">
-                  {{ i18n.t('empty.noSearchTitle', { query: query().trim() }) }}
-                </p>
-                <p class="mt-1 text-xs text-slate-500">
-                  {{ i18n.t('empty.noSearchBody') }}
-                </p>
-                <div class="mt-4 flex flex-wrap justify-center gap-2">
-                  @if (hasNonQueryFilters()) {
-                    <button
-                      type="button"
-                      class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
-                      (click)="clearSearch()"
-                    >
-                      {{ i18n.t('filters.clearSearch') }}
-                    </button>
-                  }
+              </div>
+            } @else {
+              <div class="px-4 py-10 text-center">
+                @if (showFavoritesOnly() && favorites.count() === 0) {
+                  <p class="text-sm font-semibold text-slate-700">
+                    {{ i18n.t('empty.noFavoritesTitle') }}
+                  </p>
+                  <p class="mt-1 text-xs text-slate-500">
+                    {{ i18n.t('empty.noFavoritesBody') }}
+                  </p>
                   <button
                     type="button"
-                    class="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-700"
+                    class="mt-4 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-700"
+                    (click)="showAllBeaches()"
+                  >
+                    {{ i18n.t('empty.showAllBeaches') }}
+                  </button>
+                } @else if (query().trim().length > 0) {
+                  <p class="text-sm font-semibold text-slate-700">
+                    {{ i18n.t('empty.noSearchTitle', { query: query().trim() }) }}
+                  </p>
+                  <p class="mt-1 text-xs text-slate-500">
+                    {{ i18n.t('empty.noSearchBody') }}
+                  </p>
+                  <div class="mt-4 flex flex-wrap justify-center gap-2">
+                    @if (hasNonQueryFilters()) {
+                      <button
+                        type="button"
+                        class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+                        (click)="clearSearch()"
+                      >
+                        {{ i18n.t('filters.clearSearch') }}
+                      </button>
+                    }
+                    <button
+                      type="button"
+                      class="rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-700"
+                      (click)="clearFilters()"
+                    >
+                      {{ i18n.t('filters.clearFilters') }}
+                    </button>
+                  </div>
+                } @else {
+                  <p class="text-sm font-semibold text-slate-700">
+                    {{ i18n.t('empty.noFiltersTitle') }}
+                  </p>
+                  <p class="mt-1 text-xs text-slate-500">
+                    {{
+                      activeAdvancedCount() > 0
+                        ? i18n.t('empty.noFiltersAdvancedBody')
+                        : i18n.t('empty.noFiltersDefaultBody')
+                    }}
+                  </p>
+                  <button
+                    type="button"
+                    class="mt-4 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-700"
                     (click)="clearFilters()"
                   >
                     {{ i18n.t('filters.clearFilters') }}
                   </button>
-                </div>
-              } @else {
-                <p class="text-sm font-semibold text-slate-700">
-                  {{ i18n.t('empty.noFiltersTitle') }}
-                </p>
-                <p class="mt-1 text-xs text-slate-500">
-                  {{
-                    activeAdvancedCount() > 0
-                      ? i18n.t('empty.noFiltersAdvancedBody')
-                      : i18n.t('empty.noFiltersDefaultBody')
-                  }}
-                </p>
-                <button
-                  type="button"
-                  class="mt-4 rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-700"
-                  (click)="clearFilters()"
-                >
-                  {{ i18n.t('filters.clearFilters') }}
-                </button>
-              }
-            </div>
+                }
+              </div>
+            }
           }
         </div>
       </section>

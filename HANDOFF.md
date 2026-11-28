@@ -1,12 +1,12 @@
-# Costa Clara — Handoff para el siguiente agente
+﻿# Costa Clara — Handoff para el siguiente agente
 
-> Lee esto antes de tocar código. La app está desplegada, con CI/CD y e2e. El siguiente bloque de trabajo es el importador de datos reales; el plan completo está en [BACKLOG.md](./BACKLOG.md).
+> Lee esto antes de tocar código. La app está desplegada, con CI/CD y e2e. El siguiente bloque es la **v0.3**: sanear el dataset OSM, decidir la vía legal de NÁYADE e importar la calidad EEA. La API v1 y la carga diferida ya están hechas. El plan está en [BACKLOG.md](./BACKLOG.md#v03--datos-reales-dataset-osm-y-pulido), el contrato en [docs/api.md](./docs/api.md) y el equipo en [TEAM.md](./TEAM.md).
 
 ## Qué es
 
 Observatorio de playas y calidad del agua de Baleares: mapa interactivo, filtros, ficha de playa y estado compartible por URL.
 
-- **Estado:** v0.2 · datos de demostración · desplegada.
+- **Estado:** v0.3 en curso · seed de 19 playas + muestreo OSM de 456 servido por API v1 · desplegada.
 - **Demo:** <https://costa-clara-k23.pages.dev>
 - **Repo:** <https://github.com/JuampaMolina/costa-clara>
 - **Local:** `C:\Users\Juampa\.t3\projects\costa-clara`
@@ -39,14 +39,18 @@ npm run build          # build de producción
 npm test -- --watch=false
 npm run test:e2e       # Playwright, desktop + móvil
 npm run data:import    # importa data/raw y regenera el dataset
+npm run data:api       # genera la API estática en public/api/v1
 npm run data:example   # prueba el importador con el fixture
 npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 ```
 
-## Qué funciona (v0.2)
+## Qué funciona (v0.3)
 
 - Mapa de Baleares con OpenLayers, clustering, capas base (mapa/relieve/satélite), geolocalización, pantalla completa y selección de playa.
 - 19 playas reales en `src/app/core/data/beaches.seed.ts` (calidad y servicios de ejemplo).
+- API estática v1 en `public/api/v1/**` (`index.json`, `datasets/seed.json`, `datasets/osm.json`) generada por `npm run data:api`; cliente `BeachesApi` con validación, caché, carga, error y reintento.
+- Muestreo OSM de 456 playas con nombre, activable con `?dataset=osm` o la ruta `/real` y cargado bajo demanda desde la API. La calidad es `sin-datos`: **no es un dataset oficial**.
+- Layout ultrawide/4K y selector de escala de interfaz (Auto/100–150 %).
 - Filtros por texto, isla, calidad y bandera azul, sincronizados con la URL (`?q=&isla=&calidad=&bandera=&playa=`), con orden (`?orden=`) y contadores cross-filter.
 - Búsqueda con debounce, apóstrofos y sinónimos baleares; panel “Más filtros” de servicios y accesibilidad (`?servicios=`, `?accesibilidad=`).
 - Comparador de 0–3 playas con modal accesible y URL (`?comparar=`).
@@ -56,15 +60,32 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - Importador CSV con validación (`npm run data:import`), fixture de ejemplo y fallback al seed.
 - Leyenda, diseño responsive y estado vacío.
 - Página 404 propia y título/descripción/Open Graph dinámicos al abrir una playa; imagen OG 1200×630.
-- Tests: 80 unitarios y 62 e2e (31 flujos × desktop/móvil + axe, SEO y PWA).
+- Tests: 98 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
 - i18n ES/EN/CA con selector, `?lang=` y persistencia.
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).
 - PWA con banner offline y aviso de actualización; mar con viento real; sitemap regenerable.
 - CI (`.github/workflows/ci.yml`) y deploy automático en `main` (`.github/workflows/deploy.yml`).
 
-## Bugs conocidos
+## Bugs y deuda conocidos
 
-Ninguno en la v0.2. Si aparece uno, documéntalo aquí antes de arreglarlo.
+- **Dataset OSM incompleto (parcialmente resuelto):** CC-61 dejó 0 municipios
+  `Baleares`, `blueFlag`/`lastSample` en `null`, descripciones en español o vacías
+  e ids únicos. Quedan 424 playas sin servicios (CC-67), 456 sin calidad (CC-64) y
+  23 nombres repetidos en coordenadas distintas (legítimos, ids únicos).
+- **Frontend aún acoplado:** la API ya está separada y el OSM se carga bajo
+  demanda, pero `beaches-page.ts` sigue concentrando demasiado estado. Ticket
+  CC-81 (Lumen).
+- **SEO del modo OSM:** `/real` no tiene `noindex` y su canonical apunta a `/`;
+  `buildBeachUrl` siempre genera URLs del seed. Tickets CC-69/CC-71.
+- **NÁYADE:** la rama `feat/nayade-quality` tiene el scraper y el join (223/456
+  playas), pero NÁYADE no tiene licencia de reutilización. No publicar sin permiso
+  escrito; ticket CC-63.
+
+## Ramas pendientes
+
+- `feat/nayade-quality`: scraper NÁYADE + join OSM (3 commits, sin merge).
+- `docs/equipo-agentes`: `TEAM.md` + `team/` (1 commit). Se ha traído a la working
+  tree; falta commit/merge (CC-60).
 
 ## Git y despliegue
 
@@ -79,8 +100,10 @@ Ninguno en la v0.2. Si aparece uno, documéntalo aquí antes de arreglarlo.
 ```
 src/app/
   core/
-    data/beaches.ts            # selector: datos reales o seed
+    api/beaches-api.ts         # cliente HTTP, validación y caché
+    data/beaches.ts            # selector del dataset curado (sin OSM)
     data/beaches.generated.ts  # salida del importador (null = demo)
+    data/beaches-osm.generated.ts # fuente del generador de API, no del front
     data/beaches.seed.ts       # dataset de demostración
     models/beach.ts            # tipos, islas, calidades, colores, muestras
     services/favorites.ts      # favoritos en localStorage + tests
@@ -100,32 +123,48 @@ src/styles.css                 # Tailwind + estilos globales de OpenLayers
 e2e/beaches.spec.ts            # flujos críticos con Playwright
 playwright.config.ts
 scripts/import-data.ts         # CLI del importador
+scripts/build-api.ts           # genera public/api/v1/**
+scripts/sample-osm.ts          # muestreo OSM (PoC)
+scripts/build-osm-dataset.ts   # genera beaches-osm.generated.ts
+public/api/v1/                 # API estática versionada
 data/raw/example/              # fixture CSV (no oficial)
+data/raw/overpass/             # muestreo OSM crudo + README
 data/README.md                 # esquema de datos
-.github/workflows/             # ci.yml + deploy.yml
+.github/workflows/             # ci.yml + deploy.yml + update-data.yml
+docs/api.md                    # contrato de la API v1
 docs/datos.md                  # fuentes y licencias
+docs/datos-reales.md           # viabilidad OSM/EEA/NÁYADE
+docs/revision-backlog-2026-11-28.md # revisión y propuestas v0.3
 docs/despliegue.md
-BACKLOG.md                     # 36 tickets priorizados
+TEAM.md / team/                # equipo de subagentes
+BACKLOG.md                     # histórico + bloque v0.3
 ```
 
 ## Próximos pasos
 
-1. **Datos reales:** conectar la fuente oficial y regenerar el sitemap con el nuevo dataset.
-2. **Backend opcional:** Supabase/PostGIS si el dataset crece; hoy todo es estático.
-3. **Fotos:** añadir imágenes con licencia y AVIF/WebP.
-4. **i18n del contenido:** traducir descripciones del dataset (hoy solo la UI).
+1. **v0.3 / P0:** CC-63 (decisión NÁYADE), CC-64 (calidad EEA) y CC-65 (activar
+   datos reales). CC-61 (OSM), CC-79 (API v1) y CC-80 (cliente/lazy) ya están
+   hechos.
+2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen), CC-69 (SEO de
+   `/real`), CC-70 (456 playas), CC-72 (a11y), CC-71/CC-82 (CI y contratos) y
+   CC-73 (PWA versionada).
+3. **v0.3 / P2:** i18n del dataset, fotos, CrUX y favoritos/comparador entre
+   datasets.
+4. **Backend runtime:** solo si aparece una necesidad medida; la API v1 es
+   estática y no hay que añadir Worker/D1 por ahora.
 5. **Mantenimiento:** CrUX/Lighthouse, dependencias y revisión de datos.
 
-El backlog de 36 tickets está cerrado.
+El bloque v0.1–v0.2 (36 tickets) está cerrado; el v0.3 está abierto.
 
 ## Reglas y decisiones
 
 - **Idioma de la UI:** español.
-- **No inventar datos oficiales.** La calidad/servicios actuales son demo y deben seguir etiquetados como tales. Al conectar datos reales, cita la fuente y su licencia.
-- **No añadir backend todavía.** El seed en TS es suficiente. Si se añade Supabase/PostGIS, documenta variables de entorno y no subas secretos.
+- **No inventar datos oficiales.** La calidad/servicios del seed son demo y deben seguir etiquetados como tales. Al conectar datos reales, cita la fuente y su licencia.
+- **NÁYADE no se publica sin permiso escrito.** Sus datos no tienen licencia de reutilización; el scraper y el join son verificación interna y `data/generated/*` está ignorado por git.
+- **API-first, sin backend runtime.** Los datos se sirven en `/api/v1/**`; el front no importa datasets. Si se añade Worker/D1/Supabase, documenta variables de entorno, secretos y ADR.
 - **No cambiar el stack** (Angular/OpenLayers/Tailwind) ni migrar a otro framework.
 - **Tailwind 4** se configura con `.postcssrc.json` y `@import "tailwindcss"` en `src/styles.css`. No hace falta `tailwind.config.js`.
-- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Ahora mismo ~381 kB inicial + 330 kB de mapa diferido.
+- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Ahora mismo **~413 kB inicial** (~103,6 kB transferidos) + 329,98 kB de mapa diferido; el OSM ya no está en el bundle.
 - **No tocar el CV** de `C:\Users\Juampa\.t3\projects\cv`; es otro repo.
 
 ## Criterio de “terminado”

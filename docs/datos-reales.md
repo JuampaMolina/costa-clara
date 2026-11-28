@@ -4,7 +4,8 @@
 > API propia alimentada por fuentes públicas con licencia de reutilización, porque **ninguna API
 > oficial cubre por sí sola playas + servicios + calidad + bandera azul** en Baleares.
 >
-> Rama: `feat/real-data`. No sustituye el seed ni fuerza `dataStatus: real`.
+> Rama: `main` (el PoC se integró desde `feat/real-data`). El modo OSM
+> (`?dataset=osm`, `/real`) no sustituye el seed ni fuerza `dataStatus: real`.
 
 ---
 
