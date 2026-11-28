@@ -47,6 +47,7 @@ import { AnalyticsService } from '../../core/services/analytics';
 import { FavoritesStore } from '../../core/services/favorites';
 import { SeoService } from '../../core/services/seo';
 import { UiScaleService } from '../../core/services/ui-scale';
+import { BeachesSelectionStore } from '../../core/state/beaches-selection';
 import { BeachesStore } from '../../core/state/beaches-store';
 import { BeachCompare } from './beach-compare';
 import { BeachDetail } from './beach-detail';
@@ -59,7 +60,6 @@ const ISLAND_IDS = new Set<string>(ISLANDS.map((island) => island.id));
 const QUALITY_KEYS = Object.keys(QUALITY_LABELS) as WaterQuality[];
 const QUALITY_IDS = new Set<string>(QUALITY_KEYS);
 const SEARCH_DEBOUNCE_MS = 250;
-const COMPARE_WARNING_MS = 3500;
 
 @Component({
   selector: 'app-beaches-page',
@@ -77,6 +77,7 @@ export class BeachesPage {
   readonly uiScale = inject(UiScaleService);
   private readonly analytics = inject(AnalyticsService);
   private readonly store = inject(BeachesStore);
+  private readonly selection = inject(BeachesSelectionStore);
   private readonly destroyRef = inject(DestroyRef);
 
   readonly dataStatus = DATA_STATUS;
@@ -134,14 +135,13 @@ export class BeachesPage {
   readonly sortBy = signal<BeachSort>(
     parseSortParam(this.route.snapshot.queryParamMap.get('orden')),
   );
-  readonly selectedId = signal<string | null>(this.route.snapshot.queryParamMap.get('playa'));
-  readonly compareIds = signal<string[]>(this.initialCompareIds);
-  readonly compareOpen = signal(this.initialCompareIds.length >= 2);
-  readonly compareWarning = signal<string | null>(null);
-  readonly compareAnnouncement = signal('');
+  readonly selectedId = this.selection.selectedId;
+  readonly compareIds = this.selection.compareIds;
+  readonly compareOpen = this.selection.compareOpen;
+  readonly compareWarning = this.selection.compareWarning;
+  readonly compareAnnouncement = this.selection.compareAnnouncement;
 
   private searchDebounceTimer?: ReturnType<typeof setTimeout>;
-  private compareWarningTimer?: ReturnType<typeof setTimeout>;
   private datasetNavigationInProgress = false;
 
   readonly islandOptions = computed<ReadonlyArray<{ id: IslandFilter; label: string }>>(() => [
@@ -243,18 +243,9 @@ export class BeachesPage {
 
   readonly hasFilters = computed(() => this.query().trim().length > 0 || this.hasNonQueryFilters());
 
-  readonly selectedBeach = computed(() => {
-    const id = this.selectedId();
-    return id ? (this.activeBeaches().find((beach) => beach.id === id) ?? null) : null;
-  });
-
-  readonly comparedBeaches = computed(() =>
-    this.compareIds()
-      .map((id) => this.activeBeaches().find((beach) => beach.id === id))
-      .filter((beach): beach is Beach => beach !== undefined),
-  );
-
-  readonly isCompareFull = computed(() => this.compareIds().length >= MAX_COMPARE_BEACHES);
+  readonly selectedBeach = this.selection.selectedBeach;
+  readonly comparedBeaches = this.selection.comparedBeaches;
+  readonly isCompareFull = this.selection.isCompareFull;
 
   private readonly urlState = computed<BeachesUrlState>(() => ({
     query: this.query(),
@@ -285,6 +276,9 @@ export class BeachesPage {
         ? 'osm'
         : 'seed';
     this.store.setDataset(initialDataset);
+    this.selection.setSelectedId(this.route.snapshot.queryParamMap.get('playa'));
+    this.selection.setCompareIds(this.initialCompareIds);
+    this.selection.setCompareOpen(this.initialCompareIds.length >= 2);
 
     const onFullscreenChange = (): void => {
       this.isFullscreen.set(typeof document !== 'undefined' && document.fullscreenElement !== null);
@@ -299,7 +293,6 @@ export class BeachesPage {
 
     this.destroyRef.onDestroy(() => {
       clearTimeout(this.searchDebounceTimer);
-      clearTimeout(this.compareWarningTimer);
       this.seo.clearBeachJsonLd();
     });
 
@@ -371,9 +364,7 @@ export class BeachesPage {
     }
 
     this.store.setDataset(next);
-    this.selectedId.set(null);
-    this.compareIds.set([]);
-    this.compareOpen.set(false);
+    this.selection.resetSelection();
 
     if (needsPathChange) {
       void this.router
@@ -553,96 +544,42 @@ export class BeachesPage {
   }
 
   isCompared(id: string): boolean {
-    return this.compareIds().includes(id);
+    return this.selection.isCompared(id);
   }
 
   toggleCompare(beach: Beach): void {
-    if (this.isCompared(beach.id)) {
-      this.removeFromCompare(beach.id);
-      return;
-    }
-
-    if (this.compareIds().length >= MAX_COMPARE_BEACHES) {
-      const message = this.i18n.t('compare.maxWarning');
-      this.compareWarning.set(message);
-      this.compareAnnouncement.set(message);
-      clearTimeout(this.compareWarningTimer);
-      this.compareWarningTimer = setTimeout(
-        () => this.compareWarning.set(null),
-        COMPARE_WARNING_MS,
-      );
-      return;
-    }
-
-    this.compareWarning.set(null);
-    clearTimeout(this.compareWarningTimer);
-    this.compareIds.update((ids) => [...ids, beach.id]);
-    this.compareAnnouncement.set(
-      this.i18n.t('compare.addedAnnouncement', {
-        name: beach.name,
-        count: this.compareIds().length,
-        max: MAX_COMPARE_BEACHES,
-      }),
-    );
+    this.selection.toggleCompare(beach);
   }
 
   removeFromCompare(id: string): void {
-    const beach = this.activeBeaches().find((item) => item.id === id);
-    const next = this.compareIds().filter((item) => item !== id);
-    const wasOpen = this.compareOpen();
-
-    this.compareWarning.set(null);
-    clearTimeout(this.compareWarningTimer);
-    this.compareIds.set(next);
-
-    if (wasOpen && next.length < 2) {
-      this.compareOpen.set(false);
-      this.compareAnnouncement.set(
-        next.length === 1
-          ? this.i18n.t('compare.oneLeftAnnouncement')
-          : this.i18n.t('compare.clearedAnnouncement'),
-      );
-      if (next.length === 1 && typeof requestAnimationFrame !== 'undefined') {
-        requestAnimationFrame(() => this.openCompareButton()?.nativeElement.focus());
-      }
-      return;
-    }
-
-    if (beach) {
-      this.compareAnnouncement.set(
-        this.i18n.t('compare.removedAnnouncement', { name: beach.name }),
-      );
+    const result = this.selection.removeFromCompare(id);
+    if (result.closed && result.remaining === 1 && typeof requestAnimationFrame !== 'undefined') {
+      requestAnimationFrame(() => this.openCompareButton()?.nativeElement.focus());
     }
   }
 
   clearCompare(): void {
-    this.compareIds.set([]);
-    this.compareOpen.set(false);
-    this.compareWarning.set(null);
-    clearTimeout(this.compareWarningTimer);
-    this.compareAnnouncement.set(this.i18n.t('compare.clearedAnnouncement'));
+    this.selection.clearCompare();
   }
 
   openCompare(): void {
-    if (this.comparedBeaches().length >= 2) {
-      this.compareOpen.set(true);
-    }
+    this.selection.openCompare();
   }
 
   closeCompare(): void {
-    this.compareOpen.set(false);
+    this.selection.closeCompare();
     if (typeof requestAnimationFrame !== 'undefined') {
       requestAnimationFrame(() => this.openCompareButton()?.nativeElement.focus());
     }
   }
 
   selectFromCompare(beach: Beach): void {
-    this.compareOpen.set(false);
+    this.selection.closeCompare();
     this.selectBeach(beach);
   }
 
   selectBeach(beach: Beach): void {
-    this.selectedId.set(beach.id);
+    this.selection.setSelectedId(beach.id);
 
     if (typeof window === 'undefined' || !window.matchMedia('(max-width: 1023px)').matches) {
       return;
@@ -657,7 +594,7 @@ export class BeachesPage {
   }
 
   selectBeachFromMap(beach: Beach): void {
-    this.selectedId.set(beach.id);
+    this.selection.setSelectedId(beach.id);
 
     if (typeof document === 'undefined') return;
 
@@ -718,7 +655,7 @@ export class BeachesPage {
 
   closeDetail(): void {
     const id = this.selectedId();
-    this.selectedId.set(null);
+    this.selection.setSelectedId(null);
 
     if (!id || typeof requestAnimationFrame === 'undefined') return;
 

@@ -25,46 +25,46 @@ OSM antes de activar `dataStatus: real` y sacar el dataset OSM del bundle inicia
 
 ## 2. Qué ha cambiado desde el cierre del backlog
 
-| Cambio | Dónde | Estado |
-|---|---|---|
+| Cambio                                                              | Dónde                                                              | Estado    |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------ | --------- |
 | Muestreo OSM de 614 playas (456 con nombre) y dataset `OSM_BEACHES` | `data/raw/overpass/`, `src/app/core/data/beaches-osm.generated.ts` | En `main` |
-| Modo de prueba `?dataset=osm` y ruta `/osm` | `beaches-page.ts`, `app.routes.ts`, e2e | En `main` |
-| Layout ultrawide/4K | commits `fe3fefa`, `8fa45e8` | En `main` |
-| Selector de escala de interfaz (Auto/100–150 %) | commit `b6177d0` | En `main` |
-| Scraper NÁYADE + join con 456 playas | rama `feat/nayade-quality` (3 commits) | Sin merge |
-| Equipo de subagentes `TEAM.md` + `team/` | rama `docs/equipo-agentes` (`39aa625`) | Sin merge |
+| Modo de prueba `?dataset=osm` y ruta `/osm`                         | `beaches-page.ts`, `app.routes.ts`, e2e                            | En `main` |
+| Layout ultrawide/4K                                                 | commits `fe3fefa`, `8fa45e8`                                       | En `main` |
+| Selector de escala de interfaz (Auto/100–150 %)                     | commit `b6177d0`                                                   | En `main` |
+| Scraper NÁYADE + join con 456 playas                                | rama `feat/nayade-quality` (3 commits)                             | Sin merge |
+| Equipo de subagentes `TEAM.md` + `team/`                            | rama `docs/equipo-agentes` (`39aa625`)                             | Sin merge |
 
 ## 3. Evidencia del estado actual
 
 ### Build y tests (28 nov 2026)
 
-| Métrica | Valor |
-|---|---:|
+| Métrica                       |                                  Valor |
+| ----------------------------- | -------------------------------------: |
 | Bundle inicial (OSM embebido) | **560,60 kB** (108,64 kB transferidos) |
-| Bundle inicial (API v1) | **~420 kB** (~105,6 kB transferidos) |
-| Mapa diferido | 329,98 kB |
-| Tests unitarios | 98 |
-| Tests e2e | 76 (75 pasan; 1 skip de 4K) |
+| Bundle inicial (API v1)       |   **~421 kB** (~105,8 kB transferidos) |
+| Mapa diferido                 |                              329,98 kB |
+| Tests unitarios               |                                     98 |
+| Tests e2e                     |            76 (75 pasan; 1 skip de 4K) |
 
 El salto de ~381 kB a 560,60 kB era el dataset OSM importado de forma estática en
-`core/data/beaches.ts`; al sacarlo a `/api/v1/**` baja a ~420 kB.
+`core/data/beaches.ts`; al sacarlo a `/api/v1/**` baja a ~421 kB.
 
 ### Dataset OSM (456 playas)
 
-| Comprobación | Antes | Tras CC-61 |
-|---|---:|---:|
-| Playas por isla | 242 M · 112 Me · 84 Ib · 18 F | igual |
-| Municipio `Baleares` (placeholder) | **442 / 456** | **0** |
-| Municipio vacío | 0 | 440 (16 reales) |
-| `blueFlag: false` | **456 / 456** | 0 (`null`) |
-| `lastSample: ''` | **456 / 456** | 0 (`null`) |
-| Sin servicios | **424 / 456** | 424 (CC-67) |
-| Descripción con términos OSM en inglés | **212** | **0** |
-| Descripción vacía | 0 | 246 |
-| Nombres repetidos en coordenadas distintas | 23 | 23 (ids únicos) |
-| `quality: sin-datos` | 456 | 456 (CC-64) |
-| Coordenadas fuera de rango | 0 | 0 |
-| IDs únicos | 456 | 456 |
+| Comprobación                               |                         Antes |      Tras CC-61 |
+| ------------------------------------------ | ----------------------------: | --------------: |
+| Playas por isla                            | 242 M · 112 Me · 84 Ib · 18 F |           igual |
+| Municipio `Baleares` (placeholder)         |                 **442 / 456** |           **0** |
+| Municipio vacío                            |                             0 | 440 (16 reales) |
+| `blueFlag: false`                          |                 **456 / 456** |      0 (`null`) |
+| `lastSample: ''`                           |                 **456 / 456** |      0 (`null`) |
+| Sin servicios                              |                 **424 / 456** |     424 (CC-67) |
+| Descripción con términos OSM en inglés     |                       **212** |           **0** |
+| Descripción vacía                          |                             0 |             246 |
+| Nombres repetidos en coordenadas distintas |                            23 | 23 (ids únicos) |
+| `quality: sin-datos`                       |                           456 |     456 (CC-64) |
+| Coordenadas fuera de rango                 |                             0 |               0 |
+| IDs únicos                                 |                           456 |             456 |
 
 Conclusión: el dataset ya no afirma datos que no tiene (`blueFlag`, municipio,
 `lastSample`) y las descripciones son españolas o vacías. Sigue sin calidad ni
@@ -73,12 +73,12 @@ CC-64/CC-67.
 
 ### NÁYADE (rama `feat/nayade-quality`)
 
-| Métrica | Valor |
-|---|---:|
-| Zonas de baño | 160 |
-| Muestras 2023–2026 | 7.005 |
-| Playas OSM con muestreo | 223 / 456 |
-| Última muestra | 2026-09-28 |
+| Métrica                 |      Valor |
+| ----------------------- | ---------: |
+| Zonas de baño           |        160 |
+| Muestras 2023–2026      |      7.005 |
+| Playas OSM con muestreo |  223 / 456 |
+| Última muestra          | 2026-09-28 |
 
 Técnicamente es la mejor fuente de frescura; legalmente **no es publicable** sin
 autorización del Ministerio de Sanidad. El JSON de salida ya está ignorado por
@@ -86,18 +86,18 @@ git, que es lo correcto.
 
 ## 4. Revisión de tickets anteriores
 
-| Ticket | Estado real | Acción v0.3 |
-|---|---|---|
-| CC-41 Rendimiento | El OSM subió el bundle; la API v1 lo dejó en 413 kB | CC-80 ✅ |
-| CC-42 Fotos / OG | Solo OG genérica; no hay fotos | CC-76 |
-| CC-52 i18n | UI traducida; contenido del dataset no | CC-75 |
-| CC-53 SEO | Sitemap y JSON-LD del seed; `/osm` no tiene noindex y su canonical apunta a `/` | CC-69, CC-71 |
-| CC-54 Caso de estudio | No menciona OSM, `/osm`, NÁYADE ni ultrawide | CC-74 |
-| CC-04 Documentación viva | README/HANDOFF no reflejan 456 playas ni ramas pendientes | CC-74 |
-| CC-13 Actualización | Workflow CSV sin fetch; no cubre OSM/EEA | CC-68 |
-| CC-15 Procedencia | El modo OSM muestra fuente/licencia, pero `blueFlag: false` induce a error | CC-61 |
-| CC-34/CC-50 A11y | Probado con 19 playas, no con 456 | CC-72 |
-| CC-03/CC-51 Tests | 124 unitarios y 76 e2e; los scripts de datos no tienen tests | CC-71, CC-82 |
+| Ticket                   | Estado real                                                                     | Acción v0.3  |
+| ------------------------ | ------------------------------------------------------------------------------- | ------------ |
+| CC-41 Rendimiento        | El OSM subió el bundle; la API v1 lo dejó en 413 kB                             | CC-80 ✅     |
+| CC-42 Fotos / OG         | Solo OG genérica; no hay fotos                                                  | CC-76        |
+| CC-52 i18n               | UI traducida; contenido del dataset no                                          | CC-75        |
+| CC-53 SEO                | Sitemap y JSON-LD del seed; `/osm` no tiene noindex y su canonical apunta a `/` | CC-69, CC-71 |
+| CC-54 Caso de estudio    | No menciona OSM, `/osm`, NÁYADE ni ultrawide                                    | CC-74        |
+| CC-04 Documentación viva | README/HANDOFF no reflejan 456 playas ni ramas pendientes                       | CC-74        |
+| CC-13 Actualización      | Workflow CSV sin fetch; no cubre OSM/EEA                                        | CC-68        |
+| CC-15 Procedencia        | El modo OSM muestra fuente/licencia, pero `blueFlag: false` induce a error      | CC-61        |
+| CC-34/CC-50 A11y         | Probado con 19 playas, no con 456                                               | CC-72        |
+| CC-03/CC-51 Tests        | 128 unitarios y 76 e2e; los scripts de datos no tienen tests                    | CC-71, CC-82 |
 
 ## 5. Bloque v0.3
 
@@ -105,11 +105,11 @@ La tabla completa, con prioridad, tamaño, agentes, tope de coste y criterio de
 cierre, está en [BACKLOG.md § v0.3](../BACKLOG.md#v03--datos-reales-dataset-osm-y-pulido).
 Resumen:
 
-| Prioridad | Tickets | Objetivo |
-|---|---|---|
-| **P0** | CC-61, CC-63, CC-64, CC-65, ✅ CC-79, ✅ CC-80 | Sanear OSM, decidir NÁYADE, importar EEA y activar datos reales; API v1 y cliente ya hechos |
-| **P1** | CC-60, CC-67–CC-74, CC-81, CC-82 | Servicios, actualización, SEO del modo OSM, rendimiento, CI, a11y, PWA, refactor y contratos |
-| **P2** | CC-75–CC-78 | i18n del dataset, fotos, CrUX y favoritos/comparador entre datasets |
+| Prioridad | Tickets                                        | Objetivo                                                                                     |
+| --------- | ---------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| **P0**    | CC-61, CC-63, CC-64, CC-65, ✅ CC-79, ✅ CC-80 | Sanear OSM, decidir NÁYADE, importar EEA y activar datos reales; API v1 y cliente ya hechos  |
+| **P1**    | CC-60, CC-67–CC-74, CC-81, CC-82               | Servicios, actualización, SEO del modo OSM, rendimiento, CI, a11y, PWA, refactor y contratos |
+| **P2**    | CC-75–CC-78                                    | i18n del dataset, fotos, CrUX y favoritos/comparador entre datasets                          |
 
 ## 6. Propuestas de mejora
 
@@ -178,17 +178,17 @@ Resumen:
     “36 tickets cerrados” y no mencionan OSM ni las ramas pendientes.
 29. **Normalizar finales de línea:** `npm run format:check` marca 23 archivos
     preexistentes por CRLF en Windows; añadir `.gitattributes` (`* text=auto
-    eol=lf`) y formatear en un PR aparte.
+eol=lf`) y formatear en un PR aparte.
 
 ## 7. Próximos pasos recomendados
 
-| Orden | Ticket | Por qué ahora | Coste |
-|---:|---|---|---:|
-| 1 | CC-61 ✅ | Dataset OSM saneado; ya no hay placeholders ni datos falsos | ~0,40 $ |
-| 2 | CC-80 ✅ | API v1 + cliente delgado; inicial 560 → 413 kB | ~0,25 $ |
-| 3 | CC-63 | Desbloquea o archiva la rama NÁYADE; es una decisión, no código | ~0,10 $ |
-| 4 | CC-64 | EEA es la única calidad publicable (CC BY 4.0) | ~0,60 $ |
-| 5 | CC-65 | Activa el dataset real con atribución y sitemap | ~0,30 $ |
+| Orden | Ticket   | Por qué ahora                                                   |   Coste |
+| ----: | -------- | --------------------------------------------------------------- | ------: |
+|     1 | CC-61 ✅ | Dataset OSM saneado; ya no hay placeholders ni datos falsos     | ~0,40 $ |
+|     2 | CC-80 ✅ | API v1 + cliente delgado; inicial 560 → 413 kB                  | ~0,25 $ |
+|     3 | CC-63    | Desbloquea o archiva la rama NÁYADE; es una decisión, no código | ~0,10 $ |
+|     4 | CC-64    | EEA es la única calidad publicable (CC BY 4.0)                  | ~0,60 $ |
+|     5 | CC-65    | Activa el dataset real con atribución y sitemap                 | ~0,30 $ |
 
 Total P0: **~1,90 $ de Go**, de los que CC-61/CC-79/CC-80 (~0,90 $) ya están
 hechos. Después, CC-69/70/72 y CC-81 antes de enseñar `/osm` como producto.
@@ -204,8 +204,8 @@ front** y servirlo por una API estática versionada:
 - **CC-80 · Cliente y carga diferida:** `BeachesApi` valida el contrato, cachea y
   permite reintentar; `beaches.ts` ya no importa el dataset OSM. La lista muestra
   carga/error/reintento.
-- **Resultado:** bundle inicial **560,60 → ~420 kB** (~105,6 kB transferidos),
-  124 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil).
+- **Resultado:** bundle inicial **560,60 → ~421 kB** (~105,8 kB transferidos),
+  128 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79.
 - **Equipo:** se añaden **Vega** (API y datos) y **Lumen** (refactor frontend),
   con prompts en [`team/`](../team/).
@@ -219,7 +219,9 @@ Además se cerraron:
 - **CC-81 (fase 1):** `BeachesStore` saca dataset, carga, caché y error de la
   página.
 - **CC-81 (fase 2):** `beaches-url.ts` centraliza query params y share URL con
-  tests. Queda delgazar filtros/presentación en `beaches-page`.
+  tests.
+- **CC-81 (fase 3):** `BeachesSelectionStore` saca selección, comparador y
+  anuncios; ficha/mapa ya son `input`/`output`.
 - **CC-63:** `feat/nayade-quality` rebasada y mergeada como herramienta interna;
   EEA es la única fuente publicable (ADR 0006).
 - **CC-64/CC-65 bloqueados:** el xlsx de EEA vive en `sdi.eea.europa.eu`, que no

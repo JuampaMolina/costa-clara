@@ -62,7 +62,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - Importador CSV con validación (`npm run data:import`), fixture de ejemplo y fallback al seed.
 - Leyenda, diseño responsive y estado vacío.
 - Página 404 propia y título/descripción/Open Graph dinámicos al abrir una playa; imagen OG 1200×630.
-- Tests: 124 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
+- Tests: 128 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
 - i18n ES/EN/CA con selector, `?lang=` y persistencia; descripciones del seed
   traducidas (OSM cae a español).
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).
@@ -149,10 +149,10 @@ BACKLOG.md                     # histórico + bloque v0.3
 1. **v0.3 / P0:** CC-64 (calidad EEA) y CC-65 (activar datos reales), **bloqueados
    por red**: `sdi.eea.europa.eu` no responde. El plan y el comando de descarga
    están en [docs/eea.md](./docs/eea.md). CC-61/63/79/80 ya están hechos.
-2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen). CC-60/68/69/70/71/
-   72/73/74/82 ya están hechos.
-3. **Bloqueos externos:** CC-67 (Overpass inaccesible), CC-76 (faltan fotos con
-   licencia) y CC-77 (CrUX/Lighthouse no medibles aquí). No inventar datos.
+2. **v0.3 / P1:** cerrado salvo CC-67 (Overpass inaccesible). CC-81 (stores de
+   datos/selección/URL) ya está hecho.
+3. **Bloqueos externos:** CC-67 (Overpass), CC-76 (faltan fotos con licencia) y
+   CC-77 (CrUX/Lighthouse no medibles aquí). No inventar datos.
 4. **v0.3 / P2:** i18n del dataset, fotos, CrUX y favoritos/comparador entre
    datasets.
 5. **Backend runtime:** solo si aparece una necesidad medida; la API v1 es
@@ -169,7 +169,7 @@ El bloque v0.1–v0.2 (36 tickets) está cerrado; el v0.3 está abierto.
 - **API-first, sin backend runtime.** Los datos se sirven en `/api/v1/**`; el front no importa datasets. Si se añade Worker/D1/Supabase, documenta variables de entorno, secretos y ADR.
 - **No cambiar el stack** (Angular/OpenLayers/Tailwind) ni migrar a otro framework.
 - **Tailwind 4** se configura con `.postcssrc.json` y `@import "tailwindcss"` en `src/styles.css`. No hace falta `tailwind.config.js`.
-- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Ahora mismo **~420 kB inicial** (~105,6 kB transferidos) + 329,98 kB de mapa diferido; el OSM ya no está en el bundle.
+- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Ahora mismo **~421 kB inicial** (~105,8 kB transferidos) + 329,98 kB de mapa diferido; el OSM ya no está en el bundle.
 - **No tocar el CV** de `C:\Users\Juampa\.t3\projects\cv`; es otro repo.
 
 ## Criterio de “terminado”

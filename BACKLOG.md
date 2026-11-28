@@ -66,7 +66,7 @@ nada más”.
 
 | Ticket                   | Estado real                                                           | Acción       |
 | ------------------------ | --------------------------------------------------------------------- | ------------ |
-| CC-41 Rendimiento        | El OSM subió el inicial a 560,60 kB; la API v1 lo dejó en **~420 kB** | CC-80 ✅     |
+| CC-41 Rendimiento        | El OSM subió el inicial a 560,60 kB; la API v1 lo dejó en **~421 kB** | CC-80 ✅     |
 | CC-42 Fotos / OG         | Solo hay OG genérica; no hay fotos de playas                          | CC-76        |
 | CC-52 i18n               | UI + seed traducidos; OSM cae a español                               | CC-75 ✅     |
 | CC-53 SEO                | `/osm` ya tiene `noindex`, canonical propio y `/real` redirige        | CC-69 ✅     |
@@ -75,7 +75,7 @@ nada más”.
 | CC-13 Actualización      | Workflow CSV sin fetch; no cubre OSM/EEA                              | CC-68        |
 | CC-15 Procedencia        | El modo OSM etiqueta `blueFlag: false` aunque sea desconocido         | CC-61        |
 | CC-34/CC-50 A11y         | Probado con 19 playas, no con 456                                     | CC-72        |
-| CC-03/CC-51 Tests        | 124 unitarios y 76 e2e; los scripts de datos aún no tienen tests      | CC-71, CC-82 |
+| CC-03/CC-51 Tests        | 128 unitarios y 76 e2e; los scripts de datos aún no tienen tests      | CC-71, CC-82 |
 
 ### Evidencia que justifica el bloque
 
@@ -84,10 +84,10 @@ nada más”.
   vacías y 0 con términos ingleses; 23 nombres repetidos en coordenadas distintas
   y 456 ids únicos.
 - **Bundle**: el OSM embebido subió el inicial a 560,60 kB; tras sacarlo a la API
-  v1 queda en **~420 kB** (~105,6 kB transferidos) + 329,98 kB de mapa diferido.
+  v1 queda en **~421 kB** (~105,8 kB transferidos) + 329,98 kB de mapa diferido.
 - **NÁYADE**: 160 zonas, 7.005 muestras y 223/456 playas emparejadas; sin licencia
   de reutilización publicada.
-- **Tests**: 124 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil).
+- **Tests**: 128 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil).
 
 ---
 
@@ -115,7 +115,7 @@ API estática `v1` + frontend delgado ([ADR 0005](./docs/adr/0005-api-datos-esta
 | **CC-72** ✅ | Accesibilidad y e2e del modo OSM (axe, teclado, 456)                                                     | P1  | S   | Probe + Iris           | 0,15 $ + 0,10 € | CC-69        |
 | **CC-73** ✅ | PWA/offline con datasets versionados y aviso de datos obsoletos                                          | P1  | M   | Forge + Probe          |          0,20 $ | CC-80        |
 | **CC-74** ✅ | README, HANDOFF, caso de estudio y ADRs al día                                                           | P1  | S   | Quill                  |          0,10 $ | CC-65        |
-| **CC-81**    | Refactor del frontend: store y URL puros ✅; componentes pendientes                                      | P1  | M   | Lumen + Forge          |          0,35 $ | CC-80        |
+| **CC-81** ✅ | Refactor del frontend: stores de datos/selección y URL puros                                             | P1  | M   | Lumen + Forge          |          0,35 $ | CC-80        |
 | **CC-82** ✅ | Contratos de API y CI de datos (tests + drift)                                                           | P1  | S   | Vega + Probe           |          0,15 $ | CC-79        |
 | **CC-75**    | i18n del contenido: seed ✅ (ES/EN/CA); OSM cae a español                                                | P2  | M   | Forge + Quill          |          0,35 $ | CC-65        |
 | **CC-76** ⛔ | Fotos con licencia en AVIF/WebP y OG por playa — bloqueado: faltan assets/licencias                      | P2  | M   | Iris + Forge + Quill   | 0,20 $ + 0,30 € | CC-65        |
@@ -146,8 +146,10 @@ sigue “hasta que salga”.
 - ✅ **CC-81 (fase 1) · Store de datos.** `BeachesStore` saca dataset, carga,
   caché y error de la página.
 - ✅ **CC-81 (fase 2) · URL pura.** `beaches-url.ts` centraliza query params y
-  share URL con tests; la página deja de construir URLs a mano. Queda delgazar
-  filtros/presentación.
+  share URL con tests; la página deja de construir URLs a mano.
+- ✅ **CC-81 (fase 3) · Selección/comparador.** `BeachesSelectionStore` saca
+  selección, comparador, avisos y anuncios; la ficha y el mapa ya son
+  `input`/`output`.
 - ✅ **CC-71 + CC-82 · CI de datos.** `data:health` valida placeholders, ids,
   coordenadas, descripciones y `blueFlag`; `data:check` regenera OSM/API y falla
   si hay drift. Ambos corren en CI y tienen tests.
@@ -176,8 +178,8 @@ sigue “hasta que salga”.
   responde. `npm run data:eea:fetch` deja el fichero en `data/raw/eea/`
   (ignorado) cuando el host sea accesible. Plan y criterios en
   [docs/eea.md](./docs/eea.md). No se inventa la calidad.
-- **Evidencia:** bundle inicial **560,60 → ~420 kB** (~105,6 kB transferidos);
-  124 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil).
+- **Evidencia:** bundle inicial **560,60 → ~421 kB** (~105,8 kB transferidos);
+  128 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79. No se
   mantienen como tickets duplicados.
 
@@ -216,7 +218,7 @@ y NÁYADE queda fuera de la API.
   al activar `?dataset=osm` o `/osm`.
 - **Archivos:** `scripts/build-api.ts`, `public/api/v1/**`, `public/_headers`,
   `ngsw-config.json`, `src/app/core/api/beaches-api.ts`, `beaches-page.ts/html`.
-- **Evidencia:** inicial 560,60 → **~420 kB**; 124 unitarios y 76 e2e (75 pasan);
+- **Evidencia:** inicial 560,60 → **~421 kB**; 128 unitarios y 76 e2e (75 pasan);
   carga/error/reintento cubiertos.
 - **Pendiente:** refactor profundo de componentes (CC-81) y CI de contrato
   (CC-82).
@@ -230,7 +232,7 @@ y NÁYADE queda fuera de la API.
 - **Hecho:** rama rebasada y mergeada; decisión en
   [ADR 0006](./docs/adr/0006-calidad-eea-nayade.md): EEA publicable, NÁYADE solo
   interno. `data/generated/*` sigue ignorado y NÁYADE no entra en la API.
-- **Evidencia:** tests de `water-sampling` en verde; 124 unitarios en la rama.
+- **Evidencia:** tests de `water-sampling` en verde; 128 unitarios en la rama.
 
 **CC-64 · Importar calidad EEA** · P0 · L · Ledger + Quill · ≤ 0,60 $
 

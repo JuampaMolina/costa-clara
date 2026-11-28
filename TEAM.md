@@ -19,11 +19,11 @@ pulido visual sin desbordar la bolsa de Go ni el crédito de Google.
 
 ## 1. Presupuesto
 
-| Bolsa | Estado | Disponible | Reinicio |
-|---|---:|---:|---|
-| OpenCode Go · mes | 51 $ / 60 $ (85 %) | **~9 $** | 14 dic 2026 |
-| OpenCode Go · semana | 21,3 $ / 30 $ (71 %) | **~8,7 $** | 30 nov 2026 |
-| Google AI Pro | 8,99 € / 8,99 € (100 %) | **3,37 €** de prepago | 25 dic 2026 |
+| Bolsa                |                  Estado |            Disponible | Reinicio    |
+| -------------------- | ----------------------: | --------------------: | ----------- |
+| OpenCode Go · mes    |      51 $ / 60 $ (85 %) |              **~9 $** | 14 dic 2026 |
+| OpenCode Go · semana |    21,3 $ / 30 $ (71 %) |            **~8,7 $** | 30 nov 2026 |
+| Google AI Pro        | 8,99 € / 8,99 € (100 %) | **3,37 €** de prepago | 25 dic 2026 |
 
 Con 9 $ y DeepSeek V4.1 Flash (0,15/0,60) hay para ~60 M de tokens de entrada. Con
 Neon (3/15) hay para ~1 M. El 26 nov se gastaron 19,5 M de entrada de Neon en 165
@@ -31,12 +31,12 @@ peticiones y se agotó el crédito; aquí Neon solo hace auditorías puntuales.
 
 ### Reglas de escalado (obligatorias)
 
-| Nivel | Modelos | Cuándo | Tope por ticket |
-|---|---|---|---|
-| **0 · Defecto** | DeepSeek V4.1 Flash · Claude Haiku 5.5 · GPT-6 Luna | Todo el trabajo normal | ≤ 0,50 $ |
-| **1 · Refuerzo** | GLM-5.3-Flash | Flash se atasca o se quiere un segundo par de ojos | ≤ 0,50 $ |
-| **2 · Excepción** | DeepSeek V4 Pro · GLM-5.3 · Qwen4 Max | Esquema de datos, bug tras 2 intentos, refactor largo | 1 llamada/ticket, ≤ 0,75 $ |
-| **3 · Visión** | Gemini 4 Neon · Hydrogen | Solo auditoría visual final; nunca implementación | ≤ 2 llamadas, ≤ 40k in, ≤ 3k out |
+| Nivel             | Modelos                                             | Cuándo                                                | Tope por ticket                  |
+| ----------------- | --------------------------------------------------- | ----------------------------------------------------- | -------------------------------- |
+| **0 · Defecto**   | DeepSeek V4.1 Flash · Claude Haiku 5.5 · GPT-6 Luna | Todo el trabajo normal                                | ≤ 0,50 $                         |
+| **1 · Refuerzo**  | GLM-5.3-Flash                                       | Flash se atasca o se quiere un segundo par de ojos    | ≤ 0,50 $                         |
+| **2 · Excepción** | DeepSeek V4 Pro · GLM-5.3 · Qwen4 Max               | Esquema de datos, bug tras 2 intentos, refactor largo | 1 llamada/ticket, ≤ 0,75 $       |
+| **3 · Visión**    | Gemini 4 Neon · Hydrogen                            | Solo auditoría visual final; nunca implementación     | ≤ 2 llamadas, ≤ 40k in, ≤ 3k out |
 
 - **Pro nunca es el modelo por defecto.** Solo con motivo escrito: decisión de
   esquema/arquitectura, dos fallos de Flash con evidencia o riesgo de datos.
@@ -50,9 +50,9 @@ peticiones y se agotó el crédito; aquí Neon solo hace auditorías puntuales.
   fichero.
 - **Briefs de ≤ 2k tokens** con archivos y criterios de aceptación. Prohibido
   “lee todo el repo”.
-- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (124 unitarios
-  + e2e) solo al cerrar el ticket. No reejecutar Lighthouse ni Playwright completos
-  en cada iteración.
+- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (128 unitarios
+  - e2e) solo al cerrar el ticket. No reejecutar Lighthouse ni Playwright completos
+    en cada iteración.
 - **Contexto caro, contexto útil.** No leer `node_modules/`, `dist/`,
   `storybook-static/`, `test-results/` ni `data/raw/overpass/osm-beaches-all.json`
   (8 476 líneas) salvo que el ticket sea sobre ese fichero. Para datos, usar
@@ -65,16 +65,16 @@ peticiones y se agotó el crédito; aquí Neon solo hace auditorías puntuales.
 
 ## 2. Equipo
 
-| Agente | Rol | Modelo primario | Fallback | Uso |
-|---|---|---|---|---|
-| **Atlas** | Coordinación / tech lead | `opencode-go/deepseek-v4.1-flash` | `opencode-go/glm-5.3-flash` | Planificar, dividir, revisar y cerrar. Pro solo para esquema de datos. |
-| **Vega** | **Arquitectura de API y datos** | `opencode-go/deepseek-v4.1-flash` | `opencode-go/glm-5.3-flash` | Contrato API, pipeline, validación, caché y ADRs. Pro solo para el contrato `v1`. |
-| **Lumen** | **Refactor del frontend** | `opencode-go/deepseek-v4.1-flash` | `opencode-go/glm-5.3-flash` | Separar datos/estado/presentación, componentes delgados, estados de carga/error y tests. |
-| **Forge** | Implementación Angular | `opencode-go/deepseek-v4.1-flash` | `opencode-go/glm-5.3-flash` | Angular 22, TypeScript, OpenLayers, Tailwind, tests. |
-| **Iris** | Diseño / UX | `antigravity/gemini-4-neon` (1–2 pasadas) | `antigravity/gemini-4-hydrogen` | Auditoría visual, wide-layout, `/osm`, móvil, accesibilidad visual. No implementa. |
-| **Ledger** | Fuentes / pipeline | `opencode-go/deepseek-v4.1-flash` | `opencode-go/glm-5.3-flash` | OSM/EEA, importadores, unión de datos y sitemap. Trabaja con Vega. |
-| **Quill** | Fuentes / docs / licencias | `opencode-go/deepseek-v4.1-flash` | `gemini-3.8-flash` (AI Studio) | Verificar fuentes, licencias, atribución y documentación. |
-| **Probe** | QA / review | `opencode-go/claude-haiku-5-5` | `opencode-go/gpt-6-luna` | Vitest, Playwright, axe, consola, regresiones, contratos API y capturas. |
+| Agente     | Rol                             | Modelo primario                           | Fallback                        | Uso                                                                                      |
+| ---------- | ------------------------------- | ----------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------- |
+| **Atlas**  | Coordinación / tech lead        | `opencode-go/deepseek-v4.1-flash`         | `opencode-go/glm-5.3-flash`     | Planificar, dividir, revisar y cerrar. Pro solo para esquema de datos.                   |
+| **Vega**   | **Arquitectura de API y datos** | `opencode-go/deepseek-v4.1-flash`         | `opencode-go/glm-5.3-flash`     | Contrato API, pipeline, validación, caché y ADRs. Pro solo para el contrato `v1`.        |
+| **Lumen**  | **Refactor del frontend**       | `opencode-go/deepseek-v4.1-flash`         | `opencode-go/glm-5.3-flash`     | Separar datos/estado/presentación, componentes delgados, estados de carga/error y tests. |
+| **Forge**  | Implementación Angular          | `opencode-go/deepseek-v4.1-flash`         | `opencode-go/glm-5.3-flash`     | Angular 22, TypeScript, OpenLayers, Tailwind, tests.                                     |
+| **Iris**   | Diseño / UX                     | `antigravity/gemini-4-neon` (1–2 pasadas) | `antigravity/gemini-4-hydrogen` | Auditoría visual, wide-layout, `/osm`, móvil, accesibilidad visual. No implementa.       |
+| **Ledger** | Fuentes / pipeline              | `opencode-go/deepseek-v4.1-flash`         | `opencode-go/glm-5.3-flash`     | OSM/EEA, importadores, unión de datos y sitemap. Trabaja con Vega.                       |
+| **Quill**  | Fuentes / docs / licencias      | `opencode-go/deepseek-v4.1-flash`         | `gemini-3.8-flash` (AI Studio)  | Verificar fuentes, licencias, atribución y documentación.                                |
+| **Probe**  | QA / review                     | `opencode-go/claude-haiku-5-5`            | `opencode-go/gpt-6-luna`        | Vitest, Playwright, axe, consola, regresiones, contratos API y capturas.                 |
 
 Modelos retirados del uso diario: **Grok 4.7** (2/6), **Qwen4 Max** (1,50/4,50),
 **Kimi K3.1 Pro** y **Gemini 4 Argon**. Siguen disponibles como excepción nivel 2.
@@ -93,11 +93,11 @@ estado real y se abrió el bloque **v0.3**, que ahora tiene **21 tickets** en
 decisión **API-first** está en el [ADR 0005](docs/adr/0005-api-datos-estatica.md):
 el front consume `/api/v1/**` y no importa datasets.
 
-| Prioridad | Tickets | Foco | Agentes |
-|---|---|---|---|
-| **P0** | ✅ CC-61, ✅ CC-63, CC-64, CC-65, ✅ CC-79, ✅ CC-80 | OSM, API, cliente y decisión NÁYADE hechos; faltan EEA y activar datos reales | Vega, Lumen, Ledger, Quill, Probe |
-| **P1** | CC-67, CC-81 | Servicios OSM y refactor (CC-60/68/69/70/71/72/73/74/82 ✅) | Todos |
-| **P2** | CC-75, CC-76, CC-77, CC-78 | i18n del dataset, fotos, CrUX y favoritos/comparador entre datasets | Forge, Iris, Probe |
+| Prioridad | Tickets                                              | Foco                                                                          | Agentes                           |
+| --------- | ---------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------- |
+| **P0**    | ✅ CC-61, ✅ CC-63, CC-64, CC-65, ✅ CC-79, ✅ CC-80 | OSM, API, cliente y decisión NÁYADE hechos; faltan EEA y activar datos reales | Vega, Lumen, Ledger, Quill, Probe |
+| **P1**    | CC-67                                                | Servicios OSM (bloqueado por Overpass); el resto de P1 ✅                     | Ledger                            |
+| **P2**    | CC-75, CC-76, CC-77, CC-78                           | i18n del dataset, fotos, CrUX y favoritos/comparador entre datasets           | Forge, Iris, Probe                |
 
 Coste estimado del bloque: **~4,9 $ de Go + ~0,4 € de Google**. Cabe en el
 presupuesto, pero los tickets L (CC-64, CC-81) se parten si el brief supera 2k
@@ -157,8 +157,8 @@ Los prompts completos están en [`team/`](team/):
 - **No cambiar el stack** (Angular/OpenLayers/Tailwind) ni migrar de framework.
 - **Tailwind 4** se configura con `.postcssrc.json` y `@import "tailwindcss"` en
   `src/styles.css`; no hay `tailwind.config.js`.
-- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Hoy **~420 kB
-  inicial** (~105,6 kB transferidos) + 330 kB de mapa diferido; el dataset OSM ya
+- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Hoy **~421 kB
+  inicial** (~105,8 kB transferidos) + 330 kB de mapa diferido; el dataset OSM ya
   no está en el bundle.
 - **No tocar el CV** de `C:\Users\Juampa\.t3\projects\cv`.
 - **Criterio de terminado:** `npm run build`, `npm test -- --watch=false` y
@@ -198,4 +198,3 @@ npm run test:e2e
 
 No ejecutes la suite completa en cada iteración: usa el spec afectado y reserva
 `npm run test:e2e` para el cierre del ticket.
-

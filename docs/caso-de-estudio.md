@@ -79,7 +79,7 @@ muestreo OSM y la ruta `/osm`:
 | API | `/api/v1/**` estática, versionada y cacheada |
 | Tests unitarios | **91** |
 | Tests e2e | **76** (75 pasan; 1 skip de 4K en móvil) |
-| Bundle inicial | **~420 kB** raw / ~105,6 kB transferidos |
+| Bundle inicial | **~421 kB** raw / ~105,8 kB transferidos |
 | Mapa diferido | 329.98 kB |
 | Tickets | 36/36 del bloque anterior + **v0.3 abierto** (21; CC-79/80 hechos) |
 
