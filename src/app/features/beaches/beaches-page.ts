@@ -206,6 +206,14 @@ export class BeachesPage {
       : this.activeBeaches(),
   );
 
+  readonly favoritesInCurrentDataset = computed(
+    () => this.activeBeaches().filter((beach) => this.favorites.isFavorite(beach.id)).length,
+  );
+
+  readonly favoritesElsewhere = computed(() =>
+    Math.max(0, this.favorites.count() - this.favoritesInCurrentDataset()),
+  );
+
   readonly filteredBeaches = computed(() => {
     const filtered = filterBeaches(this.favoriteScopedBeaches(), this.currentFilters());
     return sortBeaches(filtered, this.sortBy(), this.userLocation());
@@ -519,6 +527,10 @@ export class BeachesPage {
       active,
       results: this.filteredBeaches().length,
     });
+  }
+
+  switchDatasetForFavorites(): void {
+    this.setDataset(this.dataset() === 'seed' ? 'osm' : 'seed');
   }
 
   showAllBeaches(): void {

@@ -74,7 +74,7 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
 - Búsqueda con debounce, sinónimos baleares y panel de filtros avanzados (servicios y accesibilidad).
 - Comparador de 0–3 playas con modal accesible y URL compartible.
 - Estado de filtros y playa seleccionada en la URL (compartible).
-- Ficha de playa con calidad, servicios, última muestra, histórico con gráfica, coordenadas y enlace a cómo llegar.
+- Ficha de playa con calidad, servicios, última muestra, histórico con gráfica, coordenadas y enlace a cómo llegar. Las 19 playas del seed tienen serie demo de 5 muestras (dato de ejemplo, no oficial).
 - Procedencia visible: datos demo, muestreo OSM u oficiales, con fuente y licencia.
 - Favoritos guardados en `localStorage` y enlace para compartir la ficha.
 - Leyenda de calidad y diseño responsive.
@@ -94,7 +94,7 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
   Dataset saneado: sin municipios placeholder, `blueFlag`/`lastSample`
   desconocidos y descripciones en español o vacías.
 - Layout ultrawide/4K y selector de escala de interfaz (Auto/100–150 %).
-- Tests: 128 unitarios y 78 e2e (77 pasan; 1 skip de 4K en móvil).
+- Tests: 130 unitarios y 80 e2e (79 pasan; 1 skip de 4K en móvil).
 - Importador CSV con validación, fixture y fallback al dataset demo.
 - CI con tests, build y e2e; deploy automático en Cloudflare Pages.
 - Dataset semilla de 19 playas reales (calidad y servicios de ejemplo).

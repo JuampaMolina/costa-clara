@@ -78,8 +78,8 @@ muestreo OSM y la ruta `/osm`:
 | Playas | 19 curadas + **456 OSM** con nombre (calidad `sin-datos`) |
 | API | `/api/v1/**` estática, versionada y cacheada |
 | Tests unitarios | **91** |
-| Tests e2e | **78** (77 pasan; 1 skip de 4K en móvil) |
-| Bundle inicial | **~422 kB** raw / ~106 kB transferidos |
+| Tests e2e | **80** (79 pasan; 1 skip de 4K en móvil) |
+| Bundle inicial | **~424 kB** raw / ~106,5 kB transferidos |
 | Mapa diferido | 329.98 kB |
 | Tickets | 36/36 del bloque anterior + **v0.3 abierto** (21; CC-79/80 hechos) |
 

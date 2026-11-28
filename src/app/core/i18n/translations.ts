@@ -197,6 +197,17 @@ const ENTRIES = {
     'Tap the heart on a beach to save it here. It stays stored in this browser.',
     'Prem el cor d’una platja per desar-la aquí. Es guarda en aquest navegador.',
   ],
+  'empty.favoritesOtherTitle': [
+    'Tus favoritas están en otro conjunto',
+    'Your favourites are in another dataset',
+    'Les teves preferides són en un altre conjunt',
+  ],
+  'empty.favoritesOtherBody': [
+    'Tienes {count} favoritas guardadas, pero ninguna está en este conjunto de datos.',
+    'You have {count} saved favourites, but none are in this dataset.',
+    'Tens {count} preferides desades, però cap no és en aquest conjunt de dades.',
+  ],
+  'empty.switchDataset': ['Cambiar de conjunto', 'Switch dataset', 'Canviar de conjunt'],
   'empty.showAllBeaches': ['Ver todas las playas', 'Show all beaches', 'Mostra totes les platges'],
   'empty.noSearchTitle': [
     'No hay playas para «{query}»',

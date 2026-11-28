@@ -1,4 +1,4 @@
-import { Beach, ContentLang } from '../models/beach';
+import { Beach, BeachSample, ContentLang, WaterQuality } from '../models/beach';
 
 /**
  * Dataset de demostración.
@@ -377,7 +377,36 @@ const DESCRIPTION_I18N: Record<string, Partial<Record<ContentLang, string>>> = {
   },
 };
 
+function shiftDate(date: string, days: number): string {
+  const value = new Date(`${date}T00:00:00Z`);
+  value.setUTCDate(value.getUTCDate() + days);
+  return value.toISOString().slice(0, 10);
+}
+
+/**
+ * Historial de demostración para las playas que solo tenían `lastSample`.
+ * No son analíticas reales: el seed entero está etiquetado como demo.
+ * Se generan 5 muestras terminando en `lastSample` para que la ficha tenga
+ * una serie y una tendencia que mostrar.
+ */
+function addDemoHistory(beach: Beach): void {
+  if (beach.samples?.length || !beach.lastSample) return;
+
+  const qualities: WaterQuality[] =
+    beach.quality === 'sin-datos'
+      ? ['sin-datos', 'sin-datos', 'sin-datos', 'sin-datos', 'sin-datos']
+      : ['buena', 'buena', 'excelente', 'buena', beach.quality];
+  const offsets = [-120, -90, -60, -30, 0];
+
+  beach.samples = offsets.map((offset, index): BeachSample => ({
+    date: shiftDate(beach.lastSample!, offset),
+    quality: qualities[index] ?? beach.quality,
+  }));
+}
+
 for (const beach of BEACHES) {
+  addDemoHistory(beach);
+
   const translations = DESCRIPTION_I18N[beach.id];
   if (translations) {
     beach.descriptionI18n = translations;

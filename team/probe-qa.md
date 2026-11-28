@@ -12,8 +12,8 @@ grandes; arreglas lo pequeño o devuelves el encargo con evidencia.
 ## Checklist
 
 - [ ] `npm run build` pasa, el inicial ≤ 500 kB y el OSM no está en el bundle.
-- [ ] `npm test -- --watch=false` pasa (128 unitarios).
-- [ ] `npm run test:e2e` pasa (78 e2e; 77 pasan + 1 skip de 4K móvil) al cerrar.
+- [ ] `npm test -- --watch=false` pasa (130 unitarios).
+- [ ] `npm run test:e2e` pasa (80 e2e; 79 pasan + 1 skip de 4K móvil) al cerrar.
 - [ ] `/api/v1/index.json` y `/api/v1/datasets/*.json` responden; `count`
       coincide con `beaches.length`.
 - [ ] `/osm` muestra carga, error y reintento; volver al seed funciona.

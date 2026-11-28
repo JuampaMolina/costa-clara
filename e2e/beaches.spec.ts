@@ -977,8 +977,22 @@ test('mantiene el DOM bajo con 456 filas OSM (CC-70)', async ({ page }) => {
 test('explica la ausencia de serie hist�rica (una muestra u OSM)', async ({ page }) => {
   await page.goto('/?playa=cala-mondrago');
   const detail = page.locator('app-beach-detail');
-  await expect(detail.getByTestId('history-single')).toBeVisible();
+  await expect(detail.locator('app-beach-history')).toBeVisible();
+  await expect(detail.locator('app-beach-history polyline')).toHaveCount(1);
+  await expect(detail.getByTestId('history-single')).toHaveCount(0);
 
   await page.goto('/osm?playa=es-trenc');
   await expect(page.locator('app-beach-detail').getByTestId('history-empty-sampled')).toBeVisible();
+});
+
+test('avisa de favoritas guardadas en otro dataset (CC-78)', async ({ page }) => {
+  await page.goto('/');
+  await page.getByTestId('favorite-cala-mondrago').click();
+  await expect(page.getByTestId('favorite-cala-mondrago')).toHaveAttribute('aria-pressed', 'true');
+
+  await page.getByTestId('dataset-osm').click();
+  await expect(page.getByTestId('result-count')).toHaveText('456 playas');
+
+  await page.getByRole('button', { name: /Favoritas/ }).click();
+  await expect(page.getByTestId('favorites-other-dataset')).toBeVisible();
 });

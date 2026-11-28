@@ -50,7 +50,7 @@ peticiones y se agotó el crédito; aquí Neon solo hace auditorías puntuales.
   fichero.
 - **Briefs de ≤ 2k tokens** con archivos y criterios de aceptación. Prohibido
   “lee todo el repo”.
-- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (128 unitarios
+- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (130 unitarios
   - e2e) solo al cerrar el ticket. No reejecutar Lighthouse ni Playwright completos
     en cada iteración.
 - **Contexto caro, contexto útil.** No leer `node_modules/`, `dist/`,
@@ -97,7 +97,7 @@ el front consume `/api/v1/**` y no importa datasets.
 | --------- | ---------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------- |
 | **P0**    | ✅ CC-61, ✅ CC-63, CC-64, CC-65, ✅ CC-79, ✅ CC-80 | OSM, API, cliente y decisión NÁYADE hechos; faltan EEA y activar datos reales | Vega, Lumen, Ledger, Quill, Probe |
 | **P1**    | CC-67                                                | Servicios OSM (bloqueado por Overpass); el resto de P1 ✅                     | Ledger                            |
-| **P2**    | CC-75, CC-76, CC-77, CC-78                           | i18n del dataset, fotos, CrUX y favoritos/comparador entre datasets           | Forge, Iris, Probe                |
+| **P2**    | CC-76, CC-77                                         | Fotos y CrUX (bloqueados); CC-75/CC-78 ✅                                     | Iris, Probe                       |
 
 Coste estimado del bloque: **~4,9 $ de Go + ~0,4 € de Google**. Cabe en el
 presupuesto, pero los tickets L (CC-64, CC-81) se parten si el brief supera 2k
@@ -157,8 +157,8 @@ Los prompts completos están en [`team/`](team/):
 - **No cambiar el stack** (Angular/OpenLayers/Tailwind) ni migrar de framework.
 - **Tailwind 4** se configura con `.postcssrc.json` y `@import "tailwindcss"` en
   `src/styles.css`; no hay `tailwind.config.js`.
-- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Hoy **~422 kB
-  inicial** (~106 kB transferidos) + 330 kB de mapa diferido; el dataset OSM ya
+- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Hoy **~424 kB
+  inicial** (~106,5 kB transferidos) + 330 kB de mapa diferido; el dataset OSM ya
   no está en el bundle.
 - **No tocar el CV** de `C:\Users\Juampa\.t3\projects\cv`.
 - **Criterio de terminado:** `npm run build`, `npm test -- --watch=false` y

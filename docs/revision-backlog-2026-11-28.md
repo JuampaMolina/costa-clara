@@ -41,13 +41,13 @@ OSM antes de activar `dataStatus: real` y sacar el dataset OSM del bundle inicia
 | Métrica                       |                                  Valor |
 | ----------------------------- | -------------------------------------: |
 | Bundle inicial (OSM embebido) | **560,60 kB** (108,64 kB transferidos) |
-| Bundle inicial (API v1)       |     **~422 kB** (~106 kB transferidos) |
+| Bundle inicial (API v1)       |   **~424 kB** (~106,5 kB transferidos) |
 | Mapa diferido                 |                              329,98 kB |
-| Tests unitarios               |                                    128 |
-| Tests e2e                     |            78 (77 pasan; 1 skip de 4K) |
+| Tests unitarios               |                                    130 |
+| Tests e2e                     |            80 (79 pasan; 1 skip de 4K) |
 
 El salto de ~381 kB a 560,60 kB era el dataset OSM importado de forma estática en
-`core/data/beaches.ts`; al sacarlo a `/api/v1/**` baja a ~422 kB.
+`core/data/beaches.ts`; al sacarlo a `/api/v1/**` baja a ~424 kB.
 
 ### Dataset OSM (456 playas)
 
@@ -97,7 +97,7 @@ git, que es lo correcto.
 | CC-13 Actualización      | Workflow CSV sin fetch; no cubre OSM/EEA                                        | CC-68        |
 | CC-15 Procedencia        | El modo OSM muestra fuente/licencia, pero `blueFlag: false` induce a error      | CC-61        |
 | CC-34/CC-50 A11y         | Probado con 19 playas, no con 456                                               | CC-72        |
-| CC-03/CC-51 Tests        | 128 unitarios y 78 e2e; los scripts de datos no tienen tests                    | CC-71, CC-82 |
+| CC-03/CC-51 Tests        | 130 unitarios y 80 e2e; los scripts de datos no tienen tests                    | CC-71, CC-82 |
 
 ## 5. Bloque v0.3
 
@@ -204,8 +204,8 @@ front** y servirlo por una API estática versionada:
 - **CC-80 · Cliente y carga diferida:** `BeachesApi` valida el contrato, cachea y
   permite reintentar; `beaches.ts` ya no importa el dataset OSM. La lista muestra
   carga/error/reintento.
-- **Resultado:** bundle inicial **560,60 → ~422 kB** (~106 kB transferidos),
-  128 unitarios y 78 e2e (77 pasan; 1 skip de 4K en móvil).
+- **Resultado:** bundle inicial **560,60 → ~424 kB** (~106,5 kB transferidos),
+  130 unitarios y 80 e2e (79 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79.
 - **Equipo:** se añaden **Vega** (API y datos) y **Lumen** (refactor frontend),
   con prompts en [`team/`](../team/).
@@ -222,6 +222,9 @@ Además se cerraron:
   tests.
 - **CC-81 (fase 3):** `BeachesSelectionStore` saca selección, comparador y
   anuncios; ficha/mapa ya son `input`/`output`.
+- **Histórico demo completo:** las 19 playas del seed tienen 5 muestras; las que
+  ya tenían serie la conservan. Sigue etiquetado como demo.
+- **CC-78:** favoritas entre datasets con aviso y cambio de conjunto.
 - **CC-63:** `feat/nayade-quality` rebasada y mergeada como herramienta interna;
   EEA es la única fuente publicable (ADR 0006).
 - **CC-64/CC-65 bloqueados:** el xlsx de EEA vive en `sdi.eea.europa.eu`, que no
