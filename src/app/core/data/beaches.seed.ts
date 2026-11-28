@@ -1,4 +1,4 @@
-import { Beach } from '../models/beach';
+import { Beach, ContentLang } from '../models/beach';
 
 /**
  * Dataset de demostración.
@@ -293,3 +293,93 @@ export const BEACHES: Beach[] = [
     lastSample: '2026-09-08',
   },
 ];
+
+/**
+ * Traducciones del contenido del seed. Los nombres propios no se traducen; las
+ * descripciones sí. El muestreo OSM no tiene traducción y usa `description`.
+ */
+const DESCRIPTION_I18N: Record<string, Partial<Record<ContentLang, string>>> = {
+  'es-trenc': {
+    en: "White sand and turquoise water. One of Mallorca's longest and best-known beaches, with nudist areas and protected dunes.",
+    ca: 'Sorra blanca i aigües turqueses. Un dels arenals més llargs i coneguts de Mallorca, amb zones nudistes i dunes protegides.',
+  },
+  'cala-mondrago': {
+    en: 'Sheltered cove in Mondragó Natural Park, ideal for families and for combining with hiking trails.',
+    ca: 'Cala resguardada dins del Parc Natural de Mondragó, ideal per a famílies i per combinar amb rutes de senderisme.',
+  },
+  'cala-millor': {
+    en: 'Urban fine-sand beach with a promenade, sunbed rental and plenty of restaurants.',
+    ca: 'Platja urbana de sorra fina amb passeig marítim, lloguer de gandules i una àmplia oferta de restauració.',
+  },
+  'platja-de-palma': {
+    en: 'Large urban beach a few minutes from Palma city centre, with full services and direct public transport.',
+    ca: 'Gran arenal urbà a pocs minuts del centre de Palma, amb serveis complets i connexió directa en transport públic.',
+  },
+  'port-de-soller': {
+    en: 'Village beach with calm water, surrounded by mountains and linked to Palma by the historic Sóller train.',
+    ca: 'Platja de poble amb aigües tranquil·les, envoltada de muntanyes i connectada amb Palma pel històric tren de Sóller.',
+  },
+  'cala-varques': {
+    en: 'Undeveloped cove reached on foot, popular with nature lovers and with few services. Bring water and comfortable shoes.',
+    ca: "Cala verge d'accés a peu, molt apreciada per qui busca natura i pocs serveis. Porta aigua i calçat còmode.",
+  },
+  'sa-calobra': {
+    en: 'Mouth of the Torrent de Pareis between cliffs. Spectacular scenery and access by mountain road.',
+    ca: 'Desembocadura del Torrent de Pareis entre penya-segats. Paisatge espectacular i accés per carretera de muntanya.',
+  },
+  'cala-deia': {
+    en: "Small pebble-and-sand cove in an artists' village, with deep water and views of the Tramuntana.",
+    ca: "Petita cala de pedra i sorra en un poble d'artistes, amb aigües profundes i vistes a la Tramuntana.",
+  },
+  'cala-macarella': {
+    en: "One of Menorca's most photographed coves: clear water, white sand and pines down to the shore.",
+    ca: 'Una de les cales més fotografiades de Menorca: aigua transparent, sorra blanca i pins fins a la vora.',
+  },
+  'son-bou': {
+    en: 'Long, open beach with full services, very comfortable for families and long seaside walks.',
+    ca: 'Platja llarga i oberta amb tots els serveis, molt còmoda per a famílies i per a llargs passeigs vora mar.',
+  },
+  'cala-en-turqueta': {
+    en: 'Undeveloped cove with white sand and crystal-clear water; access is restricted in high season to protect the area.',
+    ca: "Cala verge de sorra blanca i aigües cristal·lines, amb accés restringit en temporada alta per protegir l'entorn.",
+  },
+  'punta-prima': {
+    en: 'Urban fine-sand beach with a promenade and calm water, well connected to Maó.',
+    ca: 'Platja urbana de sorra fina amb passeig marítim i aigües tranquil·les, ben connectada amb Maó.',
+  },
+  'cala-comte': {
+    en: 'A series of small coves with turquoise water and famous sunsets. Arrive early in summer.',
+    ca: "Successió de cales petites amb aigua turquesa i postes de sol famoses. Convé arribar d'hora a l'estiu.",
+  },
+  'cala-dhort': {
+    en: 'Cove with direct views of Es Vedrà, ideal for combining a swim with a meal and a view. Car access is limited.',
+    ca: "Cala amb vistes directes a Es Vedrà, ideal per combinar bany i menjar amb vistes. L'accés en cotxe és limitat.",
+  },
+  'platja-den-bossa': {
+    en: 'Long, lively beach next to Ibiza Town, with beach clubs, water sports and full services.',
+    ca: "Platja llarga i animada al costat d'Eivissa, amb beach clubs, esports aquàtics i tots els serveis.",
+  },
+  'cala-salada': {
+    en: 'Sheltered sand-and-rock cove with calm water and a short walk from the car park.',
+    ca: "Cala resguardada de sorra i roca, amb aigües calmes i un accés curt a peu des de l'aparcament.",
+  },
+  'ses-illetes': {
+    en: 'White sand and clear water at the northern tip of Formentera, next to the ses Salines Natural Park.',
+    ca: 'Sorra blanca i aigua transparent a l’extrem nord de Formentera, al costat del Parc Natural de ses Salines.',
+  },
+  'cala-saona': {
+    en: 'Secluded cove in western Formentera, famous for its sunsets and shallow water.',
+    ca: 'Cala recollida a l’oest de Formentera, famosa per les seves postes de sol i aigües poc profundes.',
+  },
+  'platja-de-migjorn': {
+    en: "Long stretch of coves and sand on Formentera's south coast, with beach bars and quieter areas.",
+    ca: 'Llarga successió de cales i sorra a la costa sud de Formentera, amb xiringuitos i zones més tranquil·les.',
+  },
+};
+
+for (const beach of BEACHES) {
+  const translations = DESCRIPTION_I18N[beach.id];
+  if (translations) {
+    beach.descriptionI18n = translations;
+  }
+}

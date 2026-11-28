@@ -13,7 +13,7 @@
 | **Después + mapa diferido** (CC-52)   | 337.43 kB / 88.06 kB                         | 40.45 kB / 7.08 kB        | **377.88 kB / 95.14 kB**           | `beach-map` 329.54 kB, `beach-detail` 19.41 kB, `beach-compare` 18.65 kB, común 482 B    | **−322.12 kB**    |
 | **Después + polish** (CC-40/27/53/54) | —                                            | —                         | **381.00 kB / —**                  | mismos chunks + banner PWA/viento/sitemap                                                | **−319.00 kB**    |
 | **v0.3 + OSM** (28 nov 2026)          | 518.73 kB / 101.35 kB                        | 41.87 kB / 7.29 kB        | **560.60 kB / 108.64 kB**          | `beach-map` 329.98 kB, `beach-detail` 21.47 kB, `beach-compare` 18.66 kB, común 499 B    | **−139.40 kB**    |
-| **v0.3 + API v1** (28 nov 2026)       | 373.35 kB / 96.84 kB                         | 41.87 kB / 7.29 kB        | **415.41 kB / 104.17 kB**          | `beach-map` 329.98 kB, `beach-detail` 21.64 kB, `beach-compare` 18.97 kB, común 499 B    | **−284.59 kB**    |
+| **v0.3 + API v1** (28 nov 2026)       | 377.93 kB / 98.27 kB                         | 41.87 kB / 7.29 kB        | **419.98 kB / 105.59 kB**          | `beach-map` 329.98 kB, `beach-detail` 21.64 kB, `beach-compare` 18.97 kB, común 499 B    | **−280.02 kB**    |
 
 ### Desglose de chunks finales (bloque v0.1–v0.2)
 
@@ -38,8 +38,8 @@ En [`angular.json`](../angular.json) el presupuesto de producción exige:
 - **Bundle inicial (`initial`):** aviso a partir de **700 kB** (`maximumWarning: "700kB"`) y error a partir de **1.2 MB** (`maximumError: "1.2MB"`).
 - **Estilos de componente (`anyComponentStyle`):** aviso a partir de **4 kB** y error a partir de **8 kB**.
 
-Con **415.41 kB raw iniciales** en v0.3 + API v1 (104.17 kB transferidos), el
-build sigue sin avisos y conserva **284.59 kB** de margen antes del umbral de
+Con **419.98 kB raw iniciales** en v0.3 + API v1 (105.59 kB transferidos), el
+build sigue sin avisos y conserva **280.02 kB** de margen antes del umbral de
 warning. El dataset OSM ya no está en el bundle: se sirve por
 `/api/v1/datasets/osm.json` y se carga al activar el modo OSM (CC-79/CC-80). El
 chunk del mapa (329.98 kB) se carga aparte y no cuenta en el inicial.

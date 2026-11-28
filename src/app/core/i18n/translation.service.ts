@@ -1,5 +1,5 @@
 import { DOCUMENT, Injectable, computed, inject, signal } from '@angular/core';
-import { Accessibility, IslandId, WaterQuality } from '../models/beach';
+import { Accessibility, Beach, IslandId, WaterQuality } from '../models/beach';
 import { QualityTrend } from '../utils/beach-history';
 import {
   DEFAULT_LANG,
@@ -66,6 +66,10 @@ export class TranslationService {
 
   langLabel(lang: Lang): string {
     return this.t(`lang.${lang}`);
+  }
+
+  beachDescription(beach: Beach): string {
+    return beach.descriptionI18n?.[this._lang()] ?? beach.description;
   }
 
   islandLabel(island: IslandId | 'todas'): string {

@@ -19,11 +19,11 @@ Pages Function detrás del mismo contrato. No se cambia la URL pública.
 
 ## Endpoints
 
-| Método | Ruta | Uso |
-| --- | --- | --- |
-| `GET` | `/api/v1/index.json` | Catálogo de datasets y versión |
-| `GET` | `/api/v1/datasets/seed.json` | Dataset curado (19 playas) |
-| `GET` | `/api/v1/datasets/osm.json` | Muestreo OSM (456 playas, `sin-datos`) |
+| Método | Ruta                         | Uso                                    |
+| ------ | ---------------------------- | -------------------------------------- |
+| `GET`  | `/api/v1/index.json`         | Catálogo de datasets y versión         |
+| `GET`  | `/api/v1/datasets/seed.json` | Dataset curado (19 playas)             |
+| `GET`  | `/api/v1/datasets/osm.json`  | Muestreo OSM (456 playas, `sin-datos`) |
 
 Los ficheros viven en `public/api/v1/` y se sirven como estáticos.
 
@@ -85,6 +85,9 @@ mientras no haya permiso escrito.
 `blueFlag` y `lastSample` admiten `null` (“no consta”); no se usa `false` ni `''`
 como sustituto de un dato desconocido. `municipality` puede ser cadena vacía y
 la UI muestra solo la isla.
+
+`descriptionI18n` es opcional (`{ en?, ca? }`); si falta un idioma, la UI usa
+`description`. Los nombres propios no se traducen.
 
 ## Regeneración
 

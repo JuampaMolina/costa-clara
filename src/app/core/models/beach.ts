@@ -7,6 +7,8 @@ export type ServiceId =
 
 export type Accessibility = 'adaptada' | 'parcial' | 'sin-datos';
 
+export type ContentLang = 'es' | 'en' | 'ca';
+
 export interface BeachSample {
   date: string;
   quality: WaterQuality;
@@ -33,6 +35,8 @@ export interface Beach {
   services: ServiceId[];
   accessibility?: Accessibility;
   description: string;
+  /** Traducciones opcionales del contenido; si faltan, se usa `description`. */
+  descriptionI18n?: Partial<Record<ContentLang, string>>;
   /** `null` = no hay muestra; no usar cadena vacía. */
   lastSample: string | null;
   samples?: BeachSample[];

@@ -173,7 +173,7 @@ type MarineState =
         }
       </p>
 
-      <p class="mt-3 text-sm leading-6 text-slate-600">{{ beach().description }}</p>
+      <p class="mt-3 text-sm leading-6 text-slate-600">{{ description() }}</p>
 
       <div class="mt-4 flex flex-wrap gap-1.5">
         @for (service of beach().services; track service) {
@@ -391,6 +391,7 @@ export class BeachDetail {
     formatObservedTime(this.marineData()?.observedAt ?? null, this.i18n.locale()),
   );
 
+  readonly description = computed(() => this.i18n.beachDescription(this.beach()));
   readonly qualityLabel = computed(() => this.i18n.qualityLabel(this.beach().quality));
   readonly qualityColor = computed(() => QUALITY_COLORS[this.beach().quality]);
   readonly islandLabel = computed(() => this.i18n.islandLabel(this.beach().island));

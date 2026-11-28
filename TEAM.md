@@ -50,7 +50,7 @@ peticiones y se agotó el crédito; aquí Neon solo hace auditorías puntuales.
   fichero.
 - **Briefs de ≤ 2k tokens** con archivos y criterios de aceptación. Prohibido
   “lee todo el repo”.
-- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (123 unitarios
+- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (124 unitarios
   + e2e) solo al cerrar el ticket. No reejecutar Lighthouse ni Playwright completos
   en cada iteración.
 - **Contexto caro, contexto útil.** No leer `node_modules/`, `dist/`,
@@ -157,8 +157,8 @@ Los prompts completos están en [`team/`](team/):
 - **No cambiar el stack** (Angular/OpenLayers/Tailwind) ni migrar de framework.
 - **Tailwind 4** se configura con `.postcssrc.json` y `@import "tailwindcss"` en
   `src/styles.css`; no hay `tailwind.config.js`.
-- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Hoy **~415 kB
-  inicial** (~104,2 kB transferidos) + 330 kB de mapa diferido; el dataset OSM ya
+- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Hoy **~420 kB
+  inicial** (~105,6 kB transferidos) + 330 kB de mapa diferido; el dataset OSM ya
   no está en el bundle.
 - **No tocar el CV** de `C:\Users\Juampa\.t3\projects\cv`.
 - **Criterio de terminado:** `npm run build`, `npm test -- --watch=false` y

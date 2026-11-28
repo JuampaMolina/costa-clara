@@ -109,3 +109,34 @@ describe('TranslationService', () => {
     expect(esDate).toContain('2026');
   });
 });
+
+describe('beachDescription', () => {
+  const beach = {
+    id: 'x',
+    name: 'X',
+    municipality: '',
+    island: 'mallorca' as const,
+    lon: 2.9,
+    lat: 39.3,
+    quality: 'sin-datos' as const,
+    blueFlag: null,
+    services: [],
+    description: 'Descripci�n en espa�ol',
+    descriptionI18n: { en: 'English description', ca: 'Descripci� en catal�' },
+    lastSample: null,
+  };
+
+  it('usa la traducci�n del idioma activo y cae al espa�ol', () => {
+    const service = TestBed.inject(TranslationService);
+
+    expect(service.beachDescription(beach)).toBe('Descripci�n en espa�ol');
+    service.setLang('en');
+    expect(service.beachDescription(beach)).toBe('English description');
+    service.setLang('ca');
+    expect(service.beachDescription(beach)).toBe('Descripci� en catal�');
+
+    expect(service.beachDescription({ ...beach, descriptionI18n: undefined })).toBe(
+      'Descripci�n en espa�ol',
+    );
+  });
+});
