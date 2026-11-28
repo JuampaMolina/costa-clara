@@ -41,13 +41,13 @@ OSM antes de activar `dataStatus: real` y sacar el dataset OSM del bundle inicia
 | Métrica | Valor |
 |---|---:|
 | Bundle inicial (OSM embebido) | **560,60 kB** (108,64 kB transferidos) |
-| Bundle inicial (API v1) | **~416 kB** (~104 kB transferidos) |
+| Bundle inicial (API v1) | **~415 kB** (~104,2 kB transferidos) |
 | Mapa diferido | 329,98 kB |
 | Tests unitarios | 98 |
 | Tests e2e | 72 (73 pasan; 1 skip de 4K) |
 
 El salto de ~381 kB a 560,60 kB era el dataset OSM importado de forma estática en
-`core/data/beaches.ts`; al sacarlo a `/api/v1/**` baja a ~416 kB.
+`core/data/beaches.ts`; al sacarlo a `/api/v1/**` baja a ~415 kB.
 
 ### Dataset OSM (456 playas)
 
@@ -97,7 +97,7 @@ git, que es lo correcto.
 | CC-13 Actualización | Workflow CSV sin fetch; no cubre OSM/EEA | CC-68 |
 | CC-15 Procedencia | El modo OSM muestra fuente/licencia, pero `blueFlag: false` induce a error | CC-61 |
 | CC-34/CC-50 A11y | Probado con 19 playas, no con 456 | CC-72 |
-| CC-03/CC-51 Tests | 119 unitarios y 74 e2e; los scripts de datos no tienen tests | CC-71, CC-82 |
+| CC-03/CC-51 Tests | 123 unitarios y 74 e2e; los scripts de datos no tienen tests | CC-71, CC-82 |
 
 ## 5. Bloque v0.3
 
@@ -204,8 +204,8 @@ front** y servirlo por una API estática versionada:
 - **CC-80 · Cliente y carga diferida:** `BeachesApi` valida el contrato, cachea y
   permite reintentar; `beaches.ts` ya no importa el dataset OSM. La lista muestra
   carga/error/reintento.
-- **Resultado:** bundle inicial **560,60 → ~416 kB** (~104 kB transferidos),
-  119 unitarios y 74 e2e (73 pasan; 1 skip de 4K en móvil).
+- **Resultado:** bundle inicial **560,60 → ~415 kB** (~104,2 kB transferidos),
+  123 unitarios y 74 e2e (73 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79.
 - **Equipo:** se añaden **Vega** (API y datos) y **Lumen** (refactor frontend),
   con prompts en [`team/`](../team/).
@@ -217,7 +217,9 @@ Además se cerraron:
 - **CC-69:** `/osm` canónica, `/real` redirige, `noindex` + canonical propio y
   URLs conscientes del dataset.
 - **CC-81 (fase 1):** `BeachesStore` saca dataset, carga, caché y error de la
-  página. Queda delgazar filtros/URL/presentación en `beaches-page`.
+  página.
+- **CC-81 (fase 2):** `beaches-url.ts` centraliza query params y share URL con
+  tests. Queda delgazar filtros/presentación en `beaches-page`.
 - **CC-63:** `feat/nayade-quality` rebasada y mergeada como herramienta interna;
   EEA es la única fuente publicable (ADR 0006).
 

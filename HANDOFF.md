@@ -62,7 +62,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - Importador CSV con validación (`npm run data:import`), fixture de ejemplo y fallback al seed.
 - Leyenda, diseño responsive y estado vacío.
 - Página 404 propia y título/descripción/Open Graph dinámicos al abrir una playa; imagen OG 1200×630.
-- Tests: 119 unitarios y 74 e2e (73 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
+- Tests: 123 unitarios y 74 e2e (73 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
 - i18n ES/EN/CA con selector, `?lang=` y persistencia.
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).
 - PWA con banner offline y aviso de actualización; mar con viento real; sitemap regenerable.
@@ -166,7 +166,7 @@ El bloque v0.1–v0.2 (36 tickets) está cerrado; el v0.3 está abierto.
 - **API-first, sin backend runtime.** Los datos se sirven en `/api/v1/**`; el front no importa datasets. Si se añade Worker/D1/Supabase, documenta variables de entorno, secretos y ADR.
 - **No cambiar el stack** (Angular/OpenLayers/Tailwind) ni migrar a otro framework.
 - **Tailwind 4** se configura con `.postcssrc.json` y `@import "tailwindcss"` en `src/styles.css`. No hace falta `tailwind.config.js`.
-- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Ahora mismo **~416 kB inicial** (~104 kB transferidos) + 329,98 kB de mapa diferido; el OSM ya no está en el bundle.
+- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Ahora mismo **~415 kB inicial** (~104,2 kB transferidos) + 329,98 kB de mapa diferido; el OSM ya no está en el bundle.
 - **No tocar el CV** de `C:\Users\Juampa\.t3\projects\cv`; es otro repo.
 
 ## Criterio de “terminado”

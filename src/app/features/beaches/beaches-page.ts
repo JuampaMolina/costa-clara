@@ -12,7 +12,7 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { DATA_STATUS, DatasetId } from '../../core/data/beaches';
 import { TranslationService } from '../../core/i18n/translation.service';
-import { DEFAULT_LANG, Lang, SUPPORTED_LANGS } from '../../core/i18n/translations';
+import { Lang, SUPPORTED_LANGS } from '../../core/i18n/translations';
 import {
   Beach,
   ISLANDS,
@@ -28,7 +28,6 @@ import {
   BeachSort,
   MAX_COMPARE_BEACHES,
   SERVICE_SLUGS,
-  compareIdsToParam,
   countByAccessibility,
   countByIsland,
   countByQuality,
@@ -40,9 +39,9 @@ import {
   parseCompareIds,
   parseServicesParam,
   parseSortParam,
-  servicesToParam,
   sortBeaches,
 } from '../../core/utils/beach-filter';
+import { BeachesUrlState, buildShareUrl, toQueryParams } from '../../core/utils/beaches-url';
 import { Coordinates, distanceKm } from '../../core/utils/geo';
 import { AnalyticsService } from '../../core/services/analytics';
 import { FavoritesStore } from '../../core/services/favorites';
@@ -257,33 +256,24 @@ export class BeachesPage {
 
   readonly isCompareFull = computed(() => this.compareIds().length >= MAX_COMPARE_BEACHES);
 
+  private readonly urlState = computed<BeachesUrlState>(() => ({
+    query: this.query(),
+    island: this.island(),
+    quality: this.quality(),
+    blueFlag: this.blueFlag(),
+    showFavoritesOnly: this.showFavoritesOnly(),
+    services: this.selectedServices(),
+    accessibility: this.accessibility(),
+    sort: this.sortBy(),
+    selectedId: this.selectedBeach()?.id ?? null,
+    compareIds: this.compareIds(),
+    dataset: this.dataset(),
+    lang: this.i18n.lang(),
+  }));
+
   readonly shareUrl = computed(() => {
     if (typeof window === 'undefined') return '';
-
-    const url = new URL(window.location.origin + window.location.pathname);
-    const query = this.query().trim();
-    const beach = this.selectedBeach();
-    const services = servicesToParam(this.selectedServices());
-    const sort = this.sortBy();
-    const compare = compareIdsToParam(this.compareIds());
-    const lang = this.i18n.lang();
-
-    if (query) url.searchParams.set('q', query);
-    if (this.island() !== 'todas') url.searchParams.set('isla', this.island());
-    if (this.quality() !== 'todas') url.searchParams.set('calidad', this.quality());
-    if (this.blueFlag()) url.searchParams.set('bandera', '1');
-    if (services) url.searchParams.set('servicios', services);
-    if (this.accessibility() !== 'todas') {
-      url.searchParams.set('accesibilidad', this.accessibility());
-    }
-    if (sort !== 'nombre' && sort !== 'distancia') url.searchParams.set('orden', sort);
-    // Las favoritas son locales: no se incluyen en el enlace compartido.
-    if (beach) url.searchParams.set('playa', beach.id);
-    if (compare) url.searchParams.set('comparar', compare);
-    if (this.dataset() === 'osm') url.searchParams.set('dataset', 'osm');
-    if (lang !== DEFAULT_LANG) url.searchParams.set('lang', lang);
-
-    return url.toString();
+    return buildShareUrl(window.location.origin, window.location.pathname, this.urlState());
   });
 
   constructor() {
@@ -316,21 +306,7 @@ export class BeachesPage {
     effect(() => {
       if (this.datasetNavigationInProgress) return;
 
-      const lang = this.i18n.lang();
-      const queryParams: Record<string, string | null> = {
-        q: this.query().trim() || null,
-        isla: this.island() === 'todas' ? null : this.island(),
-        calidad: this.quality() === 'todas' ? null : this.quality(),
-        bandera: this.blueFlag() ? '1' : null,
-        favoritas: this.showFavoritesOnly() ? '1' : null,
-        servicios: servicesToParam(this.selectedServices()),
-        accesibilidad: this.accessibility() === 'todas' ? null : this.accessibility(),
-        orden: this.sortBy() === 'nombre' ? null : this.sortBy(),
-        playa: this.selectedId(),
-        comparar: compareIdsToParam(this.compareIds()),
-        dataset: this.dataset() === 'osm' ? 'osm' : null,
-        lang: lang === DEFAULT_LANG ? null : lang,
-      };
+      const queryParams = toQueryParams(this.urlState());
 
       const current = this.route.snapshot.queryParamMap;
       const unchanged = Object.entries(queryParams).every(
