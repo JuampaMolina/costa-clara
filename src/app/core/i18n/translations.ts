@@ -359,6 +359,16 @@ const ENTRIES = {
     'Nota: no hi incloguis dades personals.',
   ],
 
+  'history.single': [
+    'Solo hay una muestra registrada; no hay serie para dibujar.',
+    'Only one sample is recorded, so there is no series to chart.',
+    'Només hi ha una mostra registrada; no hi ha sèrie per dibuixar.',
+  ],
+  'history.emptySampled': [
+    'Sin histórico: el muestreo OSM no incluye analíticas de calidad. La calidad oficial llegará con EEA.',
+    'No history: the OSM sample does not include water-quality analyses. Official quality will come from EEA.',
+    'Sense historial: el mostreig OSM no inclou analítiques de qualitat. La qualitat oficial arribarà amb EEA.',
+  ],
   'history.title': ['Histórico de calidad', 'Quality history', 'Històric de qualitat'],
   'history.emptySummary': [
     'Sin histórico de calidad.',

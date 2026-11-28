@@ -66,7 +66,7 @@ nada más”.
 
 | Ticket                   | Estado real                                                           | Acción       |
 | ------------------------ | --------------------------------------------------------------------- | ------------ |
-| CC-41 Rendimiento        | El OSM subió el inicial a 560,60 kB; la API v1 lo dejó en **~421 kB** | CC-80 ✅     |
+| CC-41 Rendimiento        | El OSM subió el inicial a 560,60 kB; la API v1 lo dejó en **~422 kB** | CC-80 ✅     |
 | CC-42 Fotos / OG         | Solo hay OG genérica; no hay fotos de playas                          | CC-76        |
 | CC-52 i18n               | UI + seed traducidos; OSM cae a español                               | CC-75 ✅     |
 | CC-53 SEO                | `/osm` ya tiene `noindex`, canonical propio y `/real` redirige        | CC-69 ✅     |
@@ -75,7 +75,7 @@ nada más”.
 | CC-13 Actualización      | Workflow CSV sin fetch; no cubre OSM/EEA                              | CC-68        |
 | CC-15 Procedencia        | El modo OSM etiqueta `blueFlag: false` aunque sea desconocido         | CC-61        |
 | CC-34/CC-50 A11y         | Probado con 19 playas, no con 456                                     | CC-72        |
-| CC-03/CC-51 Tests        | 128 unitarios y 76 e2e; los scripts de datos aún no tienen tests      | CC-71, CC-82 |
+| CC-03/CC-51 Tests        | 128 unitarios y 78 e2e; los scripts de datos aún no tienen tests      | CC-71, CC-82 |
 
 ### Evidencia que justifica el bloque
 
@@ -84,10 +84,10 @@ nada más”.
   vacías y 0 con términos ingleses; 23 nombres repetidos en coordenadas distintas
   y 456 ids únicos.
 - **Bundle**: el OSM embebido subió el inicial a 560,60 kB; tras sacarlo a la API
-  v1 queda en **~421 kB** (~105,8 kB transferidos) + 329,98 kB de mapa diferido.
+  v1 queda en **~422 kB** (~106 kB transferidos) + 329,98 kB de mapa diferido.
 - **NÁYADE**: 160 zonas, 7.005 muestras y 223/456 playas emparejadas; sin licencia
   de reutilización publicada.
-- **Tests**: 128 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil).
+- **Tests**: 128 unitarios y 78 e2e (77 pasan; 1 skip de 4K en móvil).
 
 ---
 
@@ -178,8 +178,8 @@ sigue “hasta que salga”.
   responde. `npm run data:eea:fetch` deja el fichero en `data/raw/eea/`
   (ignorado) cuando el host sea accesible. Plan y criterios en
   [docs/eea.md](./docs/eea.md). No se inventa la calidad.
-- **Evidencia:** bundle inicial **560,60 → ~421 kB** (~105,8 kB transferidos);
-  128 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil).
+- **Evidencia:** bundle inicial **560,60 → ~422 kB** (~106 kB transferidos);
+  128 unitarios y 78 e2e (77 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79. No se
   mantienen como tickets duplicados.
 
@@ -218,7 +218,7 @@ y NÁYADE queda fuera de la API.
   al activar `?dataset=osm` o `/osm`.
 - **Archivos:** `scripts/build-api.ts`, `public/api/v1/**`, `public/_headers`,
   `ngsw-config.json`, `src/app/core/api/beaches-api.ts`, `beaches-page.ts/html`.
-- **Evidencia:** inicial 560,60 → **~421 kB**; 128 unitarios y 76 e2e (75 pasan);
+- **Evidencia:** inicial 560,60 → **~422 kB**; 128 unitarios y 78 e2e (77 pasan);
   carga/error/reintento cubiertos.
 - **Pendiente:** refactor profundo de componentes (CC-81) y CI de contrato
   (CC-82).

@@ -187,6 +187,13 @@ type MarineState =
 
       @if (samples().length > 0) {
         <app-beach-history [samples]="samples()" />
+      } @else if (isSampled()) {
+        <p
+          data-testid="history-empty-sampled"
+          class="mt-4 rounded-2xl border border-slate-100 bg-slate-50/70 p-3 text-xs leading-5 text-slate-600"
+        >
+          {{ i18n.t('history.emptySampled') }}
+        </p>
       }
 
       <div aria-live="polite" role="status">

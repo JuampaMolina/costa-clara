@@ -973,3 +973,12 @@ test('mantiene el DOM bajo con 456 filas OSM (CC-70)', async ({ page }) => {
   // 456 filas ≈ 7.000 nodos; 7.500 deja margen sin virtualizar el DOM.
   expect(stats.nodes).toBeLessThan(7500);
 });
+
+test('explica la ausencia de serie hist�rica (una muestra u OSM)', async ({ page }) => {
+  await page.goto('/?playa=cala-mondrago');
+  const detail = page.locator('app-beach-detail');
+  await expect(detail.getByTestId('history-single')).toBeVisible();
+
+  await page.goto('/osm?playa=es-trenc');
+  await expect(page.locator('app-beach-detail').getByTestId('history-empty-sampled')).toBeVisible();
+});

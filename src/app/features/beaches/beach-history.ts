@@ -30,7 +30,7 @@ const CHART_PADDING_Y = 14;
         </span>
       </div>
 
-      @if (ordered().length > 0) {
+      @if (ordered().length > 1) {
         <svg viewBox="0 0 300 90" class="mt-2 h-24 w-full" role="img" [attr.aria-label]="summary()">
           <line x1="14" y1="14" x2="286" y2="14" stroke="#e2e8f0" stroke-dasharray="3 3" />
           <line x1="14" y1="45" x2="286" y2="45" stroke="#e2e8f0" stroke-dasharray="3 3" />
@@ -62,7 +62,13 @@ const CHART_PADDING_Y = 14;
           <span>{{ formatDate(first()?.date) }}</span>
           <span>{{ formatDate(latest()?.date) }}</span>
         </div>
+      } @else if (ordered().length === 1) {
+        <p data-testid="history-single" class="mt-2 text-xs text-slate-500">
+          {{ i18n.t('history.single') }}
+        </p>
+      }
 
+      @if (ordered().length > 0) {
         <ul class="mt-2 space-y-1">
           @for (sample of lastThree(); track sample.date) {
             <li class="flex items-center justify-between gap-2 text-[0.6875rem]">
