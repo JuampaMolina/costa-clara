@@ -222,6 +222,9 @@ Además se cerraron:
   tests. Queda delgazar filtros/presentación en `beaches-page`.
 - **CC-63:** `feat/nayade-quality` rebasada y mergeada como herramienta interna;
   EEA es la única fuente publicable (ADR 0006).
+- **CC-64/CC-65 bloqueados:** el xlsx de EEA vive en `sdi.eea.europa.eu`, que no
+  responde desde este entorno; `discodata`/`discomap` dan 502. Dejado
+  `npm run data:eea:fetch` y [docs/eea.md](./eea.md) con el plan.
 
 La API ya permite hacerlo sin volver a tocar el pipeline.
 

@@ -15,6 +15,7 @@
     "test:e2e:ui": "playwright test --ui",
     "data:import": "tsx scripts/import-data.ts",
     "data:api": "tsx scripts/build-api.ts",
+    "data:eea:fetch": "tsx scripts/fetch-eea.ts",
     "data:health": "tsx scripts/check-data-health.ts",
     "data:check": "npm run data:osm && npm run data:api && git diff --exit-code -- src/app/core/data/beaches-osm.generated.ts public/api",
     "data:sample": "tsx scripts/sample-osm.ts",

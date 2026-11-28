@@ -48,6 +48,11 @@ deploy.log
 /test-results
 /blob-report
 
+# Datos crudos de fuentes oficiales (se descargan, no se commitean)
+/data/raw/eea/*.xlsx
+/data/raw/eea/*.csv
+/data/raw/eea/*.zip
+
 # Datos generados de ejemplo
 /data/generated/*
 # ... salvo el PoC de viabilidad de datos reales (commiteado como evidencia)

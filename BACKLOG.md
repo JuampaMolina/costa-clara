@@ -104,8 +104,8 @@ API estática `v1` + frontend delgado ([ADR 0005](./docs/adr/0005-api-datos-esta
 | **CC-79** ✅ | API de datos v1: contrato, generador, caché y ADR | P0 | S | Vega + Ledger + Quill | 0,25 $ | — |
 | **CC-80** ✅ | Cliente API y carga diferida del dataset OSM | P0 | M | Lumen + Forge + Probe | 0,25 $ | CC-79 |
 | **CC-63** ✅ | Decisión legal NÁYADE y rebase/cierre de `feat/nayade-quality` | P0 | S | Quill + Atlas | 0,10 $ | — |
-| **CC-64** | Importar calidad EEA (CC BY 4.0) y unirla a las playas | P0 | L | Ledger + Quill | 0,60 $ | CC-61 |
-| **CC-65** | Activar dataset real (`dataStatus: real`), atribución y sitemap | P0 | M | Ledger + Forge + Quill | 0,30 $ | CC-64 |
+| **CC-64** ⛔ | Importar calidad EEA (CC BY 4.0) y unirla a las playas (bloqueado: SDI inaccesible) | P0 | L | Ledger + Quill | 0,60 $ | CC-61 |
+| **CC-65** ⛔ | Activar dataset real (`dataStatus: real`), atribución y sitemap (depende de CC-64) | P0 | M | Ledger + Forge + Quill | 0,30 $ | CC-64 |
 | **CC-60** ✅ | Integrar `TEAM.md` y `team/` en `main` y mantener el contrato | P1 | S | Atlas + Quill | 0,05 $ | — |
 | **CC-67** | Join espacial de servicios OSM (`toilets`, `shower`, `parking`, bares) | P1 | M | Ledger | 0,35 $ | CC-61 |
 | **CC-68** ✅ | Actualización programada OSM/EEA con PR y detección de formato | P1 | M | Ledger + Probe | 0,30 $ | CC-64, CC-79 |
@@ -168,6 +168,11 @@ sigue “hasta que salga”.
   `docs/equipo-agentes` prescindible.
 - ✅ **CC-74 · Documentación.** README, HANDOFF, caso de estudio, `docs/api.md` y
   ADRs 0005/0006/0007 reflejan API, modos de dataset y calidad EEA/NÁYADE.
+- ⛔ **CC-64/CC-65 bloqueados por red.** `sdi.eea.europa.eu` (host del xlsx de
+  41 MB) hace timeout y `discodata`/`discomap` dan 502; `www.eea.europa.eu` sí
+  responde. `npm run data:eea:fetch` deja el fichero en `data/raw/eea/`
+  (ignorado) cuando el host sea accesible. Plan y criterios en
+  [docs/eea.md](./docs/eea.md). No se inventa la calidad.
 - **Evidencia:** bundle inicial **560,60 → ~415 kB** (~104,2 kB transferidos);
   123 unitarios y 76 e2e (75 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79. No se

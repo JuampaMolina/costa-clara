@@ -145,9 +145,9 @@ BACKLOG.md                     # histórico + bloque v0.3
 
 ## Próximos pasos
 
-1. **v0.3 / P0:** CC-63 (decisión NÁYADE), CC-64 (calidad EEA) y CC-65 (activar
-   datos reales). CC-61 (OSM), CC-79 (API v1) y CC-80 (cliente/lazy) ya están
-   hechos.
+1. **v0.3 / P0:** CC-64 (calidad EEA) y CC-65 (activar datos reales), **bloqueados
+   por red**: `sdi.eea.europa.eu` no responde. El plan y el comando de descarga
+   están en [docs/eea.md](./docs/eea.md). CC-61/63/79/80 ya están hechos.
 2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen) y CC-67 (servicios OSM,
    bloqueado por Overpass). CC-60/68/69/70/71/72/73/74/82 ya están hechos.
 3. **v0.3 / P2:** i18n del dataset, fotos, CrUX y favoritos/comparador entre

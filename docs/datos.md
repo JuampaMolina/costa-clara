@@ -2,7 +2,7 @@
 
 > **Estado:** investigación verificada (nov 2026). Se confirmó la viabilidad de una API propia con
 > OSM + EEA; la bandera azul (ADEAC) queda **bloqueada sin permiso**. Detalle completo en
-> [docs/datos-reales.md](datos-reales.md). La app usa el seed de demostración (`demo`) por defecto;
+> [docs/datos-reales.md](datos-reales.md) y [docs/eea.md](eea.md). La app usa el seed de demostración (`demo`) por defecto;
 > el modo OSM (`?dataset=osm`, `/osm`) es un muestreo de 456 playas con calidad `sin-datos` y
 > `dataStatus: sampled`, no un dataset oficial. Ambos se sirven por la API estática v1
 > ([api.md](api.md)). La calidad real llega con CC-64/CC-65.
