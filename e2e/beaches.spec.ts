@@ -843,7 +843,7 @@ test('muestra el muestreo OSM con ?dataset=osm y permite volver al seed (CC-10)'
   await expect(page).not.toHaveURL(/dataset=osm/);
 });
 
-test('carga el modo real en /real con el muestreo OSM', async ({ page }) => {
+test('redirige /real a /osm, carga OSM y lo marca noindex (CC-69)', async ({ page }) => {
   await page.route('https://marine-api.open-meteo.com/v1/marine**', (route) =>
     route.fulfill({ status: 503, body: '' }),
   );
@@ -853,9 +853,15 @@ test('carga el modo real en /real con el muestreo OSM', async ({ page }) => {
 
   await page.goto('/real');
 
+  await expect(page).toHaveURL(/\/osm/);
   await expect(page.getByTestId('dataset-osm')).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByTestId('result-count')).toHaveText('456 playas');
   await expect(page.getByRole('button', { name: /^Platja d'es Trenc/ })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, follow');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    'href',
+    'https://costa-clara-k23.pages.dev/osm',
+  );
 });
 
 test('cambia idioma ES/EN/CA, sincroniza ?lang= y persiste tras recarga (CC-52)', async ({

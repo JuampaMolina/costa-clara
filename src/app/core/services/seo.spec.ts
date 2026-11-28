@@ -10,6 +10,7 @@ import {
   DEFAULT_TITLE,
   HOME_URL,
   OG_IMAGE_URL,
+  SAMPLE_URL,
   SeoService,
   buildBeachJsonLd,
   buildBeachUrl,
@@ -71,6 +72,22 @@ describe('SeoService', () => {
 
   it('construye la URL canónica de una playa sin filtros', () => {
     expect(buildBeachUrl('es-trenc')).toBe('https://costa-clara-k23.pages.dev/?playa=es-trenc');
+    expect(buildBeachUrl('es-trenc', 'osm')).toBe(
+      'https://costa-clara-k23.pages.dev/osm?playa=es-trenc',
+    );
+  });
+
+  it('marca el muestreo OSM como noindex con canonical propio', () => {
+    service.setSampleDataset(ES_TRENC);
+
+    expect(meta.getTag('name="robots"')?.content).toBe('noindex, follow');
+    expect(doc.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(SAMPLE_URL);
+    expect(meta.getTag('property="og:url"')?.content).toBe(
+      'https://costa-clara-k23.pages.dev/osm?playa=es-trenc',
+    );
+
+    service.update(null);
+    expect(meta.getTag('name="robots"')).toBeNull();
   });
 
   it('construye JSON-LD TouristAttraction/Beach solo con datos reales del modelo', () => {

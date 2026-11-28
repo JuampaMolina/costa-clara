@@ -8,10 +8,15 @@ export const routes: Routes = [
     component: BeachesPage,
   },
   {
-    path: 'real',
+    path: 'osm',
     component: BeachesPage,
     data: { dataset: 'osm' },
-    title: 'Datos reales (OSM) · Costa Clara',
+    title: 'Muestreo OSM · Costa Clara',
+  },
+  {
+    path: 'real',
+    pathMatch: 'full',
+    redirectTo: 'osm',
   },
   {
     path: '**',

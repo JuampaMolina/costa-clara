@@ -133,7 +133,7 @@ señales del store/servicio y pintan.
 
 - [`beaches-api.spec.ts`](../src/app/core/api/beaches-api.spec.ts): contrato,
   caché y errores.
-- [`e2e/beaches.spec.ts`](../e2e/beaches.spec.ts): `?dataset=osm`, `/real`,
+- [`e2e/beaches.spec.ts`](../e2e/beaches.spec.ts): `?dataset=osm`, `/osm`,
   volver al seed y estados de carga.
 - El contrato debe validarse también en CI cuando se añada `data:check`
   (CC-82).

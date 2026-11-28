@@ -1,10 +1,12 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { DatasetId } from '../data/beaches';
 import { TranslationService } from '../i18n/translation.service';
 import { Beach } from '../models/beach';
 
 export const SITE_URL = 'https://costa-clara-k23.pages.dev';
 export const HOME_URL = `${SITE_URL}/`;
+export const SAMPLE_URL = `${SITE_URL}/osm`;
 export const OG_IMAGE_URL = `${SITE_URL}/og-image.png`;
 export const BEACH_JSONLD_ID = 'beach-jsonld';
 
@@ -34,17 +36,18 @@ export interface BeachJsonLd {
   publicAccess: true;
 }
 
-export function buildBeachUrl(beachId: string): string {
-  return `${HOME_URL}?playa=${encodeURIComponent(beachId)}`;
+export function buildBeachUrl(beachId: string, dataset: DatasetId = 'seed'): string {
+  const base = dataset === 'osm' ? SAMPLE_URL : HOME_URL;
+  return `${base}?playa=${encodeURIComponent(beachId)}`;
 }
 
-export function buildBeachJsonLd(beach: Beach): BeachJsonLd {
+export function buildBeachJsonLd(beach: Beach, dataset: DatasetId = 'seed'): BeachJsonLd {
   return {
     '@context': 'https://schema.org',
     '@type': ['TouristAttraction', 'Beach'],
     name: beach.name,
     description: beach.description,
-    url: buildBeachUrl(beach.id),
+    url: buildBeachUrl(beach.id, dataset),
     image: OG_IMAGE_URL,
     geo: {
       '@type': 'GeoCoordinates',
@@ -82,12 +85,35 @@ export class SeoService {
     const homeTitle = this.i18n.t('seo.homeTitle');
     const homeDescription = this.i18n.t('seo.homeDescription');
 
+    this.setIndexable();
     this.title.setTitle(homeTitle);
     this.meta.updateTag({ name: 'description', content: homeDescription });
     this.meta.updateTag({ property: 'og:title', content: homeTitle });
     this.meta.updateTag({ property: 'og:description', content: homeDescription });
     this.meta.updateTag({ property: 'og:url', content: HOME_URL });
     this.setCanonical(HOME_URL);
+    this.clearBeachJsonLd();
+  }
+
+  /**
+   * El modo OSM es una muestra con calidad pendiente: no debe indexarse ni
+   * competir con las fichas del dataset publicado.
+   */
+  setSampleDataset(beach: Beach | null): void {
+    const title = beach
+      ? `${beach.name} · Muestreo OSM · Costa Clara`
+      : 'Muestreo OSM · Costa Clara';
+    const description =
+      'Muestreo de playas de Baleares desde OpenStreetMap. La calidad del agua está pendiente de la fuente oficial.';
+    const url = beach ? buildBeachUrl(beach.id, 'osm') : SAMPLE_URL;
+
+    this.title.setTitle(title);
+    this.meta.updateTag({ name: 'description', content: description });
+    this.meta.updateTag({ name: 'robots', content: 'noindex, follow' });
+    this.meta.updateTag({ property: 'og:title', content: title });
+    this.meta.updateTag({ property: 'og:description', content: description });
+    this.meta.updateTag({ property: 'og:url', content: url });
+    this.setCanonical(SAMPLE_URL);
     this.clearBeachJsonLd();
   }
 
@@ -103,6 +129,7 @@ export class SeoService {
     const beachTitle = this.i18n.t('seo.beachTitle', { name: beach.name });
     const url = buildBeachUrl(beach.id);
 
+    this.setIndexable();
     this.title.setTitle(beachTitle);
     this.meta.updateTag({ name: 'description', content: description });
     this.meta.updateTag({ property: 'og:title', content: beachTitle });
@@ -114,6 +141,10 @@ export class SeoService {
 
   clearBeachJsonLd(): void {
     this.document.getElementById(BEACH_JSONLD_ID)?.remove();
+  }
+
+  private setIndexable(): void {
+    this.meta.removeTag('name="robots"');
   }
 
   private setCanonical(href: string): void {

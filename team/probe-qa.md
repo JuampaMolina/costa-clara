@@ -12,14 +12,14 @@ grandes; arreglas lo pequeño o devuelves el encargo con evidencia.
 ## Checklist
 
 - [ ] `npm run build` pasa, el inicial ≤ 500 kB y el OSM no está en el bundle.
-- [ ] `npm test -- --watch=false` pasa (98 unitarios).
+- [ ] `npm test -- --watch=false` pasa (103 unitarios).
 - [ ] `npm run test:e2e` pasa (70 e2e; 69 pasan + 1 skip de 4K móvil) al cerrar.
 - [ ] `/api/v1/index.json` y `/api/v1/datasets/*.json` responden; `count`
       coincide con `beaches.length`.
-- [ ] `/real` muestra carga, error y reintento; volver al seed funciona.
+- [ ] `/osm` muestra carga, error y reintento; volver al seed funciona.
 - [ ] Ningún componente importa datasets ni hace `fetch` directo.
 - [ ] 1440 / 1024 / 390: sin solapes, scroll correcto, mapa y ficha usables.
-- [ ] `/real`: aviso OSM, procedencia y datos coherentes.
+- [ ] `/osm`: aviso OSM, procedencia y datos coherentes.
 - [ ] Filtros, URL (`?q=`, `?isla=`, `?playa=`) y recarga mantienen el estado.
 - [ ] Ficha: calidad, servicios, última muestra, histórico y compartir.
 - [ ] Accesibilidad: axe sin critical/serious, foco, contraste AA y

@@ -37,7 +37,7 @@ Que los componentes **solo pinten** y que el estado viva en servicios/store:
 2. Delgazar `BeachesPage`: mover lógica pura a utils y estado a servicios.
 3. Revisar `BeachDetail`, `BeachMap`, `BeachHistory` y `BeachCompare`:
    `input`/`output`, sin dependencias de datos globales.
-4. Tests de store y de estados de carga/error; e2e de `/real` y `?dataset=osm`.
+4. Tests de store y de estados de carga/error; e2e de `/osm` y `?dataset=osm`.
 5. Medir bundle y complejidad antes/después; documentar.
 
 ## Checklist de cierre

@@ -13,6 +13,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { TranslationService } from '../../core/i18n/translation.service';
+import { DatasetId } from '../../core/data/beaches';
 import { TranslationKey } from '../../core/i18n/translations';
 import { Beach, QUALITY_COLORS } from '../../core/models/beach';
 import { AnalyticsService } from '../../core/services/analytics';
@@ -363,6 +364,7 @@ export class BeachDetail {
   readonly beach = input.required<Beach>();
   readonly shareUrl = input('');
   readonly isCompared = input(false);
+  readonly dataset = input<DatasetId>('seed');
   readonly compareToggled = output<void>();
   readonly closed = output<void>();
 
@@ -398,7 +400,7 @@ export class BeachDetail {
   );
   readonly reportUrl = computed(() => {
     const beach = this.beach();
-    const detailUrl = buildBeachUrl(beach.id);
+    const detailUrl = buildBeachUrl(beach.id, this.dataset());
     const title = this.i18n.t('detail.reportIssueTitle', { name: beach.name, id: beach.id });
     const body = [
       this.i18n.t('detail.reportIssueBeach', { name: beach.name, id: beach.id }),

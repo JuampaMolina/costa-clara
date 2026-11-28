@@ -1,4 +1,4 @@
-# Atlas · Coordinación / tech lead
+﻿# Atlas · Coordinación / tech lead
 
 **Modelo:** `opencode-go/deepseek-v4.1-flash` (fallback `opencode-go/glm-5.3-flash`)
 **Excepción:** `opencode-go/deepseek-v4-pro` solo para decisiones de esquema de datos,
@@ -19,7 +19,7 @@ implementas features grandes: desbloqueas, revisas y decides.
 | Contrato API, pipeline, validación, caché, ADRs | Vega (DeepSeek V4.1 Flash; Pro para `v1`) |
 | Refactor de frontend, store, componentes delgados | Lumen (DeepSeek V4.1 Flash) |
 | Angular, TypeScript, OpenLayers, Tailwind, tests | Forge (DeepSeek V4.1 Flash) |
-| Diseño, UX, capturas, wide-layout, `/real` | Iris (Gemini 4 Neon, máx. 2 pasadas) |
+| Diseño, UX, capturas, wide-layout, `/osm` | Iris (Gemini 4 Neon, máx. 2 pasadas) |
 | OSM/EEA, importadores, unión de datos, sitemap | Ledger (DeepSeek V4.1 Flash) |
 | Fuentes, licencias, atribución, docs | Quill (DeepSeek V4.1 Flash) |
 | Vitest, Playwright, axe, contratos, regresiones | Probe (Claude Haiku 5.5) |

@@ -49,7 +49,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - Mapa de Baleares con OpenLayers, clustering, capas base (mapa/relieve/satélite), geolocalización, pantalla completa y selección de playa.
 - 19 playas reales en `src/app/core/data/beaches.seed.ts` (calidad y servicios de ejemplo).
 - API estática v1 en `public/api/v1/**` (`index.json`, `datasets/seed.json`, `datasets/osm.json`) generada por `npm run data:api`; cliente `BeachesApi` con validación, caché, carga, error y reintento.
-- Muestreo OSM de 456 playas con nombre, activable con `?dataset=osm` o la ruta `/real` y cargado bajo demanda desde la API. La calidad es `sin-datos`: **no es un dataset oficial**.
+- Muestreo OSM de 456 playas con nombre, activable con `?dataset=osm` o la ruta `/osm` y cargado bajo demanda desde la API. La calidad es `sin-datos`: **no es un dataset oficial**.
 - Layout ultrawide/4K y selector de escala de interfaz (Auto/100–150 %).
 - Filtros por texto, isla, calidad y bandera azul, sincronizados con la URL (`?q=&isla=&calidad=&bandera=&playa=`), con orden (`?orden=`) y contadores cross-filter.
 - Búsqueda con debounce, apóstrofos y sinónimos baleares; panel “Más filtros” de servicios y accesibilidad (`?servicios=`, `?accesibilidad=`).
@@ -60,7 +60,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - Importador CSV con validación (`npm run data:import`), fixture de ejemplo y fallback al seed.
 - Leyenda, diseño responsive y estado vacío.
 - Página 404 propia y título/descripción/Open Graph dinámicos al abrir una playa; imagen OG 1200×630.
-- Tests: 98 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
+- Tests: 103 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
 - i18n ES/EN/CA con selector, `?lang=` y persistencia.
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).
 - PWA con banner offline y aviso de actualización; mar con viento real; sitemap regenerable.
@@ -72,11 +72,12 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
   `Baleares`, `blueFlag`/`lastSample` en `null`, descripciones en español o vacías
   e ids únicos. Quedan 424 playas sin servicios (CC-67), 456 sin calidad (CC-64) y
   23 nombres repetidos en coordenadas distintas (legítimos, ids únicos).
-- **Frontend aún acoplado:** la API ya está separada y el OSM se carga bajo
-  demanda, pero `beaches-page.ts` sigue concentrando demasiado estado. Ticket
-  CC-81 (Lumen).
-- **SEO del modo OSM:** `/real` no tiene `noindex` y su canonical apunta a `/`;
-  `buildBeachUrl` siempre genera URLs del seed. Tickets CC-69/CC-71.
+- **Frontend aún acoplado (parcial):** el dataset vive en `BeachesStore` y el OSM
+  se carga bajo demanda, pero `beaches-page.ts` sigue concentrando filtros, URL y
+  presentación. Ticket CC-81 (Lumen).
+- **SEO del modo OSM:** resuelto en CC-69: `/osm` es canónica, `/real` redirige,
+  `noindex, follow` y `buildBeachUrl` distingue dataset. Queda CC-71/CC-82 para
+  CI de datos.
 - **NÁYADE:** la rama `feat/nayade-quality` tiene el scraper y el join (223/456
   playas), pero NÁYADE no tiene licencia de reutilización. No publicar sin permiso
   escrito; ticket CC-63.
@@ -145,9 +146,9 @@ BACKLOG.md                     # histórico + bloque v0.3
 1. **v0.3 / P0:** CC-63 (decisión NÁYADE), CC-64 (calidad EEA) y CC-65 (activar
    datos reales). CC-61 (OSM), CC-79 (API v1) y CC-80 (cliente/lazy) ya están
    hechos.
-2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen), CC-69 (SEO de
-   `/real`), CC-70 (456 playas), CC-72 (a11y), CC-71/CC-82 (CI y contratos) y
-   CC-73 (PWA versionada).
+2. **v0.3 / P1:** CC-81 (refactor del frontend con Lumen), CC-70 (456 playas),
+   CC-72 (a11y), CC-71/CC-82 (CI y contratos) y CC-73 (PWA versionada). CC-69
+   (SEO de `/osm`) ya está hecho.
 3. **v0.3 / P2:** i18n del dataset, fotos, CrUX y favoritos/comparador entre
    datasets.
 4. **Backend runtime:** solo si aparece una necesidad medida; la API v1 es
@@ -164,7 +165,7 @@ El bloque v0.1–v0.2 (36 tickets) está cerrado; el v0.3 está abierto.
 - **API-first, sin backend runtime.** Los datos se sirven en `/api/v1/**`; el front no importa datasets. Si se añade Worker/D1/Supabase, documenta variables de entorno, secretos y ADR.
 - **No cambiar el stack** (Angular/OpenLayers/Tailwind) ni migrar a otro framework.
 - **Tailwind 4** se configura con `.postcssrc.json` y `@import "tailwindcss"` en `src/styles.css`. No hace falta `tailwind.config.js`.
-- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Ahora mismo **~413 kB inicial** (~103,6 kB transferidos) + 329,98 kB de mapa diferido; el OSM ya no está en el bundle.
+- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Ahora mismo **~414 kB inicial** (~103,9 kB transferidos) + 329,98 kB de mapa diferido; el OSM ya no está en el bundle.
 - **No tocar el CV** de `C:\Users\Juampa\.t3\projects\cv`; es otro repo.
 
 ## Criterio de “terminado”

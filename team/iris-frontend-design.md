@@ -1,4 +1,4 @@
-# Iris · Diseño frontend y UX
+﻿# Iris · Diseño frontend y UX
 
 **Modelo:** `antigravity/gemini-4-neon` (fallback `antigravity/gemini-4-hydrogen`)
 **Presupuesto:** máximo 2 llamadas por ticket, ≤ 40k de entrada y ≤ 3k de salida.
@@ -19,7 +19,7 @@ mentir con los datos.
 - Mapa OpenLayers con clustering, capas base y ficha lateral.
 - Datos demo/oficiales: la procedencia debe ser visible; no inventes costes ni
   calidades.
-- Rutas clave: home, `?playa=`, `/real` (modo OSM) y 404.
+- Rutas clave: home, `?playa=`, `/osm` (modo OSM) y 404.
 - Servidor: `npm start -- --port 4200` · <http://localhost:4200>.
 
 ## Principios
@@ -43,7 +43,7 @@ Antes de tocar nada, revisa con capturas:
 
 - Home: header, mapa, clustering, leyenda, filtros y contadores.
 - Ficha: calidad, servicios, última muestra, histórico, coordenadas y compartir.
-- `/real`: aviso de datos OSM, procedencia y diferencias con el seed.
+- `/osm`: aviso de datos OSM, procedencia y diferencias con el seed.
 - Wide-layout/4K: uso del ancho, mapa y ficha sin estirar el texto.
 - Móvil: filtros, ficha, leyenda y comparador.
 - Estados: sin datos, demo, error de red, 404 y mapa sin conexión.

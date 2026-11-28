@@ -86,12 +86,12 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
 - i18n ES/EN/CA con selector, `?lang=` y persistencia.
 - API estática v1 (`/api/v1/**`) con 19 + 456 playas, validación de contrato,
   caché CDN/PWA y cliente `BeachesApi` con carga, error y reintento.
-- Muestreo OSM de 456 playas con nombre y modo de prueba `?dataset=osm` / `/real`
-  (calidad `sin-datos`; no sustituye al seed) cargado bajo demanda. Dataset
-  saneado: sin municipios placeholder, `blueFlag`/`lastSample` desconocidos y
-  descripciones en español o vacías.
+- Muestreo OSM de 456 playas con nombre y modo de prueba `?dataset=osm` / `/osm`
+  (`/real` redirige a `/osm`; calidad `sin-datos`, noindex) cargado bajo demanda.
+  Dataset saneado: sin municipios placeholder, `blueFlag`/`lastSample`
+  desconocidos y descripciones en español o vacías.
 - Layout ultrawide/4K y selector de escala de interfaz (Auto/100–150 %).
-- Tests: 98 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+- Tests: 103 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
 - Importador CSV con validación, fixture y fallback al dataset demo.
 - CI con tests, build y e2e; deploy automático en Cloudflare Pages.
 - Dataset semilla de 19 playas reales (calidad y servicios de ejemplo).

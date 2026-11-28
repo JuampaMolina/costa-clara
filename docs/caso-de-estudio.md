@@ -71,7 +71,7 @@ Desglose unitario: `app` 2, `favorites` 4, `beach-history` 4, `beach-filter` 6, 
 ### Actualización 28 nov 2026 (v0.3)
 
 La tabla anterior es la foto del bloque v0.1–v0.2. El estado actual añade el
-muestreo OSM y la ruta `/real`:
+muestreo OSM y la ruta `/osm`:
 
 | Métrica | Valor actual |
 | --- | --- |
@@ -79,7 +79,7 @@ muestreo OSM y la ruta `/real`:
 | API | `/api/v1/**` estática, versionada y cacheada |
 | Tests unitarios | **91** |
 | Tests e2e | **70** (69 pasan; 1 skip de 4K en móvil) |
-| Bundle inicial | **~413 kB** raw / ~103.6 kB transferidos |
+| Bundle inicial | **~414 kB** raw / ~103.9 kB transferidos |
 | Mapa diferido | 329.98 kB |
 | Tickets | 36/36 del bloque anterior + **v0.3 abierto** (21; CC-79/80 hechos) |
 

@@ -50,7 +50,7 @@ peticiones y se agotó el crédito; aquí Neon solo hace auditorías puntuales.
   fichero.
 - **Briefs de ≤ 2k tokens** con archivos y criterios de aceptación. Prohibido
   “lee todo el repo”.
-- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (98 unitarios
+- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (103 unitarios
   + e2e) solo al cerrar el ticket. No reejecutar Lighthouse ni Playwright completos
   en cada iteración.
 - **Contexto caro, contexto útil.** No leer `node_modules/`, `dist/`,
@@ -71,7 +71,7 @@ peticiones y se agotó el crédito; aquí Neon solo hace auditorías puntuales.
 | **Vega** | **Arquitectura de API y datos** | `opencode-go/deepseek-v4.1-flash` | `opencode-go/glm-5.3-flash` | Contrato API, pipeline, validación, caché y ADRs. Pro solo para el contrato `v1`. |
 | **Lumen** | **Refactor del frontend** | `opencode-go/deepseek-v4.1-flash` | `opencode-go/glm-5.3-flash` | Separar datos/estado/presentación, componentes delgados, estados de carga/error y tests. |
 | **Forge** | Implementación Angular | `opencode-go/deepseek-v4.1-flash` | `opencode-go/glm-5.3-flash` | Angular 22, TypeScript, OpenLayers, Tailwind, tests. |
-| **Iris** | Diseño / UX | `antigravity/gemini-4-neon` (1–2 pasadas) | `antigravity/gemini-4-hydrogen` | Auditoría visual, wide-layout, `/real`, móvil, accesibilidad visual. No implementa. |
+| **Iris** | Diseño / UX | `antigravity/gemini-4-neon` (1–2 pasadas) | `antigravity/gemini-4-hydrogen` | Auditoría visual, wide-layout, `/osm`, móvil, accesibilidad visual. No implementa. |
 | **Ledger** | Fuentes / pipeline | `opencode-go/deepseek-v4.1-flash` | `opencode-go/glm-5.3-flash` | OSM/EEA, importadores, unión de datos y sitemap. Trabaja con Vega. |
 | **Quill** | Fuentes / docs / licencias | `opencode-go/deepseek-v4.1-flash` | `gemini-3.8-flash` (AI Studio) | Verificar fuentes, licencias, atribución y documentación. |
 | **Probe** | QA / review | `opencode-go/claude-haiku-5-5` | `opencode-go/gpt-6-luna` | Vitest, Playwright, axe, consola, regresiones, contratos API y capturas. |
@@ -96,7 +96,7 @@ el front consume `/api/v1/**` y no importa datasets.
 | Prioridad | Tickets | Foco | Agentes |
 |---|---|---|---|
 | **P0** | ✅ CC-61, CC-63, CC-64, CC-65, ✅ CC-79, ✅ CC-80 | OSM saneado, API v1 y cliente hechos; faltan NÁYADE, EEA y activar datos reales | Vega, Lumen, Ledger, Quill, Probe |
-| **P1** | CC-60, CC-67–CC-74, CC-81, CC-82 | Servicios OSM, actualización, SEO del modo OSM, rendimiento, CI de datos, a11y, PWA, refactor de componentes y contratos | Todos |
+| **P1** | CC-60, CC-67, CC-68, CC-70-CC-74, CC-81, CC-82 | Servicios OSM, actualización, rendimiento, CI de datos, a11y, PWA, refactor y contratos (CC-69 ✅) | Todos |
 | **P2** | CC-75, CC-76, CC-77, CC-78 | i18n del dataset, fotos, CrUX y favoritos/comparador entre datasets | Forge, Iris, Probe |
 
 Coste estimado del bloque: **~4,9 $ de Go + ~0,4 € de Google**. Cabe en el
@@ -112,7 +112,7 @@ reporta.
    del dataset real con atribución y sitemap.
 3. **CC-81** (P1): terminar el refactor del frontend con Lumen; los componentes
    solo pintan.
-4. **CC-69 + CC-70 + CC-72** (P1): SEO, rendimiento y a11y del modo OSM.
+4. **CC-70 + CC-72** (P1): rendimiento y a11y del modo OSM (CC-69 ✅).
 5. **CC-67 + CC-68** (P1): servicios OSM y actualización programada.
 6. Resto de P1/P2 según presupuesto.
 
@@ -158,8 +158,8 @@ Los prompts completos están en [`team/`](team/):
 - **No cambiar el stack** (Angular/OpenLayers/Tailwind) ni migrar de framework.
 - **Tailwind 4** se configura con `.postcssrc.json` y `@import "tailwindcss"` en
   `src/styles.css`; no hay `tailwind.config.js`.
-- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Hoy **~413 kB
-  inicial** (~103,6 kB transferidos) + 330 kB de mapa diferido; el dataset OSM ya
+- **Presupuesto de bundle:** 700 kB warning / 1.2 MB error. Hoy **~414 kB
+  inicial** (~103,9 kB transferidos) + 330 kB de mapa diferido; el dataset OSM ya
   no está en el bundle.
 - **No tocar el CV** de `C:\Users\Juampa\.t3\projects\cv`.
 - **Criterio de terminado:** `npm run build`, `npm test -- --watch=false` y

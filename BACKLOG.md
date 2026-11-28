@@ -7,7 +7,7 @@ Listado de tickets para evolucionar la app desde la v0.3 actual hasta una v1.0 p
 **Estado:** bloque v0.1–v0.2 cerrado (36/36) · bloque **v0.3** abierto (21 tickets; CC-79/CC-80 hechos) · actualizado 2026-11-28.
 
 > **Revisión 28 nov 2026:** el producto avanzó por encima del backlog. `main` ya
-> tiene el muestreo OSM de 456 playas, la ruta `/real`, el layout ultrawide/4K y el
+> tiene el muestreo OSM de 456 playas, la ruta `/osm`, el layout ultrawide/4K y el
 > selector de escala. La revisión completa, con evidencias y propuestas, está en
 > [docs/revision-backlog-2026-11-28.md](./docs/revision-backlog-2026-11-28.md).
 > El bloque v0.3 empieza en [§ v0.3](#v03--datos-reales-dataset-osm-y-pulido).
@@ -50,13 +50,13 @@ Listado de tickets para evolucionar la app desde la v0.3 actual hasta una v1.0 p
 - ✅ **CC-52** i18n ES/EN/CA con selector, `?lang=` y persistencia.
 - ✅ **CC-53** robots, sitemap, JSON-LD, canonical y og:url.
 - ✅ **CC-54** Caso de estudio y 4 ADRs.
-- ✅ **Post-backlog (sin ticket)** Muestreo OSM de 456 playas, modo `?dataset=osm` y ruta `/real` (calidad `sin-datos`).
+- ✅ **Post-backlog (sin ticket)** Muestreo OSM de 456 playas, modo `?dataset=osm` y ruta `/osm` (calidad `sin-datos`).
 - ✅ **Post-backlog (sin ticket)** Layout ultrawide/4K y selector de escala de interfaz (Auto/100–150 %).
 
 ## Revisión 2026-11-28
 
 El bloque anterior está cerrado, pero desde entonces entraron en `main` cambios
-que no tienen ticket: muestreo OSM (456 playas), modo `?dataset=osm`, ruta `/real`,
+que no tienen ticket: muestreo OSM (456 playas), modo `?dataset=osm`, ruta `/osm`,
 layout ultrawide/4K y selector de escala. También hay dos ramas pendientes:
 `feat/nayade-quality` (scraper y join de NÁYADE) y `docs/equipo-agentes` (equipo
 de subagentes). El estado real del producto es **v0.3 en curso**, no “36/36 y
@@ -66,16 +66,16 @@ nada más”.
 
 | Ticket | Estado real | Acción |
 | --- | --- | --- |
-| CC-41 Rendimiento | El OSM subió el inicial a 560,60 kB; la API v1 lo dejó en **~413 kB** | CC-80 ✅ |
+| CC-41 Rendimiento | El OSM subió el inicial a 560,60 kB; la API v1 lo dejó en **~414 kB** | CC-80 ✅ |
 | CC-42 Fotos / OG | Solo hay OG genérica; no hay fotos de playas | CC-76 |
 | CC-52 i18n | UI traducida; el contenido del dataset no | CC-75 |
-| CC-53 SEO | `/real` no tiene `noindex` y su canonical apunta a `/` | CC-69, CC-71 |
-| CC-54 Caso de estudio | No menciona OSM, `/real`, NÁYADE ni ultrawide | CC-74 |
+| CC-53 SEO | `/osm` ya tiene `noindex`, canonical propio y `/real` redirige | CC-69 ✅ |
+| CC-54 Caso de estudio | No menciona OSM, `/osm`, NÁYADE ni ultrawide | CC-74 |
 | CC-04 Documentación viva | README/HANDOFF no reflejan 456 playas ni ramas pendientes | CC-74 |
 | CC-13 Actualización | Workflow CSV sin fetch; no cubre OSM/EEA | CC-68 |
 | CC-15 Procedencia | El modo OSM etiqueta `blueFlag: false` aunque sea desconocido | CC-61 |
 | CC-34/CC-50 A11y | Probado con 19 playas, no con 456 | CC-72 |
-| CC-03/CC-51 Tests | 98 unitarios y 70 e2e; los scripts de datos aún no tienen tests | CC-71, CC-82 |
+| CC-03/CC-51 Tests | 103 unitarios y 70 e2e; los scripts de datos aún no tienen tests | CC-71, CC-82 |
 
 ### Evidencia que justifica el bloque
 
@@ -84,10 +84,10 @@ nada más”.
   vacías y 0 con términos ingleses; 23 nombres repetidos en coordenadas distintas
   y 456 ids únicos.
 - **Bundle**: el OSM embebido subió el inicial a 560,60 kB; tras sacarlo a la API
-  v1 queda en **~413 kB** (~103,6 kB transferidos) + 329,98 kB de mapa diferido.
+  v1 queda en **~414 kB** (~103,9 kB transferidos) + 329,98 kB de mapa diferido.
 - **NÁYADE**: 160 zonas, 7.005 muestras y 223/456 playas emparejadas; sin licencia
   de reutilización publicada.
-- **Tests**: 98 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+- **Tests**: 103 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
 
 ---
 
@@ -109,13 +109,13 @@ API estática `v1` + frontend delgado ([ADR 0005](./docs/adr/0005-api-datos-esta
 | **CC-60** | Integrar `TEAM.md` y `team/` en `main` y mantener el contrato | P1 | S | Atlas + Quill | 0,05 $ | — |
 | **CC-67** | Join espacial de servicios OSM (`toilets`, `shower`, `parking`, bares) | P1 | M | Ledger | 0,35 $ | CC-61 |
 | **CC-68** | Actualización programada OSM/EEA con PR y detección de formato | P1 | M | Ledger + Probe | 0,30 $ | CC-64, CC-79 |
-| **CC-69** | Modo OSM: ruta, URL, canonical y `noindex` | P1 | S | Forge + Probe | 0,15 $ | CC-80 |
+| **CC-69** ✅ | Modo OSM: ruta, URL, canonical y `noindex` | P1 | S | Forge + Probe | 0,15 $ | CC-80 |
 | **CC-70** | Rendimiento y UX con 456 playas (lista, filtros, mapa) | P1 | M | Forge + Probe | 0,30 $ | CC-80 |
 | **CC-71** | CI de datos: `data:health`, `data:check` y tests de scripts | P1 | S | Probe | 0,10 $ | CC-61, CC-79 |
 | **CC-72** | Accesibilidad y e2e del modo OSM (axe, teclado, 456) | P1 | S | Probe + Iris | 0,15 $ + 0,10 € | CC-69 |
 | **CC-73** | PWA/offline con datasets versionados y aviso de datos obsoletos | P1 | M | Forge + Probe | 0,20 $ | CC-80 |
 | **CC-74** | README, HANDOFF, caso de estudio y ADRs al día | P1 | S | Quill | 0,10 $ | CC-65 |
-| **CC-81** | Refactor del frontend: store y componentes delgados | P1 | M | Lumen + Forge | 0,35 $ | CC-80 |
+| **CC-81** | Refactor del frontend: store y componentes delgados (store ✅, componentes pendientes) | P1 | M | Lumen + Forge | 0,35 $ | CC-80 |
 | **CC-82** | Contratos de API y CI de datos (tests + drift) | P1 | S | Vega + Probe | 0,15 $ | CC-79 |
 | **CC-75** | i18n del contenido del dataset (ES/EN/CA) | P2 | M | Forge + Quill | 0,35 $ | CC-65 |
 | **CC-76** | Fotos con licencia en AVIF/WebP y OG por playa | P2 | M | Iris + Forge + Quill | 0,20 $ + 0,30 € | CC-65 |
@@ -135,14 +135,18 @@ sigue “hasta que salga”.
   [docs/api.md](./docs/api.md) y [ADR 0005](./docs/adr/0005-api-datos-estatica.md).
 - ✅ **CC-80 · Cliente y carga diferida.** `BeachesApi` valida el contrato en
   runtime, cachea en memoria y permite reintentar. El dataset OSM ya no se
-  importa en `beaches.ts`; se pide al activar `?dataset=osm` o `/real`. La lista
+  importa en `beaches.ts`; se pide al activar `?dataset=osm` o `/osm`. La lista
   muestra carga, error y reintento.
 - ✅ **CC-61 · Dataset OSM saneado.** `buildOsmDataset` vive en
   `core/utils/osm-dataset.ts` con tests; 0 municipios `Baleares`, 0 descripciones
   en inglés, `blueFlag`/`lastSample` en `null`, ids únicos y servicios mapeados.
   La UI oculta municipio vacío y muestra «Sin datos» para bandera desconocida.
-- **Evidencia:** bundle inicial **560,60 → ~413 kB** (~103,6 kB transferidos);
-  98 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+- ✅ **CC-69 · Modo OSM honesto.** `/osm` es la ruta canónica, `/real` redirige,
+  `noindex, follow` + canonical propio y `buildBeachUrl` distingue dataset.
+- ✅ **CC-81 (fase 1) · Store de datos.** `BeachesStore` saca dataset, carga,
+  caché y error de la página; quedan filtros/URL/presentación en `beaches-page`.
+- **Evidencia:** bundle inicial **560,60 → ~414 kB** (~103,9 kB transferidos);
+  103 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79. No se
   mantienen como tickets duplicados.
 
@@ -166,10 +170,10 @@ sigue “hasta que salga”.
 
 - **Qué:** `scripts/build-api.ts` genera `public/api/v1/**`; `BeachesApi` valida,
   cachea y permite reintentar; `beaches.ts` ya no importa OSM y la página lo pide
-  al activar `?dataset=osm` o `/real`.
+  al activar `?dataset=osm` o `/osm`.
 - **Archivos:** `scripts/build-api.ts`, `public/api/v1/**`, `public/_headers`,
   `ngsw-config.json`, `src/app/core/api/beaches-api.ts`, `beaches-page.ts/html`.
-- **Evidencia:** inicial 560,60 → **~413 kB**; 98 unitarios y 67 e2e pasan;
+- **Evidencia:** inicial 560,60 → **~414 kB**; 103 unitarios y 70 e2e (69 pasan);
   carga/error/reintento cubiertos.
 - **Pendiente:** refactor profundo de componentes (CC-81) y CI de contrato
   (CC-82).
@@ -216,13 +220,14 @@ sigue “hasta que salga”.
   mapear a `ServiceId` y añadir tests.
 - **CC-68:** extender `update-data.yml` a OSM/EEA; si la fuente cambia de formato,
   el workflow falla en rojo y no publica datos vacíos.
-- **CC-69:** renombrar `/real` a `/osm` o `/muestra` con redirect; canonical propio,
-  `noindex` y `buildBeachUrl` consciente del dataset.
+- **CC-69 ✅:** `/osm` es la ruta canónica del muestreo, `/real` redirige, la
+  página lleva `noindex, follow` + canonical propio y `buildBeachUrl` distingue
+  dataset. La SEO del seed sigue siendo indexable.
 - **CC-70:** medir filtros, lista y clustering con 456; virtualizar la lista si
   hace falta; e2e de búsqueda/filtro/selección.
 - **CC-71:** `data:health` (contadores y umbrales) y `data:check` (drift) en CI;
   tests de los scripts de datos.
-- **CC-72:** axe, teclado, live regions y consola limpia en `/real`, 456 playas,
+- **CC-72:** axe, teclado, live regions y consola limpia en `/osm`, 456 playas,
   390/1440/2560.
 - **CC-73:** cache versionada por dataset y aviso de datos obsoletos; no servir OSM
   viejo como actual.
@@ -253,8 +258,8 @@ Además de los tickets, se propone:
    dataset se degrada sin que nadie lo vea.
 3. **NÁYADE solo como verificación** hasta permiso escrito; EEA como fuente
    publicable. Documentarlo en un ADR.
-4. **Ruta `/real` honesta:** es un muestreo OSM, no una fuente oficial. Renombrar,
-   `noindex` y canonical propio.
+4. **Ruta `/osm` honesta:** es un muestreo OSM, no una fuente oficial. Ya tiene
+   `noindex`, canonical propio y `/real` redirige.
 5. **Selector de dataset fuera del header principal** o marcado como experimental;
    el usuario normal no debe comparar 19 playas curadas con 456 sin calidad.
 6. **API-first y contrato versionado:** los datos se sirven en `/api/v1/**` y el

@@ -783,6 +783,7 @@
         @defer (on immediate) {
           <app-beach-detail
             [beach]="beach"
+            [dataset]="dataset()"
             [shareUrl]="shareUrl()"
             [isCompared]="isCompared(beach.id)"
             (compareToggled)="toggleCompare(beach)"
