@@ -58,6 +58,7 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
 
 - [Equipo de subagentes](./TEAM.md)
 - [API de datos v1](./docs/api.md)
+- [Arquitectura front/back y bundle](./docs/arquitectura.md)
 - [Revisión del backlog (28 nov 2026)](./docs/revision-backlog-2026-11-28.md)
 - [Caso de estudio](./docs/caso-de-estudio.md)
 - [ADRs](./docs/adr/)
