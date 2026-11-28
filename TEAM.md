@@ -1,135 +1,195 @@
 ﻿# Equipo de subagentes · Costa Clara
 
 Equipo de trabajo para **Costa Clara** (`C:\Users\Juampa\.t3\projects\costa-clara`),
-optimizado para las dos suscripciones disponibles: **OpenCode Go** y **Google AI Pro
-vía Antigravity/AI Studio**. El objetivo es avanzar el bloque de datos reales y el
-pulido visual sin desbordar la bolsa de Go ni el crédito de Google.
+optimizado para tres bolsas: **Claude Pro** (motor principal hasta el 14 dic),
+**OpenCode Go** (reserva de emergencia) y **Google AI Pro** (solo visión de
+segunda opinión). El objetivo es cerrar el bloque v0.3 sin romper el bundle, el
+SEO ni la accesibilidad, y sin tocar datos que no estén publicados.
 
-> **Estado del presupuesto (27 nov 2026):** OpenCode Go al 85 % (~9 $ disponibles
-> hasta el 14 dic) y Google AI Pro con el crédito agotado (3,37 € de prepago).
-> DeepSeek V4.1 Flash es el caballo de batalla; DeepSeek V4 Pro y Gemini 4 Neon
-> solo entran con un motivo escrito y un tope por ticket.
+> **Estado del presupuesto (28 nov 2026):** OpenCode Go al 89 % (~6,60 $ hasta
+> el 14 dic; 5 h al 8 %, semana al 80 %). Claude Pro conectado y recién renovado
+> (pago el 28); Opus 5.5 incluido, Fable 5.2 solo con créditos de uso. Google AI
+> Pro con 3,37 € de prepago. **Hasta el 14 dic, Claude piensa (Opus/Sonnet) y
+> Go ejecuta (Flash).**
 >
-> **Actualizado 28 nov 2026:** el backlog vigente es el bloque **v0.3** de
-> [BACKLOG.md](BACKLOG.md). La tabla C0–C7 de este documento queda como histórico;
-> C0 (ultrawide/4K) ya está en `main`. El análisis que justifica los tickets nuevos
-> está en [docs/revision-backlog-2026-11-28.md](docs/revision-backlog-2026-11-28.md).
+> **Ciclos:** Go se reinicia el **30 nov** (semanal) y el **14 dic** (mensual);
+> Claude renueva el **28** de cada mes, pero su cuota real es **5 h + semanal**
+> (no mensual); Google, el **25 dic**. El reset caduca el **10 dic a las 23:00
+> CET**: es un *restablecimiento completo*, no de Fable; guardarlo para el
+> **8–9 dic**.
+>
+> **Actualizado 28 nov 2026:** el bloque **v0.3** está casi cerrado; solo quedan
+> los tickets bloqueados y CC-75. El estado real está en
+> [BACKLOG.md § v0.3](BACKLOG.md#v03--datos-reales-dataset-osm-y-pulido). La tabla
+> C0–C7 de este documento queda como histórico; C0 (ultrawide/4K) ya está en
+> `main`. El análisis que justifica los tickets está en
+> [docs/revision-backlog-2026-11-28.md](docs/revision-backlog-2026-11-28.md).
 
 ---
 
 ## 1. Presupuesto
 
-| Bolsa                |                  Estado |            Disponible | Reinicio    |
-| -------------------- | ----------------------: | --------------------: | ----------- |
-| OpenCode Go · mes    |      51 $ / 60 $ (85 %) |              **~9 $** | 14 dic 2026 |
-| OpenCode Go · semana |    21,3 $ / 30 $ (71 %) |            **~8,7 $** | 30 nov 2026 |
-| Google AI Pro        | 8,99 € / 8,99 € (100 %) | **3,37 €** de prepago | 25 dic 2026 |
+| Bolsa                |                   Estado |             Disponible | Reinicio     |
+| -------------------- | -----------------------: | ---------------------: | ------------ |
+| OpenCode Go · mes    |       54 $ / 60 $ (90 %) |               **~6 $** | 14 dic 2026  |
+| OpenCode Go · semana |     21,3 $ / 30 $ (71 %) |             **~8,7 $** | 30 nov 2026  |
+| Claude Pro           |      20 $ / mes (activo) | **Cuota 5 h + semanal** | 28 dic (pago) |
+| Google AI Pro        | 8,99 € / 8,99 € (100 %)  |  **3,37 €** de prepago | 25 dic 2026  |
 
-Con 9 $ y DeepSeek V4.1 Flash (0,15/0,60) hay para ~60 M de tokens de entrada. Con
-Neon (3/15) hay para ~1 M. El 26 nov se gastaron 19,5 M de entrada de Neon en 165
-peticiones y se agotó el crédito; aquí Neon solo hace auditorías puntuales.
+Con 6 $ y DeepSeek V4.1 Flash (0,15/0,60) hay para ~40 M de tokens de entrada;
+eso es todo el Go que queda hasta el 14 dic. Claude no se mide en dólares: se
+mide en cuota de 5 horas y semanal, compartida con el chat y Claude Code. El 28
+es la renovación de pago, no un bote mensual. El 26 nov se gastaron 19,5 M de
+entrada de Neon en 165 peticiones y se agotó el crédito de Google; Neon ya no es
+el modelo de visión por defecto.
 
 ### Reglas de escalado (obligatorias)
 
-| Nivel             | Modelos                                             | Cuándo                                                | Tope por ticket                  |
-| ----------------- | --------------------------------------------------- | ----------------------------------------------------- | -------------------------------- |
-| **0 · Defecto**   | DeepSeek V4.1 Flash · Claude Haiku 5.5 · GPT-6 Luna | Todo el trabajo normal                                | ≤ 0,50 $                         |
-| **1 · Refuerzo**  | GLM-5.3-Flash                                       | Flash se atasca o se quiere un segundo par de ojos    | ≤ 0,50 $                         |
-| **2 · Excepción** | DeepSeek V4 Pro · GLM-5.3 · Qwen4 Max               | Esquema de datos, bug tras 2 intentos, refactor largo | 1 llamada/ticket, ≤ 0,75 $       |
-| **3 · Visión**    | Gemini 4 Neon · Hydrogen                            | Solo auditoría visual final; nunca implementación     | ≤ 2 llamadas, ≤ 40k in, ≤ 3k out |
+| Nivel                | Modelos                                         | Cuándo                                                   | Tope por ticket                   |
+| -------------------- | ----------------------------------------------- | -------------------------------------------------------- | --------------------------------- |
+| **0 · Ejecución**    | `deepseek-v4.1-flash` · `claude-haiku-5-5`      | Implementación, tests, docs, iteraciones                 | ≤ 0,50 $/ticket de Go o 1 sesión Haiku |
+| **1 · Coordinación** | `claude-sonnet-5-5` (high)                      | Hilo principal, sesiones largas, si Flash falla 2 veces  | 1 sesión Sonnet/ticket            |
+| **2 · Pensar**       | `claude-opus-5-5` (high/xhigh)                  | Plan, revisión, ADR, contrato `v1`, esquema EEA          | 1 sesión Opus (2 si es L)          |
+| **3 · Visión**       | `claude-opus-5-5` (visión) · `gemini-4-neon`    | Auditoría visual final; 1–2 capturas de 1024 px          | 2 capturas                       |
 
-- **Pro nunca es el modelo por defecto.** Solo con motivo escrito: decisión de
-  esquema/arquitectura, dos fallos de Flash con evidencia o riesgo de datos.
-- **GLM-5.3 completo no es “el barato”** (1,40/4,40 en Go). El barato de la familia
-  es **GLM-5.3-Flash** (0,15/0,50). El descuento del 60 % es **PAYG**, no de la
-  bolsa Go.
-- **Neon solo como consultora:** máximo 2 llamadas por ticket, capturas a 1024 px
-  en JPEG/WebP, ≤ 40k de entrada y ≤ 3k de salida. Hydrogen para iterar. Si el
-  prepago baja de 1 €, Iris se pausa.
+- **Opus para pensar, Flash para ejecutar, Sonnet para coordinar.** La ejecución
+  va en DeepSeek Flash (0,15/0,60); Sonnet se reserva para el hilo principal y
+  sesiones largas donde Flash falle; Opus planifica, decide y revisa.
+- **Fable 5.2 está prohibido.** En Pro solo funciona con créditos de uso
+  (8/40 $/M) y consume cuota mucho más rápido. No entra en ningún ticket.
+- **Go está al 10 % (~6 $ hasta el 14 dic), pero Flash es muy barato.** Se usa
+  para ejecutar (≈40 M de entrada), no para explorar ni “leer todo el repo”.
+  V4 Pro, GLM-5.3 y Qwen4 Max están desactivados. Mantén un fondo de 2 $.
+- **La cuota se mide en sesiones, no en dólares.** Ticket S/M: 1 sesión Opus
+  (plan o review) + iteraciones Flash/Sonnet. Ticket L: 2 sesiones Opus
+  (plan + review). Si se supera, el agente para y reporta.
+- **Sin `ultracode` ni `ultrathink`.** Duplican la orquestación que ya hace T3 y
+  multiplican el consumo. `high` por defecto; `xhigh` solo en contrato/esquema.
+- **Iris ya no es Neon por defecto.** Opus 5.5 mira la captura, lee el CSS y
+  propone el parche en la misma sesión. Neon queda como segunda opinión y solo
+  si el prepago de Google sigue por encima de 1 €.
 - **Un solo escritor por archivo.** Nada de agentes en paralelo sobre el mismo
   fichero.
 - **Briefs de ≤ 2k tokens** con archivos y criterios de aceptación. Prohibido
   “lee todo el repo”.
 - **Pruebas dirigidas.** Primero el spec afectado; la suite completa (131 unitarios
-  - e2e) solo al cerrar el ticket. No reejecutar Lighthouse ni Playwright completos
-    en cada iteración.
+  + e2e) solo al cerrar el ticket. No reejecutar Lighthouse ni Playwright completos
+  en cada iteración.
 - **Contexto caro, contexto útil.** No leer `node_modules/`, `dist/`,
   `storybook-static/`, `test-results/` ni `data/raw/overpass/osm-beaches-all.json`
   (8 476 líneas) salvo que el ticket sea sobre ese fichero. Para datos, usar
   `docs/datos-reales.md`.
-- **Parada automática.** Si un ticket supera su tope, el agente para y reporta; no
-  sigue “hasta que salga”.
-- **Regla de oro:** si el ticket cabe en el hilo principal con Flash, no se delega.
+- **Parada automática.** Si un ticket supera su tope de sesiones, el agente para y
+  reporta; no sigue “hasta que salga”.
+- **Regla de oro:** si el ticket cabe en Flash y no toca contrato ni datos, no se
+  gasta Opus.
+
+### Plan de ciclos (28 nov – 28 dic)
+
+| Ventana          | Motor       | Foco                                                              | Opus                                                         |
+| ---------------- | ----------- | ----------------------------------------------------------------- | ------------------------------------------------------------ |
+| **28 nov–5 dic** | Claude + Go | Desbloquear EEA/Overpass, dejar el pipeline listo, auditar `/osm` | Vega `xhigh` (join/schema), Atlas (ADR), Iris (visión) |
+| **5–12 dic**     | Claude + Go | Pulido de CC-81, CC-75 i18n OSM, hardening de CI                  | 1 plan + 1 review; reset del 10 dic si la cuota aprieta      |
+| **12–14 dic**    | Claude + Go | Cierre de tickets, QA y documentación                             | 1 sesión de revisión final                                   |
+| **14–28 dic**    | Go + Claude | Volumen con Flash; Claude solo para ADR, contrato y review        | ≤ 1 sesión/semana                                            |
+
+- **Hasta el 14 dic, Claude piensa y Go ejecuta.** Claude: Opus para plan/review,
+  Sonnet para coordinación. Go: Flash para ejecución, máximo 1,50 $/semana y un
+  fondo intocable de 2 $ para el cierre.
+- **El 28 es la renovación de pago de Claude, no un bote mensual.** La cuota real
+  es de 5 horas + semanal; el día de reinicio semanal se consulta en
+  Settings > Usage. El 14 dic Go recupera la bolsa mensual y vuelve a ser el
+  motor de volumen.
+- **Reset del 10 dic (confirmado).** Es un *restablecimiento completo* (5 h y
+  semanal), no de Fable; caduca el **10 dic a las 23:00 CET**. Guardarlo para el
+  **8–9 dic** y usarlo solo si la cuota semanal va por encima del 70 %.
+- **Google no se toca** salvo que Opus falle en una captura y queden más de 1 €.
+  El crédito se reinicia el 25 dic.
 
 ---
 
 ## 2. Equipo
 
-| Agente     | Rol                             | Modelo primario                           | Fallback                        | Uso                                                                                      |
-| ---------- | ------------------------------- | ----------------------------------------- | ------------------------------- | ---------------------------------------------------------------------------------------- |
-| **Atlas**  | Coordinación / tech lead        | `opencode-go/deepseek-v4.1-flash`         | `opencode-go/glm-5.3-flash`     | Planificar, dividir, revisar y cerrar. Pro solo para esquema de datos.                   |
-| **Vega**   | **Arquitectura de API y datos** | `opencode-go/deepseek-v4.1-flash`         | `opencode-go/glm-5.3-flash`     | Contrato API, pipeline, validación, caché y ADRs. Pro solo para el contrato `v1`.        |
-| **Lumen**  | **Refactor del frontend**       | `opencode-go/deepseek-v4.1-flash`         | `opencode-go/glm-5.3-flash`     | Separar datos/estado/presentación, componentes delgados, estados de carga/error y tests. |
-| **Forge**  | Implementación Angular          | `opencode-go/deepseek-v4.1-flash`         | `opencode-go/glm-5.3-flash`     | Angular 22, TypeScript, OpenLayers, Tailwind, tests.                                     |
-| **Iris**   | Diseño / UX                     | `antigravity/gemini-4-neon` (1–2 pasadas) | `antigravity/gemini-4-hydrogen` | Auditoría visual, wide-layout, `/osm`, móvil, accesibilidad visual. No implementa.       |
-| **Ledger** | Fuentes / pipeline              | `opencode-go/deepseek-v4.1-flash`         | `opencode-go/glm-5.3-flash`     | OSM/EEA, importadores, unión de datos y sitemap. Trabaja con Vega.                       |
-| **Quill**  | Fuentes / docs / licencias      | `opencode-go/deepseek-v4.1-flash`         | `gemini-3.8-flash` (AI Studio)  | Verificar fuentes, licencias, atribución y documentación.                                |
-| **Probe**  | QA / review                     | `opencode-go/claude-haiku-5-5`            | `opencode-go/gpt-6-luna`        | Vitest, Playwright, axe, consola, regresiones, contratos API y capturas.                 |
+| Agente     | Rol                             | Modelo primario                                   | Fallback                          | Uso                                                                                       |
+| ---------- | ------------------------------- | ------------------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
+| **Atlas**  | Coordinación / tech lead        | `claude-sonnet-5-5` (high)                        | `claude-opus-5-5` (ADR/review)    | Planificar, dividir, ADR y revisión final. Sonnet coordina; Opus solo decide.              |
+| **Vega**   | **Arquitectura de API y datos** | `claude-opus-5-5` (xhigh)                         | `deepseek-v4.1-flash` (pipeline)  | Contrato `v1` y esquema EEA con Opus; pipeline, caché e importadores con Flash.            |
+| **Lumen**  | **Refactor del frontend**       | `claude-opus-5-5` (plan) → `deepseek-v4.1-flash`  | `claude-sonnet-5-5` (sesión larga) | Diseñar el corte con Opus; iterar con Flash; Sonnet solo si la sesión se alarga.          |
+| **Forge**  | Implementación Angular          | `deepseek-v4.1-flash` (high)                      | `claude-sonnet-5-5` (si falla 2)  | Angular 22, TypeScript, OpenLayers, Tailwind, tests. Opus no entra aquí.                   |
+| **Iris**   | Diseño / UX                     | `claude-opus-5-5` (visión, 1–2 capturas)          | `gemini-4-neon` (>1 € de prepago) | Auditoría visual, wide-layout, `/osm`, móvil, accesibilidad visual. No implementa.         |
+| **Ledger** | Fuentes / pipeline              | `deepseek-v4.1-flash`                             | `claude-opus-5-5` (join schema)   | OSM/EEA, importadores, join y sitemap. Opus solo para el esquema del join.                 |
+| **Quill**  | Fuentes / docs / licencias      | `deepseek-v4.1-flash`                             | `claude-sonnet-5-5` (docs públicos) | Verificar fuentes, licencias, atribución y documentación. Haiku si es solo formateo.      |
+| **Probe**  | QA / review                     | `claude-haiku-5-5` (tests) · `claude-sonnet-5-5` (review) | `opencode-go/claude-haiku-5-5` | Vitest, Playwright, axe, consola y capturas. Opus solo review de contrato/diff de datos.   |
 
-Modelos retirados del uso diario: **Grok 4.7** (2/6), **Qwen4 Max** (1,50/4,50),
-**Kimi K3.1 Pro** y **Gemini 4 Argon**. Siguen disponibles como excepción nivel 2.
+Modelos **desactivados en Go el 28 nov**: **DeepSeek V4 Pro**, **GLM-5.3**,
+**Qwen4 Max**, **Kimi K3/K3.1/K2.7**, **Grok 4.7**, **Gemini 4 Argon**,
+**Qwen3.8 Max**, **Step 5**, **Hy4** y **GPT-5.6 Luna**. Si hace falta uno, se
+reactiva desde la consola de Go con motivo escrito; no están disponibles por
+defecto.
 
-**Por qué Iris sigue siendo Neon:** es el único con visión de primera y 1M de
-salida; puede mirar una captura, leer el CSS y proponer el cambio en una pasada.
-Pero se usa como consultora: una auditoría y una revisión, con capturas pequeñas.
+**Por qué Iris ahora usa Opus:** Opus 5.5 lee la captura, el CSS y el DOM en la
+misma sesión de 1M; Neon queda como segunda opinión para no gastar el último
+prepago de Google. Si el prepago baja de 1 €, Iris se queda solo con Opus.
 
 ---
 
 ## 3. Backlog vigente
 
-El bloque v0.1–v0.2 (36 tickets) está cerrado. El **28 nov 2026** se revisó el
-estado real y se abrió el bloque **v0.3**, que ahora tiene **21 tickets** en
-[BACKLOG.md § v0.3](BACKLOG.md#v03--datos-reales-dataset-osm-y-pulido). La
-decisión **API-first** está en el [ADR 0005](docs/adr/0005-api-datos-estatica.md):
-el front consume `/api/v1/**` y no importa datasets.
+El bloque v0.1–v0.2 (36 tickets) está cerrado y el **v0.3 está prácticamente
+cerrado**: **15 de sus 21 tickets** ya están en `main` (CC-60, 61, 63, 68–74,
+78–82). Solo quedan los bloqueos externos y CC-75. La decisión **API-first** está en el
+[ADR 0005](docs/adr/0005-api-datos-estatica.md): el front consume `/api/v1/**` y
+no importa datasets.
 
-| Prioridad | Tickets                                              | Foco                                                                          | Agentes                           |
-| --------- | ---------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------- |
-| **P0**    | ✅ CC-61, ✅ CC-63, CC-64, CC-65, ✅ CC-79, ✅ CC-80 | OSM, API, cliente y decisión NÁYADE hechos; faltan EEA y activar datos reales | Vega, Lumen, Ledger, Quill, Probe |
-| **P1**    | CC-67                                                | Servicios OSM (bloqueado por Overpass); el resto de P1 ✅                     | Ledger                            |
-| **P2**    | CC-76, CC-77                                         | Fotos y CrUX (bloqueados); CC-75/CC-78 ✅                                     | Iris, Probe                       |
+| Estado              | Tickets              | Foco                                                           | Agentes            |
+| ------------------- | -------------------- | -------------------------------------------------------------- | ------------------ |
+| ✅ Hecho            | CC-60, 61, 63, 68–74, 78–82 | API, dataset OSM, PWA, a11y, rendimiento, refactor y docs | —              |
+| ⛔ Bloqueado por red | CC-64, CC-65         | EEA (`sdi.eea.europa.eu`) y activación `dataStatus: real`      | Vega, Ledger, Quill |
+| ⛔ Bloqueado por Overpass | CC-67          | Servicios OSM (`toilets`, `shower`, `parking`, bares)          | Ledger             |
+| 🟡 Parcial          | CC-75                | i18n del contenido OSM; el seed ya está en ES/EN/CA            | Forge, Quill       |
+| ⛔ Bloqueado por assets | CC-76, CC-77     | Fotos con licencia y CrUX/Lighthouse                           | Iris, Probe        |
 
-Coste estimado del bloque: **~4,9 $ de Go + ~0,4 € de Google**. Cabe en el
-presupuesto, pero los tickets L (CC-64, CC-81) se parten si el brief supera 2k
-tokens. Ningún ticket puede superar su tope: si lo alcanza, el agente para y
-reporta.
+No hay features nuevas que justifiquen gastar Opus: el trabajo pendiente es
+**desbloquear red, dejar el pipeline probado con fixture y auditar**. Ahí es donde
+Opus rinde: Vega para el join/schema, Atlas para el ADR de activación e Iris para
+la pasada visual. Los reintentos y la implementación van en Sonnet.
 
 ### Orden recomendado
 
-1. **CC-64 + CC-65** (P0): EEA (CC BY 4.0) como calidad publicable y activación
-   del dataset real con atribución y sitemap.
-2. **CC-81** (P1): terminar el refactor del frontend con Lumen; los componentes
-   solo pintan.
-3. **CC-70 + CC-72** (P1): rendimiento y a11y del modo OSM (CC-69 ✅).
-4. **CC-67 + CC-68** (P1): servicios OSM y actualización programada.
-5. **CC-73** (P1): PWA y aviso de datos obsoletos.
-6. Resto de P1/P2 según presupuesto.
+1. **Reintentar EEA y Overpass** desde otra red/CI con Ledger + Sonnet. Si
+   responden, ejecutar `npm run data:eea:fetch` y el join; si no, seguir con el
+   fixture.
+2. **Vega + Opus `xhigh`:** dejar `data:eea:fetch` y el join de CC-64 probados
+   contra un fixture, con criterios de aceptación y sin inventar datos.
+3. **Atlas + Opus `high`:** ADR de activación (`dataStatus: real`), atribución y
+   sitemap; revisar el diff de Vega.
+4. **Iris + Opus (visión):** auditoría de `/osm` y móvil con 1–2 capturas.
+5. **CC-75:** i18n del contenido OSM con Forge + Sonnet y Quill.
+6. **Cierre:** Probe con Sonnet/Haiku; documentación con Quill.
+
+Coste estimado: **~0 $ de Claude** dentro de la cuota y **≤ 0,50 $/ticket de Go**
+para la ejecución con Flash; sin tocar el fondo de 2 $.
 
 ---
 
 ## 4. Cómo lanzarlos
 
-- **Atlas / Vega / Lumen / Forge / Ledger / Quill / Probe (OpenCode)** →
-  `delegate_task` con `model: "opencode-go/deepseek-v4.1-flash"`
-  (`opencode-go/claude-haiku-5-5` para Probe).
-- **Iris (Antigravity)** → `delegate_task` con proveedor `antigravity` y modelo
-  `gemini-4-neon`; confirmar el ID exacto con `orchestrator_capabilities`.
+- **Ejecución (Go)** → `delegate_task` con `opencode-go/deepseek-v4.1-flash`
+  para Forge/Ledger/Quill y las iteraciones de Lumen; `claude-haiku-5-5` para QA.
+- **Coordinación (Claude)** → `claude-sonnet-5-5` (high) para el hilo principal y
+  sesiones largas; `claude-opus-5-5` (high/xhigh) para Atlas/Vega, el plan de
+  Lumen y la revisión de Probe. Confirmar IDs con `orchestrator_capabilities`.
+- **Patrón Opus → Flash:** Opus escribe el plan y los criterios; la ejecución va
+  en Flash (o Sonnet si Flash falla dos veces). No se reutiliza Opus para iterar.
+- **Iris** → Opus 5.5 con 1–2 capturas de 1024 px; `gemini-4-neon` solo si el
+  prepago de Google supera 1 € y Opus no ve el problema.
 - **Vega** define contrato/pipeline; **Lumen** implementa el front delgado;
   **Forge** apoya en Angular; **Probe** valida contrato, tests y consola.
 - Cada encargo incluye: objetivo, archivos, criterios de aceptación, qué NO tocar,
-  **tope de coste** y formato de entrega.
+  **tope de sesiones** (no de dólares) y formato de entrega.
 - Orden en cambios visuales: **Iris especifica → Forge/Lumen implementa → Probe valida**.
-- Al cerrar cada ticket, anotar el coste real y el estado del backlog en el resumen.
+- Al cerrar cada ticket, anotar cuota consumida (sesiones Opus/Sonnet) y el estado
+  del backlog en el resumen. No anotar dólares de Claude: la suscripción es fija.
 
 Los prompts completos están en [`team/`](team/):
 [Atlas](team/atlas-orchestrator.md) ·
@@ -168,21 +228,25 @@ Los prompts completos están en [`team/`](team/):
 
 ## 6. Arranque recomendado
 
-C0, CC-79 y CC-80 ya están hechos: la API v1 sirve `/api/v1/datasets/osm.json`
-y el front la consume con `BeachesApi`; el inicial bajó a 413 kB. El primer
-ticket pendiente es **CC-61** (sanear el dataset OSM). Después **CC-81**
-(refactor de componentes con Lumen), **CC-63** (decisión NÁYADE) y
-**CC-64/CC-65** (EEA + datos reales).
+El bloque v0.3 está cerrado salvo **CC-64/CC-65** (EEA), **CC-67** (Overpass),
+**CC-76/CC-77** (assets) y **CC-75** (i18n OSM). La API v1 sirve `/api/v1/**` y el
+inicial está en ~402 kB.
+El primer movimiento no es implementar: es **reintentar la red y dejar el
+pipeline listo** para cuando EEA/Overpass respondan.
 
 Prompt para el hilo nuevo:
 
 ```text
-Lee TEAM.md, BACKLOG.md (§ v0.3) y docs/api.md de Costa Clara. CC-79/CC-80 ya
-están hechos. Empieza por CC-61: sanea el dataset OSM (municipio real o vacío,
-blueFlag booleano/desconocido, descripciones en español, duplicados). Usa Vega
-para el contrato/pipeline y Lumen solo si toca el cliente; Ledger para datos y
-Probe para QA. No uses Neon ni DeepSeek V4 Pro sin pedírmelo. Tope: 0,40 $.
-Antes de tocar nada, resume el plan en 5 bullets y espera mi OK.
+Lee TEAM.md, BACKLOG.md (§ v0.3) y docs/eea.md de Costa Clara. El bloque v0.3
+está cerrado salvo CC-64/65, CC-67, CC-76/77 (bloqueados) y CC-75. Go está al
+10 %, pero Flash es muy barato: ejecuta con DeepSeek Flash y reserva Claude para
+Opus (plan/review) y Sonnet (coordinación o sesión larga). Plan: (1) Ledger
+reintenta EEA/Overpass con Flash; (2) Vega, Opus xhigh, deja data:eea:fetch y el
+join de CC-64 probados con fixture; (3) Atlas, Opus high, escribe el ADR de
+activación dataStatus: real; (4) Iris, Opus visión, audita /osm y móvil con 1–2
+capturas; (5) CC-75 con Forge Flash + Quill. Nada de Fable 5.2 (créditos) ni
+DeepSeek V4 Pro. Tope por ticket: 1 sesión Opus (2 si es L) + iteraciones Flash;
+Go máximo 0,50 $. Antes de tocar nada, resume el plan en 5 bullets y espera mi OK.
 ```
 
 Comandos base:

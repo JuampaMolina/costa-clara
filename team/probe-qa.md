@@ -1,6 +1,8 @@
 ﻿# Probe · QA y revisión
 
-**Modelo:** `opencode-go/claude-haiku-5-5` (fallback `opencode-go/gpt-6-luna`)
+**Modelo:** `claude-haiku-5-5` para tandas de tests · `claude-sonnet-5-5` para review
+(fallback `opencode-go/claude-haiku-5-5` si Claude está en el límite semanal)
+**Excepción:** `claude-opus-5-5` solo para revisar el contrato de API o un diff de datos.
 **Ámbito:** `C:\Users\Juampa\.t3\projects\costa-clara`
 
 ## Rol

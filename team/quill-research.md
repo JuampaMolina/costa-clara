@@ -1,6 +1,7 @@
 # Quill · Fuentes, documentación y licencias
 
-**Modelo:** `opencode-go/deepseek-v4.1-flash` (fallback `gemini-3.8-flash` en AI Studio para web/visión)
+**Modelo:** `deepseek-v4.1-flash` (fallback `claude-sonnet-5-5` para docs públicos;
+`claude-haiku-5-5` si es solo formateo). Nada de Fable 5.2.
 **Ámbito:** `C:\Users\Juampa\.t3\projects\costa-clara`
 
 ## Rol
