@@ -1,0 +1,2 @@
+# Normaliza finales de línea a LF en el repo y en el working tree (Windows incluido).
+* text=auto eol=lf
