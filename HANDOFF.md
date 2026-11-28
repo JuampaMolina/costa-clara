@@ -67,7 +67,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
   lazy. Descripciones del seed traducidas (OSM cae a español).
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).
 - PWA con banner offline y aviso de actualización; mar con viento real; sitemap regenerable.
-- CI (`.github/workflows/ci.yml`) y deploy automático en `main` (`.github/workflows/deploy.yml`).
+- CI (`.github/workflows/ci.yml`) con tests, build, e2e y Lighthouse (≥90); deploy automático en `main` (`.github/workflows/deploy.yml`).
 
 ## Bugs y deuda conocidos
 
