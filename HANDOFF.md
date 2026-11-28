@@ -62,7 +62,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - Importador CSV con validación (`npm run data:import`), fixture de ejemplo y fallback al seed.
 - Leyenda, diseño responsive y estado vacío.
 - Página 404 propia y título/descripción/Open Graph dinámicos al abrir una playa; imagen OG 1200×630.
-- Tests: 130 unitarios y 80 e2e (79 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
+- Tests: 131 unitarios y 80 e2e (79 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
 - i18n ES/EN/CA con selector, `?lang=` y persistencia; descripciones del seed
   traducidas (OSM cae a español).
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).

@@ -405,6 +405,7 @@ function addDemoHistory(beach: Beach): void {
 }
 
 for (const beach of BEACHES) {
+  beach.dataStatus = 'demo';
   addDemoHistory(beach);
 
   const translations = DESCRIPTION_I18N[beach.id];

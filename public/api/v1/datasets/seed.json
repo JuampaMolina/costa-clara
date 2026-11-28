@@ -60,6 +60,7 @@
           "quality": "excelente"
         }
       ],
+      "dataStatus": "demo",
       "descriptionI18n": {
         "en": "White sand and turquoise water. One of Mallorca's longest and best-known beaches, with nudist areas and protected dunes.",
         "ca": "Sorra blanca i aigües turqueses. Un dels arenals més llargs i coneguts de Mallorca, amb zones nudistes i dunes protegides."
@@ -82,6 +83,7 @@
       ],
       "description": "Cala resguardada dentro del Parc Natural de Mondragó, ideal para familias y para combinar con rutas de senderismo.",
       "lastSample": "2026-09-12",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-15",
@@ -127,6 +129,7 @@
       ],
       "description": "Playa urbana de arena fina con paseo marítimo, alquiler de hamacas y una amplia oferta de restauración.",
       "lastSample": "2026-09-10",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-13",
@@ -173,6 +176,7 @@
       ],
       "description": "Gran arenal urbano a pocos minutos del centro de Palma, con servicios completos y conexión directa en transporte público.",
       "lastSample": "2026-09-15",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-18",
@@ -217,6 +221,7 @@
       ],
       "description": "Playa de pueblo con aguas tranquilas, rodeada de montañas y conectada con Palma por el histórico tren de Sóller.",
       "lastSample": "2026-09-08",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-11",
@@ -256,6 +261,7 @@
       "services": [],
       "description": "Cala virgen de acceso a pie, muy apreciada por quienes buscan naturaleza y pocos servicios. Lleva agua y calzado cómodo.",
       "lastSample": "2026-09-05",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-08",
@@ -298,6 +304,7 @@
       ],
       "description": "Desembocadura del Torrent de Pareis entre acantilados. Paisaje espectacular y acceso por carretera de montaña.",
       "lastSample": "2026-09-03",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-06",
@@ -340,6 +347,7 @@
       ],
       "description": "Pequeña cala de piedra y arena en un pueblo de artistas, con aguas profundas y vistas a la Tramuntana.",
       "lastSample": "2026-09-01",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-04",
@@ -401,6 +409,7 @@
           "quality": "excelente"
         }
       ],
+      "dataStatus": "demo",
       "descriptionI18n": {
         "en": "One of Menorca's most photographed coves: clear water, white sand and pines down to the shore.",
         "ca": "Una de les cales més fotografiades de Menorca: aigua transparent, sorra blanca i pins fins a la vora."
@@ -425,6 +434,7 @@
       ],
       "description": "Playa larga y abierta con todos los servicios, muy cómoda para familias y para largos paseos junto al mar.",
       "lastSample": "2026-09-13",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-16",
@@ -467,6 +477,7 @@
       ],
       "description": "Cala virgen de arena blanca y aguas cristalinas, con acceso restringido en temporada alta para proteger el entorno.",
       "lastSample": "2026-09-09",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-12",
@@ -511,6 +522,7 @@
       ],
       "description": "Playa urbana de arena fina con paseo marítimo y aguas tranquilas, bien conectada con Maó.",
       "lastSample": "2026-09-07",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-10",
@@ -556,6 +568,7 @@
       ],
       "description": "Sucesión de calas pequeñas con agua turquesa y puestas de sol famosas. Conviene llegar temprano en verano.",
       "lastSample": "2026-09-14",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-17",
@@ -599,6 +612,7 @@
       ],
       "description": "Cala con vistas directas a Es Vedrà, ideal para combinar baño y comida con vistas. El acceso en coche es limitado.",
       "lastSample": "2026-09-12",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-15",
@@ -645,6 +659,7 @@
       ],
       "description": "Playa larga y animada junto a Ibiza town, con beach clubs, deportes acuáticos y todos los servicios.",
       "lastSample": "2026-09-15",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-18",
@@ -687,6 +702,7 @@
       ],
       "description": "Cala resguardada de arena y roca, con aguas calmas y un acceso corto a pie desde el aparcamiento.",
       "lastSample": "2026-09-06",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-09",
@@ -750,6 +766,7 @@
           "quality": "excelente"
         }
       ],
+      "dataStatus": "demo",
       "descriptionI18n": {
         "en": "White sand and clear water at the northern tip of Formentera, next to the ses Salines Natural Park.",
         "ca": "Sorra blanca i aigua transparent a l’extrem nord de Formentera, al costat del Parc Natural de ses Salines."
@@ -771,6 +788,7 @@
       ],
       "description": "Cala recogida al oeste de Formentera, famosa por sus puestas de sol y sus aguas poco profundas.",
       "lastSample": "2026-09-10",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-13",
@@ -814,6 +832,7 @@
       ],
       "description": "Larga sucesión de calas y arena en la costa sur de Formentera, con chiringuitos y zonas más tranquilas.",
       "lastSample": "2026-09-08",
+      "dataStatus": "demo",
       "samples": [
         {
           "date": "2026-05-11",

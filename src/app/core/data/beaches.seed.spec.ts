@@ -9,6 +9,12 @@ describe('seed de demostración', () => {
     }
   });
 
+  it('todas las playas están marcadas explícitamente como demo', () => {
+    for (const beach of BEACHES) {
+      expect(beach.dataStatus).toBe('demo');
+    }
+  });
+
   it('la última muestra coincide con lastSample', () => {
     for (const beach of BEACHES) {
       expect(getBeachSamples(beach).at(-1)?.date).toBe(beach.lastSample);

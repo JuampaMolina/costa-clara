@@ -50,7 +50,7 @@ peticiones y se agotó el crédito; aquí Neon solo hace auditorías puntuales.
   fichero.
 - **Briefs de ≤ 2k tokens** con archivos y criterios de aceptación. Prohibido
   “lee todo el repo”.
-- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (130 unitarios
+- **Pruebas dirigidas.** Primero el spec afectado; la suite completa (131 unitarios
   - e2e) solo al cerrar el ticket. No reejecutar Lighthouse ni Playwright completos
     en cada iteración.
 - **Contexto caro, contexto útil.** No leer `node_modules/`, `dist/`,
