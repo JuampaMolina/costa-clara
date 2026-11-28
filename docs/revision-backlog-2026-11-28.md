@@ -97,7 +97,7 @@ git, que es lo correcto.
 | CC-13 Actualización | Workflow CSV sin fetch; no cubre OSM/EEA | CC-68 |
 | CC-15 Procedencia | El modo OSM muestra fuente/licencia, pero `blueFlag: false` induce a error | CC-61 |
 | CC-34/CC-50 A11y | Probado con 19 playas, no con 456 | CC-72 |
-| CC-03/CC-51 Tests | 107 unitarios y 70 e2e; los scripts de datos no tienen tests | CC-71, CC-82 |
+| CC-03/CC-51 Tests | 118 unitarios y 70 e2e; los scripts de datos no tienen tests | CC-71, CC-82 |
 
 ## 5. Bloque v0.3
 
@@ -162,8 +162,9 @@ Resumen:
     rama; `TEAM.md` es el contrato operativo.
 21. **Cerrar o rebasar `feat/nayade-quality`**: la rama está 3 commits por delante
     y puede tener conflictos en `docs/datos.md`; decidir merge o archivo.
-22. **ADR 0005** (OSM/EEA/NÁYADE: licencias y API estática) y **ADR 0006** (modo
-    seed vs OSM, `dataStatus` y SEO). Las decisiones de datos deben quedar escritas.
+22. **ADR 0005** (API estática), **ADR 0006** (calidad EEA/NÁYADE) y **ADR 0007**
+    (modo seed vs OSM, `dataStatus` y SEO) pendiente. Las decisiones de datos deben
+    quedar escritas.
 23. **Convertir los tickets en issues** con labels `epic:datos`, `epic:producto`,
     `P0/P1/P2`, `S/M/L` y milestone `v0.3`.
 24. **Plantilla de PR con checklist de datos**: fuente, licencia, muestra
@@ -204,7 +205,7 @@ front** y servirlo por una API estática versionada:
   permite reintentar; `beaches.ts` ya no importa el dataset OSM. La lista muestra
   carga/error/reintento.
 - **Resultado:** bundle inicial **560,60 → ~414 kB** (~103,9 kB transferidos),
-  107 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+  118 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79.
 - **Equipo:** se añaden **Vega** (API y datos) y **Lumen** (refactor frontend),
   con prompts en [`team/`](../team/).
@@ -217,6 +218,8 @@ Además se cerraron:
   URLs conscientes del dataset.
 - **CC-81 (fase 1):** `BeachesStore` saca dataset, carga, caché y error de la
   página. Queda delgazar filtros/URL/presentación en `beaches-page`.
+- **CC-63:** `feat/nayade-quality` rebasada y mergeada como herramienta interna;
+  EEA es la única fuente publicable (ADR 0006).
 
 La API ya permite hacerlo sin volver a tocar el pipeline.
 

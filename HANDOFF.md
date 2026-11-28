@@ -62,7 +62,7 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - Importador CSV con validación (`npm run data:import`), fixture de ejemplo y fallback al seed.
 - Leyenda, diseño responsive y estado vacío.
 - Página 404 propia y título/descripción/Open Graph dinámicos al abrir una playa; imagen OG 1200×630.
-- Tests: 107 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
+- Tests: 118 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil) + axe, SEO, PWA, modo OSM y contrato API.
 - i18n ES/EN/CA con selector, `?lang=` y persistencia.
 - Storybook 10 con 5 componentes y 20 stories (`npm run storybook`).
 - PWA con banner offline y aviso de actualización; mar con viento real; sitemap regenerable.
@@ -80,15 +80,15 @@ npm run deploy         # build + deploy manual (requiere token de Cloudflare)
 - **SEO del modo OSM:** resuelto en CC-69: `/osm` es canónica, `/real` redirige,
   `noindex, follow` y `buildBeachUrl` distingue dataset. Queda CC-71/CC-82 para
   CI de datos.
-- **NÁYADE:** la rama `feat/nayade-quality` tiene el scraper y el join (223/456
+- **NÁYADE:** scraper y join ya están en `main` como verificación interna (223/456
   playas), pero NÁYADE no tiene licencia de reutilización. No publicar sin permiso
-  escrito; ticket CC-63.
+  escrito; decisión en [ADR 0006](./docs/adr/0006-calidad-eea-nayade.md).
 
 ## Ramas pendientes
 
-- `feat/nayade-quality`: scraper NÁYADE + join OSM (3 commits, sin merge).
-- `docs/equipo-agentes`: `TEAM.md` + `team/` (1 commit). Se ha traído a la working
-  tree; falta commit/merge (CC-60).
+- `docs/equipo-agentes`: `TEAM.md` + `team/` ya están en `main` (CC-60); la rama
+  puede borrarse.
+- `feat/nayade-quality`: rebasada y mergeada; puede borrarse tras verificar CI.
 
 ## Git y despliegue
 

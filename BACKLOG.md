@@ -75,7 +75,7 @@ nada más”.
 | CC-13 Actualización | Workflow CSV sin fetch; no cubre OSM/EEA | CC-68 |
 | CC-15 Procedencia | El modo OSM etiqueta `blueFlag: false` aunque sea desconocido | CC-61 |
 | CC-34/CC-50 A11y | Probado con 19 playas, no con 456 | CC-72 |
-| CC-03/CC-51 Tests | 107 unitarios y 70 e2e; los scripts de datos aún no tienen tests | CC-71, CC-82 |
+| CC-03/CC-51 Tests | 118 unitarios y 70 e2e; los scripts de datos aún no tienen tests | CC-71, CC-82 |
 
 ### Evidencia que justifica el bloque
 
@@ -87,7 +87,7 @@ nada más”.
   v1 queda en **~414 kB** (~103,9 kB transferidos) + 329,98 kB de mapa diferido.
 - **NÁYADE**: 160 zonas, 7.005 muestras y 223/456 playas emparejadas; sin licencia
   de reutilización publicada.
-- **Tests**: 107 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+- **Tests**: 118 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
 
 ---
 
@@ -103,7 +103,7 @@ API estática `v1` + frontend delgado ([ADR 0005](./docs/adr/0005-api-datos-esta
 | **CC-61** ✅ | Sanear el dataset OSM (isla, municipio, `blueFlag`, descripciones, duplicados) | P0 | M | Ledger + Probe | 0,40 $ | — |
 | **CC-79** ✅ | API de datos v1: contrato, generador, caché y ADR | P0 | S | Vega + Ledger + Quill | 0,25 $ | — |
 | **CC-80** ✅ | Cliente API y carga diferida del dataset OSM | P0 | M | Lumen + Forge + Probe | 0,25 $ | CC-79 |
-| **CC-63** | Decisión legal NÁYADE y rebase/cierre de `feat/nayade-quality` | P0 | S | Quill + Atlas | 0,10 $ | — |
+| **CC-63** ✅ | Decisión legal NÁYADE y rebase/cierre de `feat/nayade-quality` | P0 | S | Quill + Atlas | 0,10 $ | — |
 | **CC-64** | Importar calidad EEA (CC BY 4.0) y unirla a las playas | P0 | L | Ledger + Quill | 0,60 $ | CC-61 |
 | **CC-65** | Activar dataset real (`dataStatus: real`), atribución y sitemap | P0 | M | Ledger + Forge + Quill | 0,30 $ | CC-64 |
 | **CC-60** | Integrar `TEAM.md` y `team/` en `main` y mantener el contrato | P1 | S | Atlas + Quill | 0,05 $ | — |
@@ -148,8 +148,12 @@ sigue “hasta que salga”.
 - ✅ **CC-71 + CC-82 · CI de datos.** `data:health` valida placeholders, ids,
   coordenadas, descripciones y `blueFlag`; `data:check` regenera OSM/API y falla
   si hay drift. Ambos corren en CI y tienen tests.
+- ✅ **CC-63 · NÁYADE interno.** `feat/nayade-quality` rebasada y mergeada como
+  herramienta de verificación (160 zonas, 7.005 muestras, 223/456 playas). EEA
+  es la única fuente publicable; NÁYADE no entra en `/api/v1/**` ni en la UI sin
+  permiso escrito. Decisión en [ADR 0006](./docs/adr/0006-calidad-eea-nayade.md).
 - **Evidencia:** bundle inicial **560,60 → ~414 kB** (~103,9 kB transferidos);
-  107 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
+  118 unitarios y 70 e2e (69 pasan; 1 skip de 4K en móvil).
 - **Re-scoped:** CC-62 se absorbe en CC-80; CC-66 se absorbe en CC-79. No se
   mantienen como tickets duplicados.
 
@@ -176,20 +180,21 @@ sigue “hasta que salga”.
   al activar `?dataset=osm` o `/osm`.
 - **Archivos:** `scripts/build-api.ts`, `public/api/v1/**`, `public/_headers`,
   `ngsw-config.json`, `src/app/core/api/beaches-api.ts`, `beaches-page.ts/html`.
-- **Evidencia:** inicial 560,60 → **~414 kB**; 107 unitarios y 70 e2e (69 pasan);
+- **Evidencia:** inicial 560,60 → **~414 kB**; 118 unitarios y 70 e2e (69 pasan);
   carga/error/reintento cubiertos.
 - **Pendiente:** refactor profundo de componentes (CC-81) y CI de contrato
   (CC-82).
 
-**CC-63 · Decisión legal NÁYADE** · P0 · S · Quill + Atlas · ≤ 0,10 $
+**CC-63 · Decisión legal NÁYADE** · ✅ Hecho 2026-11-28 · P0 · S · Quill + Atlas
 
 - **Qué:** decidir si se pide autorización escrita al Ministerio de Sanidad o si
   NÁYADE queda como verificación interna. Rebasear `feat/nayade-quality`, resolver
   conflictos en `docs/datos.md`/`docs/datos-reales.md` y dejar la rama mergeable o
   archivada.
-- **Hecho cuando:** hay una decisión escrita en `docs/datos.md`; el scraper y el
-  join tienen tests; `data/generated/*` sigue ignorado; nada de NÁYADE se publica.
-- **No tocar:** EEA, UI, dataset OSM.
+- **Hecho:** rama rebasada y mergeada; decisión en
+  [ADR 0006](./docs/adr/0006-calidad-eea-nayade.md): EEA publicable, NÁYADE solo
+  interno. `data/generated/*` sigue ignorado y NÁYADE no entra en la API.
+- **Evidencia:** tests de `water-sampling` en verde; 118 unitarios en la rama.
 
 **CC-64 · Importar calidad EEA** · P0 · L · Ledger + Quill · ≤ 0,60 $
 
@@ -234,8 +239,8 @@ sigue “hasta que salga”.
   390/1440/2560.
 - **CC-73:** cache versionada por dataset y aviso de datos obsoletos; no servir OSM
   viejo como actual.
-- **CC-74:** README, HANDOFF, caso de estudio y ADR 0006 (seed vs OSM); el 0005
-  (API estática) ya está escrito.
+- **CC-74:** README, HANDOFF, caso de estudio y ADR 0007 (seed vs OSM); el 0005
+  (API estática) y el 0006 (calidad EEA/NÁYADE) ya están escritos.
 - **CC-75:** traducir nombres/descripciones del dataset con fallback; no traducir
   topónimos oficiales a ciegas.
 - **CC-76:** fotos con autoría/licencia, AVIF/WebP, `srcset` y OG por playa.
