@@ -73,6 +73,10 @@ dataset; no rompe el objetivo (>90), pero queda como margen de mejora. El
 `scrollbar-gutter: stable` y el placeholder del mapa con la misma altura reducen
 el riesgo de saltos en escritorio.
 
+El workflow de CI ejecuta `npm run lighthouse` con **3 pasadas y mediana**, y
+falla si Performance, Accessibility, Best practices o SEO bajan de **90**. El
+servidor estático de CI comprime con gzip para medir como Cloudflare.
+
 ## Validación en producción (2026-11-26)
 
 Medido con **Lighthouse 13.6** contra `https://costa-clara-k23.pages.dev` (móvil, headless, Chromium de Playwright), con el build final (i18n + mapa diferido):

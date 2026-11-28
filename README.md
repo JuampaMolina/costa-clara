@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/JuampaMolina/costa-clara/actions/workflows/ci.yml/badge.svg)](https://github.com/JuampaMolina/costa-clara/actions/workflows/ci.yml)
 [![Deploy](https://github.com/JuampaMolina/costa-clara/actions/workflows/deploy.yml/badge.svg)](https://github.com/JuampaMolina/costa-clara/actions/workflows/deploy.yml)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-96%2F100%2F100%2F100-0f9f6e)](./docs/rendimiento.md)
 
 Observatorio de playas y calidad del agua de Baleares. Un mapa interactivo para consultar el estado de las playas, sus servicios y su ubicación.
 
@@ -36,6 +37,8 @@ npm start        # servidor de desarrollo
 npm run build    # build de producción
 npm test         # tests unitarios
 npm run test:e2e # tests e2e con Playwright (desktop + móvil)
+npm run lighthouse   # Lighthouse CI sobre el build de producción (>=90)
+npm run serve:dist   # sirve dist/costa-clara/browser en :4300
 npm run data:import  # importa data/raw y regenera el dataset
 npm run data:api     # genera la API estática en public/api/v1
 npm run data:health  # valida integridad de los datasets
@@ -98,8 +101,23 @@ Instrucciones y rotación del token en [docs/despliegue.md](./docs/despliegue.md
 - Layout ultrawide/4K y selector de escala de interfaz (Auto/100–150 %).
 - Tests: 131 unitarios y 80 e2e (79 pasan; 1 skip de 4K en móvil).
 - Importador CSV con validación, fixture y fallback al dataset demo.
-- CI con tests, build y e2e; deploy automático en Cloudflare Pages.
+- CI con tests, build, e2e y **Lighthouse**; deploy automático en Cloudflare Pages.
 - Dataset semilla de 19 playas reales (calidad y servicios de ejemplo).
+
+## Calidad
+
+Lighthouse 13.6 sobre el build de producción (móvil, servido estático):
+
+| Categoría | Puntuación |
+| --- | ---: |
+| Performance | **96** |
+| Accessibility | **100** |
+| Best practices | **100** |
+| SEO | **100** |
+
+El workflow de CI ejecuta `npm run lighthouse` (3 pasadas, mediana) y **falla si
+cualquier categoría baja de 90**. El detalle de la medición está en
+[docs/rendimiento.md](./docs/rendimiento.md).
 
 ## Próximos pasos
 

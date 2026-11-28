@@ -48,6 +48,9 @@ deploy.log
 /test-results
 /blob-report
 
+# Lighthouse CI
+/.lighthouseci
+
 # Datos crudos de fuentes oficiales (se descargan, no se commitean)
 /data/raw/eea/*.xlsx
 /data/raw/eea/*.csv
