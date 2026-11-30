@@ -1,0 +1,9 @@
+node_modules
+dist
+.angular
+storybook-static
+test-results
+.wrangler
+.git
+.lighthouseci
+data/raw
