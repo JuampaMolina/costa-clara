@@ -1,0 +1,7 @@
+services:
+  costa-clara:
+    build: .
+    container_name: costa-clara
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:80"   # solo local; se expone por Tailscale (tailscale serve)
