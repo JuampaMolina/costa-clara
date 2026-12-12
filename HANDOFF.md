@@ -1,6 +1,6 @@
 ﻿# Costa Clara — Handoff para el siguiente agente
 
-> Lee esto antes de tocar código. La app está desplegada, con CI/CD, e2e y Lighthouse. El bloque **v0.3** está casi cerrado: API v1, seed/OSM por HTTP, i18n lazy, OSM saneado y decisión NÁYADE hechos. Lo que queda son la calidad EEA (bloqueada por red) y fotos/CrUX. El plan está en [BACKLOG.md](./BACKLOG.md#v03--datos-reales-dataset-osm-y-pulido), el contrato en [docs/api.md](./docs/api.md) y el equipo en [TEAM.md](./TEAM.md).
+> Lee esto antes de tocar código. La app está desplegada, con CI/CD, e2e y Lighthouse. El bloque **v0.3** está casi cerrado: API v1, seed/OSM por HTTP, i18n lazy, OSM saneado y decisión NÁYADE hechos. Lo que queda son la calidad EEA (bloqueada por red) y fotos/CrUX. El plan está en [BACKLOG.md](./BACKLOG.md#v03--datos-reales-dataset-osm-y-pulido) y el contrato en [docs/api.md](./docs/api.md).
 
 ## Qué es
 
@@ -143,7 +143,6 @@ docs/datos.md                  # fuentes y licencias
 docs/datos-reales.md           # viabilidad OSM/EEA/NÁYADE
 docs/revision-backlog-2026-11-28.md # revisión y propuestas v0.3
 docs/despliegue.md
-TEAM.md / team/                # equipo de subagentes
 BACKLOG.md                     # histórico + bloque v0.3
 ```
 
